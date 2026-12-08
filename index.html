@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogo Avventure Tecniche</title>
+<meta name="claude:search" content="Catalogo consultabile dei 24 corsi delle Avventure Tecniche del Campo Nazionale CNGEI 2027, divisi nei tre contesti Crocevia, Avamposto ed Erranti. Si filtra per contesto, area PEG e tipo di specialità, si leggono le schede, si compone una bozza di preferenze da portare al Capo Reparto. Non è uno strumento di iscrizione. Stile: scheda tecnica con colori delle aree PEG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Piano: carta fredda + inchiostro; i quattro colori delle aree PEG sono gli unici colori vivi. Layout: barra stretta in alto, griglia di schede, pannello laterale su desktop. */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --ink:#1b2427; --muted:#5b676b; --line:#d9ddd8; --accent:#154f56; --accent-ink:#ffffff;
+  --ic:#c4202e; --co:#4d8a3f; --cr:#d9a21b; --ca:#2b3a7a;
+  --ic-t:#fbe6e8; --co-t:#e6f1e2; --cr-t:#fbf0d3; --ca-t:#e3e6f5;
+  --font-d:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif; --font-b:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12181a; --surface:#1b2427; --ink:#e8ecea; --muted:#9aa7aa; --line:#2f3b3e; --accent:#6bc2c8; --accent-ink:#0d1a1c;
+  --ic:#ef6a76; --co:#7fc06f; --cr:#efc04f; --ca:#8d9be0;
+  --ic-t:#3a2124; --co-t:#1f3320; --cr-t:#3a3018; --ca-t:#20254a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#12181a; --surface:#1b2427; --ink:#e8ecea; --muted:#9aa7aa; --line:#2f3b3e; --accent:#6bc2c8; --accent-ink:#0d1a1c;
+  --ic:#ef6a76; --co:#7fc06f; --cr:#efc04f; --ca:#8d9be0;
+  --ic-t:#3a2124; --co-t:#1f3320; --cr-t:#3a3018; --ca-t:#20254a; color-scheme:dark;}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:15px;line-height:1.55}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding:18px 16px 0}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0}
+h1{font-family:var(--font-d);font-weight:800;font-size:clamp(24px,6.5vw,36px);line-height:1.15;margin:4px 0 8px;text-wrap:balance}
+.lede{max-width:65ch;color:var(--muted);margin:0 0 14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin:0 -4px;padding:0 4px}
+.tab{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tab .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:12px;line-height:20px;text-align:center}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.notice{border-left:4px solid var(--accent);background:var(--surface);padding:10px 14px;margin:0 0 18px;border-radius:0 8px 8px 0;max-width:80ch}
+.notice p{margin:0}
+</style>
+<header class="top">
+  <div class="top-in">
+    <p class="kicker">Campo Nazionale 2027 · Branca E</p>
+    <h1>Catalogo delle Avventure Tecniche</h1>
+    <p class="lede">24 corsi in tre contesti. Si consulta in pattuglia, si decide nel Consiglio di Pattuglia e la scelta si comunica al proprio Capo Reparto, che indica le preferenze.</p>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" role="tab" id="t-home" aria-selected="true" data-v="home">Home</button>
+      <button class="tab" role="tab" id="t-catalogo" aria-selected="false" data-v="catalogo">Catalogo</button>
+      <button class="tab" role="tab" id="t-percorsi" aria-selected="false" data-v="percorsi">Percorsi</button>
+      <button class="tab" role="tab" id="t-bozza" aria-selected="false" data-v="bozza">La nostra bozza <span class="n" id="cnt">0</span></button>
+      <button class="tab" role="tab" id="t-info" aria-selected="false" data-v="info">Come funziona</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="notice" id="demo-note"><p><strong>Versione dimostrativa.</strong> Elenco corsi, specialità e prove di Progressione Orizzontale arrivano dai documenti ufficiali. Le descrizioni di giornata, gli output e l'impegno fisico sono testi di esempio da sostituire con le schede dei Maestri delle Tecniche. Le schede con testi di esempio sono segnate. I collegamenti fra corsi sono proposte da validare con i Maestri.</p></div>
+
+<section id="v-home">
+<style>
+.hero{max-width:68ch;margin:0 0 22px}
+.hero h2{font-size:clamp(20px,5vw,28px);line-height:1.25;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.hero p{margin:0 0 10px;color:var(--muted)}
+.ctxcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:22px}
+.ccard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ccard h3{margin:0;font-size:19px;font-weight:700}
+.ccard .nn{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ccard p{margin:0;color:var(--muted)}
+.ccard .names{color:var(--ink);font-size:14px}
+.how{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;counter-reset:s}
+.how li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 14px 14px 52px;position:relative}
+.how li::before{content:counter(s);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;display:grid;place-items:center}
+.how b{display:block;margin-bottom:2px}
+.sitefoot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;max-width:70ch}
+</style>
+<div class="hero">
+  <h2>Tre giorni, tre contesti, tre corsi da scegliere insieme.</h2>
+  <p>Al Campo Nazionale ogni pattuglia vive tre Avventure Tecniche: una al Crocevia, una all'Avamposto e una con gli Erranti. Qui trovate i 24 corsi, cosa si impara e come i corsi si legano tra loro. Se ne parla in Consiglio di Pattuglia, poi la scelta va al Capo Reparto.</p>
+</div>
+<div class="ctxcards" id="ctxcards"></div>
+<ol class="how">
+  <li><b>Guardate i corsi</b>Ogni scheda dice che cosa si fa, quale prova di Progressione Orizzontale conta e cosa si porta a casa.</li>
+  <li><b>Seguite i collegamenti</b>Ogni corso suggerisce con quali altri si lega bene, con una domanda per il vostro Consiglio di Pattuglia.</li>
+  <li><b>Preparate la bozza</b>Due corsi per contesto, in ordine di preferenza. Poi la portate al vostro Capo Reparto.</li>
+</ol>
+<div class="actions"><button class="btn pri" id="go-cat" type="button">Sfoglia i 24 corsi</button><button class="btn" id="go-perc" type="button">Vedi i percorsi</button></div>
+<p class="sitefoot">Campo Nazionale CNGEI 2027, Branca Esploratori. Questa pagina è uno strumento di consultazione: non iscrive nessuna pattuglia. Le preferenze le indica il Capo Reparto.</p>
+</section>
+
+<section id="v-catalogo" hidden>
+<style>
+.filters{display:grid;gap:10px;margin-bottom:16px}
+.frow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flabel{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;min-width:72px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:14px;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.search{width:100%;max-width:420px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.count{color:var(--muted);font-size:14px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.card .band{height:6px}
+.card-b{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ctx{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-family:var(--font-d);font-size:19px;font-weight:700;line-height:1.25;margin:0}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.sp{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 9px;border-radius:6px;font-weight:500}
+.sp .ring{width:11px;height:11px;border-radius:50%;border:3px solid;background:transparent;flex:none}
+.sp.verde .ring{border-color:#3f7d2f}
+.sp.gialla .ring{border-color:#e3c21b}
+.card p{margin:0}
+.short{color:var(--muted);font-size:15px}
+.flag{font-size:12px;color:var(--muted);font-style:italic}
+.card-f{display:flex;gap:8px;padding:0 14px 14px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:none;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:14px}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.on{background:var(--ink);color:var(--bg)}
+
+.more{background:none;border:0;padding:6px 0;color:var(--accent);font-weight:700;cursor:pointer;text-align:left;font-size:14px}
+.more::after{content:" ▾"}
+.more[aria-expanded="true"]::after{content:" ▴"}
+.det{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.det[hidden]{display:none}
+.coll{display:grid;gap:8px;background:var(--bg);border-radius:8px;padding:10px}
+.coll h4{margin:0;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.cgrp{display:grid;gap:6px}
+.cgrp .gl{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.lnk{display:grid;gap:2px;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;min-height:44px}
+.lnk b{font-size:15px}
+.lnk span{font-size:13px;color:var(--muted)}
+.lnk .tipo{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.lnk .qq{font-style:italic;color:var(--ink);margin-top:2px}
+.lnk.ic{border-left-color:var(--ic)}.lnk.co{border-left-color:var(--co)}.lnk.cr{border-left-color:var(--cr)}.lnk.ca{border-left-color:var(--ca)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,60%{box-shadow:0 0 0 4px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.via{font-size:13px;color:var(--accent);font-weight:600;margin:0 0 0 88px}
+.pairs{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.pairs li{border-left:4px solid var(--accent);padding:4px 10px;background:var(--bg);border-radius:0 6px 6px 0;font-size:14px}
+.btn,.chip,.tab{min-height:40px}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+</style>
+<div class="filters">
+  <input class="search" id="q" type="search" placeholder="Cerca un corso o una specialità" aria-label="Cerca un corso o una specialità">
+  <div class="frow" id="f-ctx"><span class="flabel">Contesto</span></div>
+  <div class="frow" id="f-area"><span class="flabel">Area PEG</span></div>
+  <div class="frow" id="f-tipo"><span class="flabel">Specialità</span></div>
+</div>
+<p class="count" id="count" aria-live="polite"></p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="v-percorsi" hidden>
+<style>
+.intro{max-width:70ch;margin:0 0 18px}
+.paths{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.path{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.path h3{font-family:var(--font-d);margin:0;font-size:19px;font-weight:700}
+.path .filo{margin:0;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border-top:1px solid var(--line);padding-top:8px}
+.steps .tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);width:78px}
+.steps b{display:block}
+.areas{display:flex;gap:6px;flex-wrap:wrap}
+.hint{font-size:14px;color:var(--muted)}
+</style>
+<p class="intro">Ogni pattuglia fa tre corsi in tre giorni diversi, uno per contesto. Questi percorsi mostrano come tre corsi possono tenersi insieme attraverso la stessa specialità o la stessa area PEG. Sono proposte di lavoro da validare con i Maestri delle Tecniche, non itinerari obbligati: la combinazione dipende anche dai giorni assegnati dal GdL.</p>
+<div class="paths" id="paths"></div>
+</section>
+
+<section id="v-bozza" hidden>
+<style>
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:18px}
+.slot-col{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.slot-col h3{font-family:var(--font-d);margin:0 0 10px;font-size:20px}
+.slot{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;min-height:56px}
+.slot .pos{font-weight:700;color:var(--muted);font-size:13px}
+.slot.vuoto{border-style:dashed;color:var(--muted)}
+.slot .nm{font-weight:600;min-width:0}
+.slot .sm{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.mini{display:flex;gap:4px}
+.mini button{border:1px solid var(--line);background:none;border-radius:6px;width:32px;height:32px;cursor:pointer}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.summary h3{font-family:var(--font-d);margin:0 0 8px;font-size:20px}
+textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;color:var(--ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.msg{font-size:14px;color:var(--muted)}
+</style>
+<p class="intro">Qui il Consiglio di Pattuglia mette in ordine le sue idee: fino a due corsi per contesto, la prima è la preferita. È una bozza di lavoro, non un'iscrizione. Dopo il CdP si porta il riepilogo al Capo Reparto, che indica le preferenze della pattuglia. Resta salvata solo su questo dispositivo.</p>
+<div class="slots" id="slots"></div>
+<div class="summary">
+  <h3>Cosa tocca la nostra bozza</h3>
+  <div class="areas" id="bozza-aree"></div>
+  <p class="hint" id="bozza-nota"></p>
+  <ul class="pairs" id="bozza-leg"></ul>
+</div>
+<div class="summary">
+  <h3>Riepilogo per il Capo Reparto</h3>
+  <textarea id="riepilogo" readonly aria-label="Riepilogo della bozza"></textarea>
+  <div class="actions">
+    <button class="btn pri" id="copia">Copia il riepilogo</button>
+    <button class="btn" id="svuota">Svuota la bozza</button>
+    <span class="msg" id="msg" role="status"></span>
+  </div>
+</div>
+</section>
+
+<section id="v-info" hidden>
+<style>
+.info{max-width:70ch;display:grid;gap:18px}
+.info h2{font-family:var(--font-d);font-size:22px;margin:0 0 4px}
+.info p,.info ul{margin:0}
+.info ul{padding-left:20px}
+.ctxgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.ctxbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.ctxbox b{font-family:var(--font-d);font-size:18px;display:block}
+.legend{display:grid;gap:8px}
+</style>
+<div class="info">
+  <div>
+    <h2>Come funziona</h2>
+    <ul>
+      <li>La pattuglia partecipa a tre Avventure Tecniche, in tre giorni diversi: una per contesto.</li>
+      <li>Per ogni contesto si indicano due preferenze, per un totale di sei, in ordine.</li>
+      <li>L'accesso ai corsi è a numero chiuso: il GdL assegna giorni e istanze.</li>
+      <li>Questa app serve a conoscere i corsi e a preparare la scelta. Dopo il CdP la scelta si comunica al Capo Reparto, che indica la preferenza nella procedura ufficiale.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>I tre contesti</h2>
+    <div class="ctxgrid" id="ctxinfo"></div>
+  </div>
+  <div>
+    <h2>Specialità e Progressione Orizzontale</h2>
+    <p>La specialità su cui insiste il corso conta come una delle prove della Progressione Orizzontale del singolo esploratore. Non si riconosce la specialità intera, ma la prova svolta, e al rientro lo conferma il Capo Reparto. Per questo conviene raccontare allo staff di Reparto cosa si è fatto nella giornata.</p>
+  </div>
+  <div>
+    <h2>Come si leggono i colori</h2>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+</section>
+</main>
+
+<script type="application/json" id="dati">
+{
+"nota":"MODIFICA QUI. Contesti, corsi e specialità arrivano dai documenti del settore e dall'elenco specialità. I campi cosa, output e fisico sono TESTI DI ESEMPIO (demo:true): sostituirli con le schede dei Maestri e togliere il flag.",
+"contesti":{
+ "Crocevia":{"d":"Fuori dal campo, in ambienti naturali speciali. Il tragitto è al massimo di 2 ore tra andata e ritorno.","dur":"Giornata fuori campo"},
+ "Avamposto":{"d":"Area fissa dentro il campo, allestita una volta e usata tutti i giorni. Qui si costruisce e si prova.","dur":"Giornata nell'Avamposto"},
+ "Erranti":{"d":"I Capi Corso vengono nel sottocampo e lavorano sulle situazioni reali delle pattuglie.","dur":"Giornata nel proprio sottocampo"}
+},
+"aree":{
+ "IC":{"n":"Impegno Civile","c":"ic"},
+ "CO":{"n":"Corporeità","c":"co"},
+ "CR":{"n":"Creatività","c":"cr"},
+ "CA":{"n":"Carattere","c":"ca"}
+},
+"spec":{
+ "Animazione":["verde","CA"],"Trappeur":["verde","CA"],"Primo Soccorso":["verde","CA"],"Videomaking":["gialla","CA"],
+ "Cucina":["verde","CR"],"Fuochismo":["verde","CR"],"Campismo":["verde","CR"],"Pionierismo":["verde","CR"],"Navigazione":["verde","CR"],
+ "Artigianato":["gialla","CR"],"Carpenteria Navale":["gialla","CR"],
+ "Benessere":["gialla","CO"],"Giochi di squadra":["gialla","CO"],"Canottaggio":["gialla","CO"],
+ "Abilità Acquatiche":["verde","CO"],"Esplorazione":["verde","CO"],"Orientamento":["verde","CO"],"Osservazione":["verde","CO"],
+ "Impatto Ambientale":["verde","IC"],"Amicizia Internazionale":["verde","IC"],
+ "Sfide Globali":["gialla","IC"],"Archeostoria":["gialla","IC"],"Folklore":["gialla","IC"],"Impatto nella Comunità":["gialla","IC"]
+},
+"corsi":[
+{"id":"E1","ctx":"Erranti","n":"Animazione","s":["Animazione"],"prova":"Programmare e animare un fuoco di bivacco con la propria pattuglia, curando scenografia e coinvolgimento del pubblico.","cosa":"I Capi Corso arrivano nel sottocampo. La pattuglia sceglie un momento della vita di sottocampo da animare e costruisce scaletta, scene e canti.","output":"Una scaletta di fuoco di bivacco pronta da riusare in Reparto.","fisico":"Basso","demo":true},
+{"id":"E2","ctx":"Erranti","n":"Cucina","s":["Cucina"],"prova":"Progettare e realizzare un menù giornaliero per la pattuglia con almeno due tecniche di cottura, tenendo conto di esigenze alimentari diverse.","cosa":"Si parte dalla cucina di pattuglia così com'è. La pattuglia migliora un pasto vero, dalla conservazione dei cibi alla cottura.","output":"Il menù e due ricette provate, scritti nel quaderno di pattuglia.","fisico":"Basso","demo":true},
+{"id":"E3","ctx":"Erranti","n":"Fuochismo","s":["Fuochismo"],"prova":"Predisporre almeno tre tipi di fuoco e saperne accendere uno anche in condizioni avverse.","cosa":"Si lavora sul fuoco della pattuglia: legna, strutture, sicurezza e spegnimento senza lasciare tracce.","output":"Una scheda dei fuochi provati, con quando usare ciascuno.","fisico":"Medio","demo":true},
+{"id":"E4","ctx":"Erranti","n":"Campismo","s":["Campismo"],"prova":"Progettare e realizzare la disposizione del sottocampo in base al terreno e alle esigenze di pattuglia e Reparto.","cosa":"La pattuglia riguarda il proprio angolo di sottocampo e lo rende più comodo con soluzioni pratiche.","output":"La pianta del sottocampo ridisegnata e una lista di migliorie fatte.","fisico":"Medio","demo":true},
+{"id":"E5","ctx":"Erranti","n":"Pionierismo","s":["Pionierismo"],"prova":"Progettare e realizzare le principali costruzioni da campo (tavolo, cucina, sedute, coperture).","cosa":"Una costruzione utile al proprio angolo di pattuglia, dal progetto su carta alla prova d'uso.","output":"Una costruzione funzionante e il suo progetto.","fisico":"Medio","demo":true},
+{"id":"E6","ctx":"Erranti","n":"Benessere","s":["Benessere"],"prova":"Usare almeno tre piante officinali per confezionare preparati e praticare una disciplina del benessere.","cosa":"Come si sta bene al campo: sonno, cura di sé, ritmi e piccole abitudini di pattuglia.","output":"Un patto di pattuglia sul benessere, scritto da loro.","fisico":"Basso","demo":true},
+{"id":"E7","ctx":"Erranti","n":"Trappeur","s":["Trappeur"],"prova":"Accendere un fuoco con acciarino ed esche naturali, costruire oggetti da bivacco e confezionare un kit di sopravvivenza personale.","cosa":"Tecniche di vita all'aperto applicate al sottocampo: usare quello che c'è, con ingegno e rispetto dell'ambiente.","output":"Un piccolo kit o attrezzo costruito dalla pattuglia.","fisico":"Medio","demo":true},
+{"id":"E8","ctx":"Erranti","n":"Impatto ambientale","s":["Impatto Ambientale"],"prova":"Analizzare il proprio impatto ambientale quotidiano e svolgere azioni concrete per ridurlo.","cosa":"La pattuglia misura che impronta lascia il proprio sottocampo e sceglie cosa cambiare subito.","output":"Tre azioni di riduzione dell'impatto da portare in Reparto.","fisico":"Basso","demo":true},
+
+{"id":"A1","ctx":"Avamposto","n":"Pionierismo (catapulte)","s":["Pionierismo"],"prova":"Progettare e realizzare una grande costruzione, coordinando la pattuglia.","cosa":"Nell'Avamposto la pattuglia progetta e costruisce una catapulta, poi la mette alla prova con una sfida.","output":"Il progetto della costruzione e le misure che hanno funzionato.","fisico":"Alto","demo":true},
+{"id":"A2","ctx":"Avamposto","n":"Sfide Globali","s":["Sfide Globali","Amicizia Internazionale"],"prova":"Conoscere le organizzazioni scout internazionali (WOSM, WAGGGS) e approfondire uno dei loro progetti.","cosa":"Una sfida a squadre su temi globali, dal confronto con altre pattuglie ad un'azione concreta.","output":"Un'idea di azione globale da proporre al Reparto.","fisico":"Basso","demo":true},
+{"id":"A3","ctx":"Avamposto","n":"Videomaking","s":["Videomaking"],"prova":"Realizzare un video originale di 3-5 minuti con la pattuglia, partendo da sceneggiatura e storyboard.","cosa":"Dalla storia al montaggio: la pattuglia realizza un breve video sul campo.","output":"Un video breve girato e montato dalla pattuglia.","fisico":"Basso","demo":true},
+{"id":"A4","ctx":"Avamposto","n":"Primo Soccorso","s":["Primo Soccorso"],"prova":"Saper effettuare piccole medicazioni e interventi di soccorso, anche con strumenti di fortuna, e fare una chiamata di soccorso.","cosa":"Simulazioni guidate di situazioni da campo: cosa fare, cosa non fare e quando chiamare aiuto.","output":"La cassetta di pattuglia controllata e una scheda di intervento.","fisico":"Medio","demo":true},
+{"id":"A5","ctx":"Avamposto","n":"Fuochismo","s":["Fuochismo"],"prova":"Predisporre almeno tre tipi di fuoco e saperne accendere uno anche in condizioni avverse.","cosa":"Un'area dedicata ai fuochi, con prove di accensione, legna diversa e fuochi per scopi diversi.","output":"Una scheda dei fuochi per usi diversi.","fisico":"Medio","demo":true},
+{"id":"A6","ctx":"Avamposto","n":"Cucina","s":["Cucina"],"prova":"Cucinare una preparazione base con diverse tecniche di cottura e mantenere in ordine l'attrezzatura.","cosa":"Una cucina attrezzata dove la pattuglia prepara un pasto completo con tecniche diverse.","output":"Un pasto condiviso e le ricette da portare a casa.","fisico":"Medio","demo":true},
+{"id":"A7","ctx":"Avamposto","n":"Artigianato (forgiatura)","s":["Artigianato"],"prova":"Progettare e realizzare un oggetto utile per la vita di pattuglia o di Reparto.","cosa":"Si lavora il metallo in sicurezza e si realizza un oggetto vero, dalla scelta del materiale alla finitura.","output":"Un oggetto per la pattuglia, realizzato dalle loro mani.","fisico":"Medio","demo":true},
+{"id":"A8","ctx":"Avamposto","n":"Giochi di Squadra","s":["Giochi di squadra"],"prova":"Organizzare un torneo con la propria pattuglia o il Reparto, sperimentandosi anche nell'arbitraggio.","cosa":"Giochi cooperativi e di sfida in cui la pattuglia decide strategie e regole.","output":"Tre giochi nuovi da proporre al proprio Reparto.","fisico":"Alto","demo":true},
+
+{"id":"C1","ctx":"Crocevia","n":"Hike naturalistici","s":["Esplorazione","Osservazione"],"prova":"Progettare e realizzare un hike in un luogo di proprio interesse ancora inesplorato.","cosa":"Un hike fuori campo con osservazione dell'ambiente, orientamento e documentazione di ciò che si incontra.","output":"Un piccolo reportage dell'esplorazione da presentare al Reparto.","fisico":"Alto","demo":true},
+{"id":"C2","ctx":"Crocevia","n":"Hike culturali","s":["Archeostoria","Folklore"],"prova":"Conoscere le tradizioni popolari di un'area geografica e farne vivere una al Reparto o alla pattuglia.","cosa":"Un cammino tra luoghi, storie e tradizioni del territorio che ospita il campo.","output":"Una tradizione locale rielaborata per il Reparto.","fisico":"Medio","demo":true},
+{"id":"C3","ctx":"Crocevia","n":"Vela","s":["Navigazione","Abilità Acquatiche"],"prova":"Conoscere i venti, le manovre e le dotazioni di sicurezza; armare e condurre un'imbarcazione a vela.","cosa":"Una giornata in barca con istruttori esterni: armare, manovrare e navigare in sicurezza.","output":"Il diario di bordo della pattuglia.","fisico":"Medio","demo":true},
+{"id":"C4","ctx":"Crocevia","n":"Canoa","s":["Abilità Acquatiche","Canottaggio"],"prova":"Utilizzare e manovrare con destrezza un'imbarcazione a remi, sapendo cosa fare in caso di rovesciamento.","cosa":"Pagaiare in sicurezza, imparare le manovre base e fare un piccolo percorso insieme.","output":"Un gioco o un'attività in acqua da proporre in Reparto.","fisico":"Alto","demo":true},
+{"id":"C5","ctx":"Crocevia","n":"Speleologia","s":["Esplorazione","Orientamento"],"prova":"Progettare e realizzare un'esplorazione in un luogo di proprio interesse ancora inesplorato.","cosa":"Una grotta, un casco e il buio da gestire con la guida degli esperti. Si progetta, si entra, si torna.","output":"Una mappa o un racconto dell'esplorazione.","fisico":"Alto","demo":true},
+{"id":"C6","ctx":"Crocevia","n":"Rafting","s":["Abilità Acquatiche","Canottaggio"],"prova":"Utilizzare e manovrare un'imbarcazione a remi in equipaggio, sapendo come comportarsi in caso di rovesciamento.","cosa":"Discesa di un fiume con guida esperta. L'equipaggio è la pattuglia: si rema insieme o non si va avanti.","output":"Una breve restituzione sul lavoro di equipaggio.","fisico":"Alto","demo":true},
+{"id":"C7","ctx":"Crocevia","n":"Servizio","s":["Impatto nella Comunità"],"prova":"Promuovere momenti di confronto e partecipare a iniziative locali di cittadinanza attiva.","cosa":"Un servizio concreto per il territorio, insieme ad una realtà locale.","output":"Qualcosa di utile lasciato al territorio e una storia da raccontare.","fisico":"Medio","demo":true},
+{"id":"C8","ctx":"Crocevia","n":"Carpenteria nautica","s":["Carpenteria Navale","Navigazione"],"prova":"Costruire una piccola imbarcazione e un'attrezzatura nautica di vario genere con l'aiuto della pattuglia.","cosa":"In un cantiere vero si costruiscono o riparano parti di imbarcazione e attrezzatura di bordo.","output":"Un'attrezzatura nautica costruita dalla pattuglia.","fisico":"Medio","demo":true}
+],
+"legami":[
+{
+"a": "E1",
+"b": "A3",
+"t": "Stessa storia, due linguaggi",
+"p": "Il fuoco di bivacco e il video partono entrambi da una scaletta: cosa raccontare, in che ordine, con quale ritmo. Chi ha animato sa tenere l'attenzione, chi gira un video sa cosa si vede davvero.",
+"q": "Che storia del nostro Reparto vorremmo raccontare, in scena e in video?"
+},
+{
+"a": "E1",
+"b": "A8",
+"t": "Guidare un gruppo",
+"p": "Animare e giocare chiedono la stessa cosa: spiegare in poco tempo, coinvolgere tutti, accorgersi di chi resta fuori.",
+"q": "Chi della pattuglia sa spiegare un gioco in un minuto?"
+},
+{
+"a": "E1",
+"b": "C2",
+"t": "Dalla tradizione alla scena",
+"p": "L'Hike culturale raccoglie canti, balli e storie del posto. L'animazione può trasformarli in un momento da far vivere agli altri.",
+"q": "Quale tradizione locale vorremmo far vivere al Reparto?"
+},
+{
+"a": "E2",
+"b": "A6",
+"t": "Dal piccolo al grande",
+"p": "Negli Erranti si migliora il pasto della propria cucina di pattuglia. Nell'Avamposto si lavora in una cucina attrezzata, con più tecniche e più persone.",
+"q": "Cosa del nostro pasto cambieremmo dopo aver visto una cucina attrezzata?"
+},
+{
+"a": "E2",
+"b": "A5",
+"t": "Il fuoco è metà della cucina",
+"p": "Che fuoco serve cambia come si cucina: calore, braci, tempi. I due corsi si completano.",
+"q": "Che fuoco useremmo per cucinare il menù che abbiamo in mente?"
+},
+{
+"a": "E2",
+"b": "C2",
+"t": "Cucina del posto",
+"p": "Le ricette locali sono tradizione e cucina insieme: un piatto tipico può contare per due specialità.",
+"q": "Quale piatto del posto sapremmo rifare in Reparto?"
+},
+{
+"a": "E3",
+"b": "A5",
+"t": "Stesso sapere, scala diversa",
+"p": "Nel sottocampo il fuoco serve a cucinare e a scaldarsi. Nell'Avamposto si provano più strutture e condizioni avverse.",
+"q": "Quali strutture di fuoco useremo davvero in Reparto?"
+},
+{
+"a": "E3",
+"b": "A4",
+"t": "Fuoco e sicurezza",
+"p": "Prevenire un incendio e curare una scottatura sono due facce della stessa responsabilità.",
+"q": "Cosa facciamo se qualcuno si scotta al fuoco della pattuglia?"
+},
+{
+"a": "E4",
+"b": "A1",
+"t": "Il sottocampo si costruisce",
+"p": "Campismo insegna a leggere il terreno e le esigenze. Pionierismo dà le costruzioni per rispondere.",
+"q": "Quale costruzione renderebbe più comodo il nostro angolo?"
+},
+{
+"a": "E4",
+"b": "A7",
+"t": "Oggetti che servono",
+"p": "Un buon sottocampo ha tanti piccoli oggetti utili. Artigianato permette di farli invece di comprarli.",
+"q": "Quale oggetto manca alla nostra pattuglia?"
+},
+{
+"a": "E4",
+"b": "C1",
+"t": "Cosa porto davvero",
+"p": "Un campo e un hike pongono la stessa domanda: cosa serve, cosa si lascia a casa, come si ripara. Il kit personale vale per entrambi.",
+"q": "Cosa metteremmo nel kit personale di ognuno?"
+},
+{
+"a": "E5",
+"b": "A1",
+"t": "Dal piccolo al grande",
+"p": "Prima una costruzione utile al proprio angolo, poi una grande costruzione da coordinare con tutta la pattuglia.",
+"q": "Chi coordinerebbe il cantiere e chi controllerebbe la sicurezza?"
+},
+{
+"a": "E5",
+"b": "A7",
+"t": "Dal progetto all'oggetto",
+"p": "Il pionierismo parte dal progetto su carta. L'artigianato porta lo stesso metodo su legno o metallo.",
+"q": "Che progetto sapremmo disegnare e poi costruire?"
+},
+{
+"a": "E5",
+"b": "C3",
+"t": "Nodi che cambiano nome",
+"p": "Molti nodi di pionierismo si ritrovano in barca come nodi marinareschi. Chi li conosce parte avanti.",
+"q": "Quali nodi sappiamo già e quali ci mancano per la barca?"
+},
+{
+"a": "E6",
+"b": "A4",
+"t": "Prevenire e intervenire",
+"p": "Il benessere previene i problemi, il primo soccorso interviene quando arrivano. Insieme formano una cultura della cura.",
+"q": "Cosa facciamo ogni giorno per stare bene e cosa facciamo se uno sta male?"
+},
+{
+"a": "E6",
+"b": "A8",
+"t": "Corpo e gioco",
+"p": "Muoversi, respirare e giocare con gli altri fanno parte dello stesso stile di vita. Un torneo può essere anche un momento di benessere.",
+"q": "Che momento di movimento vorremmo proporre al Reparto?"
+},
+{
+"a": "E6",
+"b": "C1",
+"t": "Il corpo in cammino",
+"p": "Camminare tutto il giorno mette alla prova ciò che si è imparato su sonno, respirazione e cura di sé.",
+"q": "Come ci prepariamo il corpo per una giornata di cammino?"
+},
+{
+"a": "E7",
+"b": "A5",
+"t": "Fuoco in condizioni difficili",
+"p": "Acciarino ed esche naturali sono la versione essenziale dell'accendere un fuoco anche con legna umida.",
+"q": "Sapremmo accendere un fuoco senza fiammiferi?"
+},
+{
+"a": "E7",
+"b": "A4",
+"t": "Strumenti di fortuna",
+"p": "Il kit di sopravvivenza e le medicazioni con mezzi di fortuna chiedono la stessa mente: usare quello che c'è.",
+"q": "Cosa c'è nel nostro zaino che servirebbe in un'emergenza?"
+},
+{
+"a": "E7",
+"b": "C1",
+"t": "Vivere con poco",
+"p": "L'hike con pernotto essenziale è il banco di prova di quello che si impara con i Trappeur.",
+"q": "Cosa potremmo lasciare a casa senza rimpianti?"
+},
+{
+"a": "E7",
+"b": "C5",
+"t": "Pochi mezzi, molta testa",
+"p": "Nel bosco come sottoterra si lavora con equipaggiamento ridotto e con la calma del gruppo.",
+"q": "Chi tiene la calma quando le cose vanno storte?"
+},
+{
+"a": "E8",
+"b": "A2",
+"t": "Dal proprio impatto ai grandi temi",
+"p": "Si parte da quanto pesa il proprio sottocampo e si arriva alle grandi sfide del mondo.",
+"q": "Quale piccola azione nostra vale anche per una sfida globale?"
+},
+{
+"a": "E8",
+"b": "A6",
+"t": "Mangiare sostenibile",
+"p": "Cosa si cucina e da dove viene è una delle voci che pesano di più sull'ambiente.",
+"q": "Quanto spreca la nostra cucina di pattuglia?"
+},
+{
+"a": "E8",
+"b": "C7",
+"t": "Dall'analisi all'azione",
+"p": "Dopo aver misurato l'impatto, il servizio porta un'azione concreta sul territorio.",
+"q": "Cosa lasceremmo di utile al territorio che ci ospita?"
+},
+{
+"a": "E8",
+"b": "C4",
+"t": "Il fiume come ambiente",
+"p": "Navigare un fiume è anche osservare l'ambiente da vicino e chiedersi quanto lo rispettiamo.",
+"q": "Cosa facciamo perché il fiume resti com'era?"
+},
+{
+"a": "A1",
+"b": "C8",
+"t": "Costruire che galleggia",
+"p": "Gli stessi principi, legature e progetto, cambiano quando la costruzione deve stare a galla.",
+"q": "Cosa cambia se la nostra costruzione deve galleggiare?"
+},
+{
+"a": "A7",
+"b": "C8",
+"t": "Materiali e attrezzatura",
+"p": "Chi ha lavorato un materiale ritrova nel cantiere nautico gli stessi gesti: misurare, tagliare, finire.",
+"q": "Quale attrezzo di bordo sapremmo costruire?"
+},
+{
+"a": "A4",
+"b": "C4",
+"t": "Quando ci si rovescia",
+"p": "In acqua il primo soccorso è parte del corso: si impara cosa fare con chi è in difficoltà.",
+"q": "Chi sa fare cosa se qualcuno cade in acqua?"
+},
+{
+"a": "A4",
+"b": "C6",
+"t": "Soccorso in acqua",
+"p": "Il rafting mette alla prova la capacità di recuperare un compagno e di chiedere aiuto.",
+"q": "Chi dà l'allarme e come?"
+},
+{
+"a": "A4",
+"b": "C5",
+"t": "L'imprevisto lontano dai soccorsi",
+"p": "In grotta si impara a prevenire e gestire un problema con pochi mezzi.",
+"q": "Cosa porteremmo in una cassetta di primo soccorso da grotta?"
+},
+{
+"a": "A2",
+"b": "C7",
+"t": "Dal pensiero all'azione",
+"p": "Sfide Globali fa ragionare, Servizio fa fare: il secondo è la prova pratica del primo.",
+"q": "Quale idea della sfida diventerebbe un servizio?"
+},
+{
+"a": "A2",
+"b": "C2",
+"t": "Culture a confronto",
+"p": "Conoscere realtà diverse e tradizioni locali sono due modi di allargare lo sguardo.",
+"q": "Cosa scopriamo di noi guardando una cultura diversa?"
+},
+{
+"a": "A3",
+"b": "C1",
+"t": "Documentare un'esplorazione",
+"p": "Il reportage è una prova dell'Esplorazione. Il videomaking ne dà il linguaggio.",
+"q": "Cosa merita di essere filmato in un hike?"
+},
+{
+"a": "A3",
+"b": "C2",
+"t": "Raccontare un luogo",
+"p": "Un luogo e le sue storie diventano un video breve da portare in Reparto.",
+"q": "Quale storia del luogo racconteremmo in tre minuti?"
+},
+{
+"a": "A8",
+"b": "C6",
+"t": "L'equipaggio come squadra",
+"p": "Remare insieme è un gioco di squadra con ruoli veri. Chi ha giocato sa ascoltare.",
+"q": "Come ci dividiamo i ruoli a bordo?"
+},
+{
+"a": "A8",
+"b": "C3",
+"t": "Sana competizione",
+"p": "La vela e il torneo condividono sfida, regata e regole. Competere bene si impara.",
+"q": "Come gareggiamo senza dimenticare gli altri?"
+},
+{
+"a": "A5",
+"b": "C1",
+"t": "Fuoco in cammino",
+"p": "Un hike con pernotto chiede un fuoco rapido, piccolo e sicuro.",
+"q": "Che fuoco accenderemmo la sera al bivacco?"
+},
+{
+"a": "A6",
+"b": "C1",
+"t": "Cucinare lontano da casa",
+"p": "Cosa si mangia in un hike? Cucinare leggero e senza spreco è un'altra sfida.",
+"q": "Cosa cucineremmo con quello che portiamo sulle spalle?"
+}
+],
+"percorsi":[
+ {"n":"Sopravvivere bene","filo":"Dalla vita all'aperto alla cura degli altri.","c":["E7","A4","C1"]},
+ {"n":"Costruire e navigare","filo":"Dal nodo alla barca: il progetto è sempre il centro.","c":["E5","A7","C8"]},
+ {"n":"Il campo al servizio","filo":"Un campo che funziona e che lascia qualcosa dietro di sé.","c":["E4","A6","C7"]},
+ {"n":"Voce e racconto","filo":"Raccontare quello che si fa, in scena, in video e sul territorio.","c":["E1","A3","C2"]},
+ {"n":"Acqua e ambiente","filo":"Dal proprio impatto ai grandi temi, fino all'acqua vera.","c":["E8","A2","C4"]},
+ {"n":"Fuoco e movimento","filo":"Gioco, fuoco e fatica: un percorso più fisico.","c":["E3","A8","C5"]}
+]
+}
+</script>
+
+<script>
+(function(){
+"use strict";
+var D=JSON.parse(document.getElementById("dati").textContent);
+var CTX=["Crocevia","Avamposto","Erranti"];
+var KEY="cn27_at_bozza_v1";
+var $=function(s){return document.querySelector(s)};
+var by={};D.corsi.forEach(function(c){by[c.id]=c});
+
+function areaOf(sp){return D.spec[sp]?D.spec[sp][1]:null}
+function tipoOf(sp){return D.spec[sp]?D.spec[sp][0]:null}
+function areeCorso(c){var r=[];c.s.forEach(function(s){var a=areaOf(s);if(a&&r.indexOf(a)<0)r.push(a)});return r}
+function colClass(a){return D.aree[a].c}
+
+var opened={};
+var state={ctx:null,area:null,tipo:null,q:"",bozza:{Crocevia:[],Avamposto:[],Erranti:[]}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);CTX.forEach(function(k){if(Array.isArray(p[k]))state.bozza[k]=p[k].filter(function(i){return by[i]&&by[i].ctx===k}).slice(0,2)})}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state.bozza))}catch(e){}}
+function total(){return CTX.reduce(function(n,k){return n+state.bozza[k].length},0)}
+
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+
+/* filtri */
+function chip(parent,label,key,val,dot){
+  var b=el("button","chip");b.type="button";b.setAttribute("aria-pressed","false");b.dataset.k=key;b.dataset.v=val;
+  if(dot){var d=el("span","dot");d.style.background="var(--"+dot+")";b.appendChild(d)}
+  b.appendChild(document.createTextNode(label));parent.appendChild(b);return b}
+function buildFilters(){
+  chip($("#f-ctx"),"Tutti","ctx","",null).setAttribute("aria-pressed","true");
+  CTX.forEach(function(k){chip($("#f-ctx"),k,"ctx",k,null)});
+  chip($("#f-area"),"Tutte","area","",null).setAttribute("aria-pressed","true");
+  Object.keys(D.aree).forEach(function(a){chip($("#f-area"),D.aree[a].n,"area",a,D.aree[a].c)});
+  chip($("#f-tipo"),"Tutte","tipo","",null).setAttribute("aria-pressed","true");
+  chip($("#f-tipo"),"Verdi (scout)","tipo","verde",null);
+  chip($("#f-tipo"),"Gialle (interesse personale)","tipo","gialla",null);
+  ["#f-ctx","#f-area","#f-tipo"].forEach(function(id){
+    $(id).addEventListener("click",function(ev){
+      var b=ev.target.closest(".chip");if(!b)return;
+      var k=b.dataset.k;state[k]=b.dataset.v||null;
+      this.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+      renderGrid()})});
+  $("#q").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();renderGrid()});
+}
+
+function specChip(s){
+  var t=tipoOf(s),a=areaOf(s);
+  var e=el("span","sp "+(t||""));
+  if(a)e.style.background="var(--"+colClass(a)+"-t)";
+  var r=el("span","ring");e.appendChild(r);e.appendChild(document.createTextNode(s));
+  e.title=(t==="verde"?"Specialità verde (scout)":"Specialità gialla (interesse personale)")+(a?" · "+D.aree[a].n:"");
+  return e}
+
+function match(c){
+  if(state.ctx&&c.ctx!==state.ctx)return false;
+  if(state.area&&areeCorso(c).indexOf(state.area)<0)return false;
+  if(state.tipo&&!c.s.some(function(s){return tipoOf(s)===state.tipo}))return false;
+  if(state.q){var h=(c.n+" "+c.s.join(" ")+" "+c.ctx+" "+c.cosa).toLowerCase();if(h.indexOf(state.q)<0)return false}
+  return true}
+
+function inBozza(id){var c=by[id];return state.bozza[c.ctx].indexOf(id)>=0}
+
+function nomiAree(c){return areeCorso(c).map(function(a){return D.aree[a].n})}
+var CUR={};(D.legami||[]).forEach(function(x){CUR[x.a+"|"+x.b]=x;CUR[x.b+"|"+x.a]=x});
+function legame(a,b){
+  var cu=CUR[a.id+"|"+b.id];if(cu)return {k:"cur",tipo:cu.t,t:cu.t+". "+cu.p,q:cu.q};
+  var sh=a.s.filter(function(x){return b.s.indexOf(x)>=0});
+  if(sh.length)return {k:"spec",t:"stessa specialità: "+sh.join(", ")};
+  var aa=areeCorso(a),bb=areeCorso(b),ar=aa.filter(function(x){return bb.indexOf(x)>=0});
+  if(ar.length)return {k:"area",t:"stessa area: "+ar.map(function(x){return D.aree[x].n}).join(", ")};
+  return null}
+function collegamenti(c){
+  var box=el("div","coll");box.appendChild(el("h4",null,"Collegamenti con gli altri contesti"));
+  var any=false;
+  CTX.forEach(function(k){
+    if(k===c.ctx)return;
+    var L=[];D.corsi.forEach(function(d){if(d.ctx!==k)return;var lg=legame(c,d);if(lg)L.push({d:d,lg:lg,sc:lg.k==="cur"?3:(lg.k==="spec"?2:1)})});
+    L.sort(function(x,y){return y.sc-x.sc});
+    var nc=L.filter(function(x){return x.sc===3}).length;
+    L=L.slice(0,Math.max(nc,nc>=2?nc:3));if(!L.length)return;any=true;
+    var g=el("div","cgrp");g.appendChild(el("span","gl",k));
+    L.forEach(function(x){
+      var b=el("button","lnk "+colClass(areeCorso(x.d)[0]||"CR"));b.type="button";b.dataset.go=x.d.id;
+      b.appendChild(el("b",null,x.d.n));
+      if(x.lg.k==="cur"){var tt=el("span","tipo",x.lg.tipo);b.appendChild(tt);b.appendChild(el("span",null,x.lg.t.slice(x.lg.tipo.length+2)));var q=el("span","qq","Chiedetevi: "+x.lg.q);b.appendChild(q)}
+      else b.appendChild(el("span",null,x.lg.t));
+      g.appendChild(b)});
+    box.appendChild(g)});
+  if(!any)box.appendChild(el("p","hint","Nessun legame diretto con gli altri contesti."));
+  box.appendChild(el("p","flag","Collegamenti proposti da validare con i Maestri delle Tecniche."));
+  return box}
+
+function card(c){
+  var d=el("article","card");d.id="c-"+c.id;
+  var band=el("div","band");
+  var ar=areeCorso(c);
+  band.style.background=ar.length>1?"linear-gradient(90deg,"+ar.map(function(a,i){var p=Math.round(i*100/ar.length),q=Math.round((i+1)*100/ar.length);return "var(--"+colClass(a)+") "+p+"% "+q+"%"}).join(",")+")":(ar[0]?"var(--"+colClass(ar[0])+")":"var(--line)");
+  d.appendChild(band);
+  var b=el("div","card-b");
+  b.appendChild(el("span","ctx",c.ctx+" · "+D.contesti[c.ctx].dur));
+  b.appendChild(el("h3",null,c.n));
+  var sp=el("div","specs");c.s.forEach(function(s){sp.appendChild(specChip(s))});b.appendChild(sp);
+  b.appendChild(el("p","short",c.cosa));
+  var mb=el("button","more","Scheda e collegamenti");mb.type="button";mb.setAttribute("aria-expanded",opened[c.id]?"true":"false");mb.dataset.more=c.id;b.appendChild(mb);
+  var det=el("div","det");det.hidden=!opened[c.id];det.id="d-"+c.id;
+  if(c.prova){var pp=el("p",null);pp.appendChild(el("strong",null,"Prova di PO: "));pp.appendChild(document.createTextNode(c.prova));det.appendChild(pp)}
+  else det.appendChild(el("p","flag","Prova di PO da definire con il Maestro della Tecnica."));
+  var o=el("p",null);o.appendChild(el("strong",null,"Cosa si porta a casa: "));o.appendChild(document.createTextNode(c.output));det.appendChild(o);
+  var f=el("p",null);f.appendChild(el("strong",null,"Impegno fisico: "));f.appendChild(document.createTextNode(c.fisico));det.appendChild(f);
+  det.appendChild(collegamenti(c));
+  if(c.demo)det.appendChild(el("p","flag","Descrizione e output: testo di esempio."));
+  b.appendChild(det);
+  d.appendChild(b);
+  var ft=el("div","card-f");
+  var btn=el("button","btn");btn.type="button";btn.dataset.id=c.id;
+  var on=inBozza(c.id);btn.textContent=on?"Nella bozza (togli)":"Aggiungi alla bozza";if(on)btn.classList.add("on");
+  btn.setAttribute("aria-pressed",on?"true":"false");
+  ft.appendChild(btn);d.appendChild(ft);return d}
+
+function resetFilters(){
+  state.ctx=state.area=state.tipo=null;state.q="";$("#q").value="";
+  ["#f-ctx","#f-area","#f-tipo"].forEach(function(id){$(id).querySelectorAll(".chip").forEach(function(x,i){x.setAttribute("aria-pressed",i===0?"true":"false")})})}
+function openCard(id,flash){
+  var c=document.getElementById("c-"+id);if(!c)return;
+  var det=document.getElementById("d-"+id),mb=c.querySelector(".more");
+  opened[id]=true;if(det){det.hidden=false;mb.setAttribute("aria-expanded","true")}
+  c.scrollIntoView({block:"start",behavior:"smooth"});
+  if(flash){c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}}
+function goTo(id){resetFilters();show("catalogo");renderGrid();openCard(id,true)}
+
+function renderGrid(){
+  var g=$("#grid");g.textContent="";
+  var l=D.corsi.filter(match);
+  $("#count").textContent=l.length+(l.length===1?" corso":" corsi")+" su "+D.corsi.length;
+  if(!l.length){g.appendChild(el("div","empty","Nessun corso con questi filtri. Togli un filtro o cambia la ricerca."));return}
+  l.forEach(function(c){g.appendChild(card(c))})}
+
+$("#grid").addEventListener("click",function(ev){
+  var g=ev.target.closest("button[data-go]");if(g){goTo(g.dataset.go);return}
+  var m=ev.target.closest("button[data-more]");
+  if(m){var id=m.dataset.more,det=document.getElementById("d-"+id),open=det.hidden;det.hidden=!open;try{if(open)history.replaceState(null,"","#corso-"+id)}catch(e){};opened[id]=open;m.setAttribute("aria-expanded",open?"true":"false");return}
+  var b=ev.target.closest("button[data-id]");if(!b)return;toggle(b.dataset.id)});
+
+function toast(m){var e=$("#msg");e.textContent=m;setTimeout(function(){if(e.textContent===m)e.textContent=""},4000)}
+function toggle(id){
+  var c=by[id],arr=state.bozza[c.ctx],i=arr.indexOf(id);
+  if(i>=0)arr.splice(i,1);
+  else{if(arr.length>=2){alert2("In "+c.ctx+" avete già due corsi nella bozza. Toglietene uno per aggiungere "+c.n+".");return}arr.push(id)}
+  save();renderAll()}
+function alert2(m){var n=$("#demo-note");n.querySelector("p").innerHTML="";n.querySelector("p").appendChild(el("strong",null,"Attenzione. "));n.querySelector("p").appendChild(document.createTextNode(m));n.scrollIntoView({block:"nearest"});setTimeout(resetNote,5000)}
+var noteHTML=$("#demo-note").innerHTML;function resetNote(){$("#demo-note").innerHTML=noteHTML}
+
+/* percorsi */
+function renderPaths(){
+  var P=$("#paths");P.textContent="";
+  D.percorsi.forEach(function(p){
+    var d=el("article","path");d.appendChild(el("h3",null,p.n));d.appendChild(el("p","filo",p.filo));
+    var ol=el("ol","steps");
+    p.c.forEach(function(id,i){var c=by[id];var li=el("li");li.appendChild(el("span","tag",c.ctx));
+      var w=el("div");var nb=el("button","more",c.n);nb.type="button";nb.style.fontSize="15px";nb.style.padding="0";nb.setAttribute("aria-label","Apri la scheda di "+c.n);nb.addEventListener("click",function(){goTo(id)});nb.className="";nb.style.cssText="background:none;border:0;padding:0;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;text-align:left;text-decoration:underline";w.appendChild(nb);var sp=el("div","specs");c.s.forEach(function(s){sp.appendChild(specChip(s))});w.appendChild(sp);li.appendChild(w);if(i>0){var lg=legame(by[p.c[i-1]],c);li.appendChild(el("span"));var vv=el("div","hint","Dal corso precedente · "+(lg?lg.t:"aree diverse, si allarga lo sguardo"));vv.style.marginTop="-4px";w.appendChild(vv)}
+      ol.appendChild(li)});
+    d.appendChild(ol);
+    var ar=[];p.c.forEach(function(id){areeCorso(by[id]).forEach(function(a){if(ar.indexOf(a)<0)ar.push(a)})});
+    var ad=el("div","areas");ar.forEach(function(a){var s=el("span","sp");s.style.background="var(--"+colClass(a)+"-t)";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));ad.appendChild(s)});
+    d.appendChild(ad);
+    d.appendChild(el("p","hint",ar.length>=3?"Tocca "+ar.length+" aree PEG: un percorso ampio.":"Tocca "+ar.length+(ar.length===1?" area PEG: un percorso a fuoco.":" aree PEG.")));
+    var b=el("button","btn");b.type="button";b.textContent="Parti da questo percorso";b.addEventListener("click",function(){
+      CTX.forEach(function(k){state.bozza[k]=[]});p.c.forEach(function(id){state.bozza[by[id].ctx].push(id)});save();renderAll();show("bozza")});
+    d.appendChild(b);P.appendChild(d)})}
+
+/* bozza */
+function renderBozza(){
+  var S=$("#slots");S.textContent="";
+  CTX.forEach(function(k){
+    var col=el("div","slot-col");col.appendChild(el("h3",null,k));
+    for(var i=0;i<2;i++){
+      var id=state.bozza[k][i];var s=el("div","slot"+(id?"":" vuoto"));s.appendChild(el("span","pos",(i+1)+"ª"));
+      if(id){var c=by[id];var w=el("div","nm",c.n);w.appendChild(el("span","sm",c.s.join(" · ")));s.appendChild(w);
+        var m=el("div","mini");
+        var up=el("button",null,"↑");up.type="button";up.title="Sposta in su";up.setAttribute("aria-label","Sposta "+c.n+" in su");up.disabled=i===0;
+        up.addEventListener("click",function(kk){return function(){var a=state.bozza[kk];var t=a[0];a[0]=a[1];a[1]=t;save();renderAll()}}(k));
+        var dn=el("button",null,"↓");dn.type="button";dn.title="Sposta in giù";dn.setAttribute("aria-label","Sposta "+c.n+" in giù");dn.disabled=i===1||state.bozza[k].length<2;
+        dn.addEventListener("click",function(kk){return function(){var a=state.bozza[kk];var t=a[0];a[0]=a[1];a[1]=t;save();renderAll()}}(k));
+        var x=el("button",null,"×");x.type="button";x.title="Togli";x.setAttribute("aria-label","Togli "+c.n);
+        x.addEventListener("click",function(ii){return function(){toggle(ii)}}(id));
+        m.appendChild(up);m.appendChild(dn);m.appendChild(x);s.appendChild(m)}
+      else{s.appendChild(el("span",null,"Nessun corso scelto"));s.appendChild(el("span"))}
+      col.appendChild(s)}
+    S.appendChild(col)});
+  var ar=[],n=0;CTX.forEach(function(k){state.bozza[k].forEach(function(id){n++;areeCorso(by[id]).forEach(function(a){if(ar.indexOf(a)<0)ar.push(a)})})});
+  var A=$("#bozza-aree");A.textContent="";
+  ar.forEach(function(a){var s=el("span","sp");s.style.background="var(--"+colClass(a)+"-t)";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));A.appendChild(s)});
+  $("#bozza-nota").textContent=!n?"Aggiungete almeno un corso dal catalogo per vedere quali aree toccate.":
+    ar.length>=3?"La vostra bozza tocca "+ar.length+" aree PEG, quindi è varia.":
+    "La vostra bozza tocca "+ar.length+(ar.length===1?" sola area PEG":" aree PEG")+". Se volete allargare lo sguardo, guardate un corso di un'altra area.";
+  var ul=$("#bozza-leg");ul.textContent="";
+  var ids=[];CTX.forEach(function(k){state.bozza[k].forEach(function(id){ids.push(id)})});
+  for(var i=0;i<ids.length;i++)for(var j=i+1;j<ids.length;j++){var A=by[ids[i]],B=by[ids[j]];if(A.ctx===B.ctx)continue;var lg=legame(A,B);if(lg)ul.appendChild(el("li",null,A.n+" ("+A.ctx+") e "+B.n+" ("+B.ctx+"): "+lg.t))}
+  if(ids.length>1&&!ul.children.length)ul.appendChild(el("li",null,"Nessun legame diretto fra le vostre scelte: percorso molto vario."));
+  $("#riepilogo").value=riepilogo();
+  $("#cnt").textContent=n}
+
+function riepilogo(){
+  var L=["Bozza di pattuglia per le Avventure Tecniche · CN27","(non è un'iscrizione: le preferenze le indica il Capo Reparto)",""];
+  CTX.forEach(function(k){L.push(k.toUpperCase());
+    for(var i=0;i<2;i++){var id=state.bozza[k][i];L.push(" "+(i+1)+"ª preferenza: "+(id?by[id].n+" ("+by[id].s.join(", ")+")":"da decidere"))}
+    L.push("")});
+  L.push("Pattuglia: ____________   Reparto: ____________   Data del CdP: ____________");
+  return L.join("\n")}
+
+$("#copia").addEventListener("click",function(){
+  var t=$("#riepilogo").value;
+  function fallback(){var ta=$("#riepilogo");ta.focus();ta.select();toast("Selezionato: copialo con il tuo comando di copia.")}
+  try{navigator.clipboard.writeText(t).then(function(){toast("Copiato.")},fallback)}catch(e){fallback()}});
+$("#svuota").addEventListener("click",function(){CTX.forEach(function(k){state.bozza[k]=[]});save();renderAll();toast("Bozza svuotata.")});
+
+/* info */
+function renderInfo(){
+  var C=$("#ctxinfo");C.textContent="";
+  CTX.forEach(function(k){var b=el("div","ctxbox");b.appendChild(el("b",null,k));b.appendChild(el("span",null,D.contesti[k].d));C.appendChild(b)});
+  var L=$("#legend");L.textContent="";
+  var r1=el("div","specs");Object.keys(D.aree).forEach(function(a){var s=el("span","sp");s.style.background="var(--"+colClass(a)+"-t)";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));r1.appendChild(s)});
+  L.appendChild(el("p",null,"Lo sfondo indica l'area PEG:"));L.appendChild(r1);
+  var r2=el("div","specs");var a=el("span","sp verde");a.appendChild(el("span","ring"));a.appendChild(document.createTextNode("Specialità verde: scout"));r2.appendChild(a);
+  var b=el("span","sp gialla");b.appendChild(el("span","ring"));b.appendChild(document.createTextNode("Specialità gialla: interesse personale"));r2.appendChild(b);
+  L.appendChild(el("p",null,"L'anello indica il tipo di specialità:"));L.appendChild(r2)}
+
+/* navigazione */
+function show(v){
+  ["home","catalogo","percorsi","bozza","info"].forEach(function(k){$("#v-"+k).hidden=k!==v;$("#t-"+k).setAttribute("aria-selected",k===v?"true":"false")});
+  $("#demo-note").hidden=(v==="bozza"||v==="info");window.scrollTo(0,0);
+  try{history.replaceState(null,"","#"+v)}catch(e){}}
+$("#tabs").addEventListener("click",function(ev){var b=ev.target.closest(".tab");if(b)show(b.dataset.v)});
+window.addEventListener("hashchange",function(){route(location.hash.slice(1))});
+
+function buildHome(){
+  var C=$("#ctxcards");C.textContent="";
+  CTX.forEach(function(k){
+    var l=D.corsi.filter(function(c){return c.ctx===k});
+    var d=el("article","ccard");d.appendChild(el("span","nn",l.length+" corsi"));d.appendChild(el("h3",null,k));
+    d.appendChild(el("p",null,D.contesti[k].d));
+    d.appendChild(el("p","names",l.map(function(c){return c.n}).join(" · ")));
+    var b=el("button","btn",'Vedi i corsi del '+k);b.type="button";b.textContent="Vedi i corsi: "+k;
+    b.addEventListener("click",function(){resetFilters();state.ctx=k;var ch=$("#f-ctx").querySelectorAll(".chip");ch.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.v===k?"true":"false")});renderGrid();show("catalogo")});
+    d.appendChild(b);C.appendChild(d)});
+  $("#go-cat").addEventListener("click",function(){show("catalogo")});
+  $("#go-perc").addEventListener("click",function(){show("percorsi")})}
+function renderAll(){renderGrid();renderBozza()}
+buildFilters();renderPaths();renderInfo();renderAll();
+function route(h){
+  if(h.indexOf("corso-")===0){var id=h.slice(6).toUpperCase();if(by[id]){goTo(id);return true}}
+  if(["home","catalogo","percorsi","bozza","info"].indexOf(h)>=0){show(h);return true}
+  return false}
+buildHome();
+route(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>

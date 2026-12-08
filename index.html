@@ -57,6 +57,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
       <button class="tab" role="tab" id="t-home" aria-selected="true" data-v="home">Home</button>
       <button class="tab" role="tab" id="t-catalogo" aria-selected="false" data-v="catalogo">Catalogo</button>
       <button class="tab" role="tab" id="t-percorsi" aria-selected="false" data-v="percorsi">Percorsi</button>
+      <button class="tab" role="tab" id="t-missione" aria-selected="false" data-v="missione">Missione</button>
       <button class="tab" role="tab" id="t-bozza" aria-selected="false" data-v="bozza">La nostra bozza <span class="n" id="cnt">0</span></button>
       <button class="tab" role="tab" id="t-info" aria-selected="false" data-v="info">Come funziona</button>
     </div>
@@ -64,7 +65,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 </header>
 
 <main>
-<div class="notice" id="demo-note"><p><strong>Versione dimostrativa.</strong> Elenco corsi, specialità e prove di Progressione Orizzontale arrivano dai documenti ufficiali. Le descrizioni di giornata, gli output e l'impegno fisico sono testi di esempio da sostituire con le schede dei Maestri delle Tecniche. Le schede con testi di esempio sono segnate. I collegamenti fra corsi sono proposte da validare con i Maestri.</p></div>
+<div class="notice" id="demo-note"><p><strong>Versione dimostrativa.</strong> Elenco corsi, specialità e prove di Progressione Orizzontale arrivano dai documenti ufficiali. Le descrizioni di giornata, gli output e l'impegno fisico sono testi di esempio da sostituire con le schede dei Maestri delle Tecniche. Le schede con testi di esempio sono segnate. I collegamenti fra corsi, i percorsi e la Missione di Pattuglia sono proposte di lavoro da validare con i Maestri.</p></div>
 
 <section id="v-home">
 <style>
@@ -93,7 +94,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
   <li><b>Seguite i collegamenti</b>Ogni corso suggerisce con quali altri si lega bene, con una domanda per il vostro Consiglio di Pattuglia.</li>
   <li><b>Preparate la bozza</b>Due corsi per contesto, in ordine di preferenza. Poi la portate al vostro Capo Reparto.</li>
 </ol>
-<div class="actions"><button class="btn pri" id="go-cat" type="button">Sfoglia i 24 corsi</button><button class="btn" id="go-perc" type="button">Vedi i percorsi</button></div>
+<div class="actions"><button class="btn pri" id="go-cat" type="button">Sfoglia i 24 corsi</button><button class="btn" id="go-perc" type="button">Vedi i 14 percorsi</button><button class="btn" id="go-mis2" type="button">Giocate la Missione</button></div>
 <p class="sitefoot">Campo Nazionale CNGEI 2027, Branca Esploratori. Questa pagina è uno strumento di consultazione: non iscrive nessuna pattuglia. Le preferenze le indica il Capo Reparto.</p>
 </section>
 
@@ -173,9 +174,44 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .steps b{display:block}
 .areas{display:flex;gap:6px;flex-wrap:wrap}
 .hint{font-size:14px;color:var(--muted)}
+.pq{margin:0;border-left:3px solid var(--accent);padding:2px 0 2px 10px;font-size:14px}
+.pq b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 </style>
-<p class="intro">Ogni pattuglia fa tre corsi in tre giorni diversi, uno per contesto. Questi percorsi mostrano come tre corsi possono tenersi insieme attraverso la stessa specialità o la stessa area PEG. Sono proposte di lavoro da validare con i Maestri delle Tecniche, non itinerari obbligati: la combinazione dipende anche dai giorni assegnati dal GdL.</p>
+<p class="intro">Ogni pattuglia fa tre corsi in tre giorni diversi, uno per contesto. Questi percorsi mostrano come tre corsi possono tenersi insieme attraverso la stessa specialità, la stessa area PEG o lo stesso filo. Ogni corso compare in almeno un percorso. Sono proposte di lavoro da validare con i Maestri delle Tecniche, non itinerari obbligati: la combinazione dipende anche dai giorni assegnati dal GdL.</p>
+<div class="notice" style="margin-bottom:14px"><p><strong>Non sapete da dove partire?</strong> Giocate la Missione di Pattuglia: sei prove, un minuto l'una, e trovate i corsi più adatti a voi. <button class="btn pri" id="go-mis" type="button" style="margin-left:6px">Giocate la Missione</button></p></div>
+<div class="frow" id="p-filter" style="margin-bottom:12px"></div>
+<p class="count" id="p-count"></p>
 <div class="paths" id="paths"></div>
+</section>
+
+<section id="v-missione" hidden>
+<style>
+.mis{max-width:640px}
+.mis-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:14px}
+.mis-card h2{font-family:var(--font-d);font-size:clamp(20px,5.5vw,26px);line-height:1.25;margin:0;text-wrap:balance}
+.mis-card p{margin:0}
+.mis-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.pips{display:flex;gap:6px}
+.pip{height:8px;flex:1;border-radius:4px;background:var(--line)}
+.pip.on{background:var(--accent)}
+.pip.cur{background:var(--ink)}
+.ans{display:grid;gap:8px}
+.an{display:flex;gap:12px;align-items:flex-start;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:12px 14px;cursor:pointer;min-height:52px;font-weight:500}
+.an .box{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--muted);margin-top:1px;display:grid;place-items:center;font-size:14px;font-weight:800;line-height:1}
+.an[aria-pressed="true"]{border-color:var(--accent);background:var(--surface)}
+.an[aria-pressed="true"] .box{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mis-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.mis-row .grow{flex:1}
+.res-title{font-family:var(--font-d);font-size:clamp(22px,6vw,30px);line-height:1.2;margin:0}
+.res-ctx{display:grid;gap:8px}
+.res-ctx h3{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pick{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg)}
+.pick .pos{font-weight:800;color:var(--accent);min-width:28px}
+.pick button.nm{background:none;border:0;padding:0;font-weight:700;font-size:16px;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pick .why{display:block;color:var(--muted);font-size:14px}
+.qlist{margin:0;padding-left:20px;display:grid;gap:6px}
+</style>
+<div class="mis"><div class="mis-card" id="mis-box"></div></div>
 </section>
 
 <section id="v-bozza" hidden>
@@ -254,331 +290,1204 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
 
 <script type="application/json" id="dati">
 {
-"nota":"MODIFICA QUI. Contesti, corsi e specialità arrivano dai documenti del settore e dall'elenco specialità. I campi cosa, output e fisico sono TESTI DI ESEMPIO (demo:true): sostituirli con le schede dei Maestri e togliere il flag.",
-"contesti":{
- "Crocevia":{"d":"Fuori dal campo, in ambienti naturali speciali. Il tragitto è al massimo di 2 ore tra andata e ritorno.","dur":"Giornata fuori campo"},
- "Avamposto":{"d":"Area fissa dentro il campo, allestita una volta e usata tutti i giorni. Qui si costruisce e si prova.","dur":"Giornata nell'Avamposto"},
- "Erranti":{"d":"I Capi Corso vengono nel sottocampo e lavorano sulle situazioni reali delle pattuglie.","dur":"Giornata nel proprio sottocampo"}
-},
-"aree":{
- "IC":{"n":"Impegno Civile","c":"ic"},
- "CO":{"n":"Corporeità","c":"co"},
- "CR":{"n":"Creatività","c":"cr"},
- "CA":{"n":"Carattere","c":"ca"}
-},
-"spec":{
- "Animazione":["verde","CA"],"Trappeur":["verde","CA"],"Primo Soccorso":["verde","CA"],"Videomaking":["gialla","CA"],
- "Cucina":["verde","CR"],"Fuochismo":["verde","CR"],"Campismo":["verde","CR"],"Pionierismo":["verde","CR"],"Navigazione":["verde","CR"],
- "Artigianato":["gialla","CR"],"Carpenteria Navale":["gialla","CR"],
- "Benessere":["gialla","CO"],"Giochi di squadra":["gialla","CO"],"Canottaggio":["gialla","CO"],
- "Abilità Acquatiche":["verde","CO"],"Esplorazione":["verde","CO"],"Orientamento":["verde","CO"],"Osservazione":["verde","CO"],
- "Impatto Ambientale":["verde","IC"],"Amicizia Internazionale":["verde","IC"],
- "Sfide Globali":["gialla","IC"],"Archeostoria":["gialla","IC"],"Folklore":["gialla","IC"],"Impatto nella Comunità":["gialla","IC"]
-},
-"corsi":[
-{"id":"E1","ctx":"Erranti","n":"Animazione","s":["Animazione"],"prova":"Programmare e animare un fuoco di bivacco con la propria pattuglia, curando scenografia e coinvolgimento del pubblico.","cosa":"I Capi Corso arrivano nel sottocampo. La pattuglia sceglie un momento della vita di sottocampo da animare e costruisce scaletta, scene e canti.","output":"Una scaletta di fuoco di bivacco pronta da riusare in Reparto.","fisico":"Basso","demo":true},
-{"id":"E2","ctx":"Erranti","n":"Cucina","s":["Cucina"],"prova":"Progettare e realizzare un menù giornaliero per la pattuglia con almeno due tecniche di cottura, tenendo conto di esigenze alimentari diverse.","cosa":"Si parte dalla cucina di pattuglia così com'è. La pattuglia migliora un pasto vero, dalla conservazione dei cibi alla cottura.","output":"Il menù e due ricette provate, scritti nel quaderno di pattuglia.","fisico":"Basso","demo":true},
-{"id":"E3","ctx":"Erranti","n":"Fuochismo","s":["Fuochismo"],"prova":"Predisporre almeno tre tipi di fuoco e saperne accendere uno anche in condizioni avverse.","cosa":"Si lavora sul fuoco della pattuglia: legna, strutture, sicurezza e spegnimento senza lasciare tracce.","output":"Una scheda dei fuochi provati, con quando usare ciascuno.","fisico":"Medio","demo":true},
-{"id":"E4","ctx":"Erranti","n":"Campismo","s":["Campismo"],"prova":"Progettare e realizzare la disposizione del sottocampo in base al terreno e alle esigenze di pattuglia e Reparto.","cosa":"La pattuglia riguarda il proprio angolo di sottocampo e lo rende più comodo con soluzioni pratiche.","output":"La pianta del sottocampo ridisegnata e una lista di migliorie fatte.","fisico":"Medio","demo":true},
-{"id":"E5","ctx":"Erranti","n":"Pionierismo","s":["Pionierismo"],"prova":"Progettare e realizzare le principali costruzioni da campo (tavolo, cucina, sedute, coperture).","cosa":"Una costruzione utile al proprio angolo di pattuglia, dal progetto su carta alla prova d'uso.","output":"Una costruzione funzionante e il suo progetto.","fisico":"Medio","demo":true},
-{"id":"E6","ctx":"Erranti","n":"Benessere","s":["Benessere"],"prova":"Usare almeno tre piante officinali per confezionare preparati e praticare una disciplina del benessere.","cosa":"Come si sta bene al campo: sonno, cura di sé, ritmi e piccole abitudini di pattuglia.","output":"Un patto di pattuglia sul benessere, scritto da loro.","fisico":"Basso","demo":true},
-{"id":"E7","ctx":"Erranti","n":"Trappeur","s":["Trappeur"],"prova":"Accendere un fuoco con acciarino ed esche naturali, costruire oggetti da bivacco e confezionare un kit di sopravvivenza personale.","cosa":"Tecniche di vita all'aperto applicate al sottocampo: usare quello che c'è, con ingegno e rispetto dell'ambiente.","output":"Un piccolo kit o attrezzo costruito dalla pattuglia.","fisico":"Medio","demo":true},
-{"id":"E8","ctx":"Erranti","n":"Impatto ambientale","s":["Impatto Ambientale"],"prova":"Analizzare il proprio impatto ambientale quotidiano e svolgere azioni concrete per ridurlo.","cosa":"La pattuglia misura che impronta lascia il proprio sottocampo e sceglie cosa cambiare subito.","output":"Tre azioni di riduzione dell'impatto da portare in Reparto.","fisico":"Basso","demo":true},
-
-{"id":"A1","ctx":"Avamposto","n":"Pionierismo (catapulte)","s":["Pionierismo"],"prova":"Progettare e realizzare una grande costruzione, coordinando la pattuglia.","cosa":"Nell'Avamposto la pattuglia progetta e costruisce una catapulta, poi la mette alla prova con una sfida.","output":"Il progetto della costruzione e le misure che hanno funzionato.","fisico":"Alto","demo":true},
-{"id":"A2","ctx":"Avamposto","n":"Sfide Globali","s":["Sfide Globali","Amicizia Internazionale"],"prova":"Conoscere le organizzazioni scout internazionali (WOSM, WAGGGS) e approfondire uno dei loro progetti.","cosa":"Una sfida a squadre su temi globali, dal confronto con altre pattuglie ad un'azione concreta.","output":"Un'idea di azione globale da proporre al Reparto.","fisico":"Basso","demo":true},
-{"id":"A3","ctx":"Avamposto","n":"Videomaking","s":["Videomaking"],"prova":"Realizzare un video originale di 3-5 minuti con la pattuglia, partendo da sceneggiatura e storyboard.","cosa":"Dalla storia al montaggio: la pattuglia realizza un breve video sul campo.","output":"Un video breve girato e montato dalla pattuglia.","fisico":"Basso","demo":true},
-{"id":"A4","ctx":"Avamposto","n":"Primo Soccorso","s":["Primo Soccorso"],"prova":"Saper effettuare piccole medicazioni e interventi di soccorso, anche con strumenti di fortuna, e fare una chiamata di soccorso.","cosa":"Simulazioni guidate di situazioni da campo: cosa fare, cosa non fare e quando chiamare aiuto.","output":"La cassetta di pattuglia controllata e una scheda di intervento.","fisico":"Medio","demo":true},
-{"id":"A5","ctx":"Avamposto","n":"Fuochismo","s":["Fuochismo"],"prova":"Predisporre almeno tre tipi di fuoco e saperne accendere uno anche in condizioni avverse.","cosa":"Un'area dedicata ai fuochi, con prove di accensione, legna diversa e fuochi per scopi diversi.","output":"Una scheda dei fuochi per usi diversi.","fisico":"Medio","demo":true},
-{"id":"A6","ctx":"Avamposto","n":"Cucina","s":["Cucina"],"prova":"Cucinare una preparazione base con diverse tecniche di cottura e mantenere in ordine l'attrezzatura.","cosa":"Una cucina attrezzata dove la pattuglia prepara un pasto completo con tecniche diverse.","output":"Un pasto condiviso e le ricette da portare a casa.","fisico":"Medio","demo":true},
-{"id":"A7","ctx":"Avamposto","n":"Artigianato (forgiatura)","s":["Artigianato"],"prova":"Progettare e realizzare un oggetto utile per la vita di pattuglia o di Reparto.","cosa":"Si lavora il metallo in sicurezza e si realizza un oggetto vero, dalla scelta del materiale alla finitura.","output":"Un oggetto per la pattuglia, realizzato dalle loro mani.","fisico":"Medio","demo":true},
-{"id":"A8","ctx":"Avamposto","n":"Giochi di Squadra","s":["Giochi di squadra"],"prova":"Organizzare un torneo con la propria pattuglia o il Reparto, sperimentandosi anche nell'arbitraggio.","cosa":"Giochi cooperativi e di sfida in cui la pattuglia decide strategie e regole.","output":"Tre giochi nuovi da proporre al proprio Reparto.","fisico":"Alto","demo":true},
-
-{"id":"C1","ctx":"Crocevia","n":"Hike naturalistici","s":["Esplorazione","Osservazione"],"prova":"Progettare e realizzare un hike in un luogo di proprio interesse ancora inesplorato.","cosa":"Un hike fuori campo con osservazione dell'ambiente, orientamento e documentazione di ciò che si incontra.","output":"Un piccolo reportage dell'esplorazione da presentare al Reparto.","fisico":"Alto","demo":true},
-{"id":"C2","ctx":"Crocevia","n":"Hike culturali","s":["Archeostoria","Folklore"],"prova":"Conoscere le tradizioni popolari di un'area geografica e farne vivere una al Reparto o alla pattuglia.","cosa":"Un cammino tra luoghi, storie e tradizioni del territorio che ospita il campo.","output":"Una tradizione locale rielaborata per il Reparto.","fisico":"Medio","demo":true},
-{"id":"C3","ctx":"Crocevia","n":"Vela","s":["Navigazione","Abilità Acquatiche"],"prova":"Conoscere i venti, le manovre e le dotazioni di sicurezza; armare e condurre un'imbarcazione a vela.","cosa":"Una giornata in barca con istruttori esterni: armare, manovrare e navigare in sicurezza.","output":"Il diario di bordo della pattuglia.","fisico":"Medio","demo":true},
-{"id":"C4","ctx":"Crocevia","n":"Canoa","s":["Abilità Acquatiche","Canottaggio"],"prova":"Utilizzare e manovrare con destrezza un'imbarcazione a remi, sapendo cosa fare in caso di rovesciamento.","cosa":"Pagaiare in sicurezza, imparare le manovre base e fare un piccolo percorso insieme.","output":"Un gioco o un'attività in acqua da proporre in Reparto.","fisico":"Alto","demo":true},
-{"id":"C5","ctx":"Crocevia","n":"Speleologia","s":["Esplorazione","Orientamento"],"prova":"Progettare e realizzare un'esplorazione in un luogo di proprio interesse ancora inesplorato.","cosa":"Una grotta, un casco e il buio da gestire con la guida degli esperti. Si progetta, si entra, si torna.","output":"Una mappa o un racconto dell'esplorazione.","fisico":"Alto","demo":true},
-{"id":"C6","ctx":"Crocevia","n":"Rafting","s":["Abilità Acquatiche","Canottaggio"],"prova":"Utilizzare e manovrare un'imbarcazione a remi in equipaggio, sapendo come comportarsi in caso di rovesciamento.","cosa":"Discesa di un fiume con guida esperta. L'equipaggio è la pattuglia: si rema insieme o non si va avanti.","output":"Una breve restituzione sul lavoro di equipaggio.","fisico":"Alto","demo":true},
-{"id":"C7","ctx":"Crocevia","n":"Servizio","s":["Impatto nella Comunità"],"prova":"Promuovere momenti di confronto e partecipare a iniziative locali di cittadinanza attiva.","cosa":"Un servizio concreto per il territorio, insieme ad una realtà locale.","output":"Qualcosa di utile lasciato al territorio e una storia da raccontare.","fisico":"Medio","demo":true},
-{"id":"C8","ctx":"Crocevia","n":"Carpenteria nautica","s":["Carpenteria Navale","Navigazione"],"prova":"Costruire una piccola imbarcazione e un'attrezzatura nautica di vario genere con l'aiuto della pattuglia.","cosa":"In un cantiere vero si costruiscono o riparano parti di imbarcazione e attrezzatura di bordo.","output":"Un'attrezzatura nautica costruita dalla pattuglia.","fisico":"Medio","demo":true}
-],
-"legami":[
-{
-"a": "E1",
-"b": "A3",
-"t": "Stessa storia, due linguaggi",
-"p": "Il fuoco di bivacco e il video partono entrambi da una scaletta: cosa raccontare, in che ordine, con quale ritmo. Chi ha animato sa tenere l'attenzione, chi gira un video sa cosa si vede davvero.",
-"q": "Che storia del nostro Reparto vorremmo raccontare, in scena e in video?"
-},
-{
-"a": "E1",
-"b": "A8",
-"t": "Guidare un gruppo",
-"p": "Animare e giocare chiedono la stessa cosa: spiegare in poco tempo, coinvolgere tutti, accorgersi di chi resta fuori.",
-"q": "Chi della pattuglia sa spiegare un gioco in un minuto?"
-},
-{
-"a": "E1",
-"b": "C2",
-"t": "Dalla tradizione alla scena",
-"p": "L'Hike culturale raccoglie canti, balli e storie del posto. L'animazione può trasformarli in un momento da far vivere agli altri.",
-"q": "Quale tradizione locale vorremmo far vivere al Reparto?"
-},
-{
-"a": "E2",
-"b": "A6",
-"t": "Dal piccolo al grande",
-"p": "Negli Erranti si migliora il pasto della propria cucina di pattuglia. Nell'Avamposto si lavora in una cucina attrezzata, con più tecniche e più persone.",
-"q": "Cosa del nostro pasto cambieremmo dopo aver visto una cucina attrezzata?"
-},
-{
-"a": "E2",
-"b": "A5",
-"t": "Il fuoco è metà della cucina",
-"p": "Che fuoco serve cambia come si cucina: calore, braci, tempi. I due corsi si completano.",
-"q": "Che fuoco useremmo per cucinare il menù che abbiamo in mente?"
-},
-{
-"a": "E2",
-"b": "C2",
-"t": "Cucina del posto",
-"p": "Le ricette locali sono tradizione e cucina insieme: un piatto tipico può contare per due specialità.",
-"q": "Quale piatto del posto sapremmo rifare in Reparto?"
-},
-{
-"a": "E3",
-"b": "A5",
-"t": "Stesso sapere, scala diversa",
-"p": "Nel sottocampo il fuoco serve a cucinare e a scaldarsi. Nell'Avamposto si provano più strutture e condizioni avverse.",
-"q": "Quali strutture di fuoco useremo davvero in Reparto?"
-},
-{
-"a": "E3",
-"b": "A4",
-"t": "Fuoco e sicurezza",
-"p": "Prevenire un incendio e curare una scottatura sono due facce della stessa responsabilità.",
-"q": "Cosa facciamo se qualcuno si scotta al fuoco della pattuglia?"
-},
-{
-"a": "E4",
-"b": "A1",
-"t": "Il sottocampo si costruisce",
-"p": "Campismo insegna a leggere il terreno e le esigenze. Pionierismo dà le costruzioni per rispondere.",
-"q": "Quale costruzione renderebbe più comodo il nostro angolo?"
-},
-{
-"a": "E4",
-"b": "A7",
-"t": "Oggetti che servono",
-"p": "Un buon sottocampo ha tanti piccoli oggetti utili. Artigianato permette di farli invece di comprarli.",
-"q": "Quale oggetto manca alla nostra pattuglia?"
-},
-{
-"a": "E4",
-"b": "C1",
-"t": "Cosa porto davvero",
-"p": "Un campo e un hike pongono la stessa domanda: cosa serve, cosa si lascia a casa, come si ripara. Il kit personale vale per entrambi.",
-"q": "Cosa metteremmo nel kit personale di ognuno?"
-},
-{
-"a": "E5",
-"b": "A1",
-"t": "Dal piccolo al grande",
-"p": "Prima una costruzione utile al proprio angolo, poi una grande costruzione da coordinare con tutta la pattuglia.",
-"q": "Chi coordinerebbe il cantiere e chi controllerebbe la sicurezza?"
-},
-{
-"a": "E5",
-"b": "A7",
-"t": "Dal progetto all'oggetto",
-"p": "Il pionierismo parte dal progetto su carta. L'artigianato porta lo stesso metodo su legno o metallo.",
-"q": "Che progetto sapremmo disegnare e poi costruire?"
-},
-{
-"a": "E5",
-"b": "C3",
-"t": "Nodi che cambiano nome",
-"p": "Molti nodi di pionierismo si ritrovano in barca come nodi marinareschi. Chi li conosce parte avanti.",
-"q": "Quali nodi sappiamo già e quali ci mancano per la barca?"
-},
-{
-"a": "E6",
-"b": "A4",
-"t": "Prevenire e intervenire",
-"p": "Il benessere previene i problemi, il primo soccorso interviene quando arrivano. Insieme formano una cultura della cura.",
-"q": "Cosa facciamo ogni giorno per stare bene e cosa facciamo se uno sta male?"
-},
-{
-"a": "E6",
-"b": "A8",
-"t": "Corpo e gioco",
-"p": "Muoversi, respirare e giocare con gli altri fanno parte dello stesso stile di vita. Un torneo può essere anche un momento di benessere.",
-"q": "Che momento di movimento vorremmo proporre al Reparto?"
-},
-{
-"a": "E6",
-"b": "C1",
-"t": "Il corpo in cammino",
-"p": "Camminare tutto il giorno mette alla prova ciò che si è imparato su sonno, respirazione e cura di sé.",
-"q": "Come ci prepariamo il corpo per una giornata di cammino?"
-},
-{
-"a": "E7",
-"b": "A5",
-"t": "Fuoco in condizioni difficili",
-"p": "Acciarino ed esche naturali sono la versione essenziale dell'accendere un fuoco anche con legna umida.",
-"q": "Sapremmo accendere un fuoco senza fiammiferi?"
-},
-{
-"a": "E7",
-"b": "A4",
-"t": "Strumenti di fortuna",
-"p": "Il kit di sopravvivenza e le medicazioni con mezzi di fortuna chiedono la stessa mente: usare quello che c'è.",
-"q": "Cosa c'è nel nostro zaino che servirebbe in un'emergenza?"
-},
-{
-"a": "E7",
-"b": "C1",
-"t": "Vivere con poco",
-"p": "L'hike con pernotto essenziale è il banco di prova di quello che si impara con i Trappeur.",
-"q": "Cosa potremmo lasciare a casa senza rimpianti?"
-},
-{
-"a": "E7",
-"b": "C5",
-"t": "Pochi mezzi, molta testa",
-"p": "Nel bosco come sottoterra si lavora con equipaggiamento ridotto e con la calma del gruppo.",
-"q": "Chi tiene la calma quando le cose vanno storte?"
-},
-{
-"a": "E8",
-"b": "A2",
-"t": "Dal proprio impatto ai grandi temi",
-"p": "Si parte da quanto pesa il proprio sottocampo e si arriva alle grandi sfide del mondo.",
-"q": "Quale piccola azione nostra vale anche per una sfida globale?"
-},
-{
-"a": "E8",
-"b": "A6",
-"t": "Mangiare sostenibile",
-"p": "Cosa si cucina e da dove viene è una delle voci che pesano di più sull'ambiente.",
-"q": "Quanto spreca la nostra cucina di pattuglia?"
-},
-{
-"a": "E8",
-"b": "C7",
-"t": "Dall'analisi all'azione",
-"p": "Dopo aver misurato l'impatto, il servizio porta un'azione concreta sul territorio.",
-"q": "Cosa lasceremmo di utile al territorio che ci ospita?"
-},
-{
-"a": "E8",
-"b": "C4",
-"t": "Il fiume come ambiente",
-"p": "Navigare un fiume è anche osservare l'ambiente da vicino e chiedersi quanto lo rispettiamo.",
-"q": "Cosa facciamo perché il fiume resti com'era?"
-},
-{
-"a": "A1",
-"b": "C8",
-"t": "Costruire che galleggia",
-"p": "Gli stessi principi, legature e progetto, cambiano quando la costruzione deve stare a galla.",
-"q": "Cosa cambia se la nostra costruzione deve galleggiare?"
-},
-{
-"a": "A7",
-"b": "C8",
-"t": "Materiali e attrezzatura",
-"p": "Chi ha lavorato un materiale ritrova nel cantiere nautico gli stessi gesti: misurare, tagliare, finire.",
-"q": "Quale attrezzo di bordo sapremmo costruire?"
-},
-{
-"a": "A4",
-"b": "C4",
-"t": "Quando ci si rovescia",
-"p": "In acqua il primo soccorso è parte del corso: si impara cosa fare con chi è in difficoltà.",
-"q": "Chi sa fare cosa se qualcuno cade in acqua?"
-},
-{
-"a": "A4",
-"b": "C6",
-"t": "Soccorso in acqua",
-"p": "Il rafting mette alla prova la capacità di recuperare un compagno e di chiedere aiuto.",
-"q": "Chi dà l'allarme e come?"
-},
-{
-"a": "A4",
-"b": "C5",
-"t": "L'imprevisto lontano dai soccorsi",
-"p": "In grotta si impara a prevenire e gestire un problema con pochi mezzi.",
-"q": "Cosa porteremmo in una cassetta di primo soccorso da grotta?"
-},
-{
-"a": "A2",
-"b": "C7",
-"t": "Dal pensiero all'azione",
-"p": "Sfide Globali fa ragionare, Servizio fa fare: il secondo è la prova pratica del primo.",
-"q": "Quale idea della sfida diventerebbe un servizio?"
-},
-{
-"a": "A2",
-"b": "C2",
-"t": "Culture a confronto",
-"p": "Conoscere realtà diverse e tradizioni locali sono due modi di allargare lo sguardo.",
-"q": "Cosa scopriamo di noi guardando una cultura diversa?"
-},
-{
-"a": "A3",
-"b": "C1",
-"t": "Documentare un'esplorazione",
-"p": "Il reportage è una prova dell'Esplorazione. Il videomaking ne dà il linguaggio.",
-"q": "Cosa merita di essere filmato in un hike?"
-},
-{
-"a": "A3",
-"b": "C2",
-"t": "Raccontare un luogo",
-"p": "Un luogo e le sue storie diventano un video breve da portare in Reparto.",
-"q": "Quale storia del luogo racconteremmo in tre minuti?"
-},
-{
-"a": "A8",
-"b": "C6",
-"t": "L'equipaggio come squadra",
-"p": "Remare insieme è un gioco di squadra con ruoli veri. Chi ha giocato sa ascoltare.",
-"q": "Come ci dividiamo i ruoli a bordo?"
-},
-{
-"a": "A8",
-"b": "C3",
-"t": "Sana competizione",
-"p": "La vela e il torneo condividono sfida, regata e regole. Competere bene si impara.",
-"q": "Come gareggiamo senza dimenticare gli altri?"
-},
-{
-"a": "A5",
-"b": "C1",
-"t": "Fuoco in cammino",
-"p": "Un hike con pernotto chiede un fuoco rapido, piccolo e sicuro.",
-"q": "Che fuoco accenderemmo la sera al bivacco?"
-},
-{
-"a": "A6",
-"b": "C1",
-"t": "Cucinare lontano da casa",
-"p": "Cosa si mangia in un hike? Cucinare leggero e senza spreco è un'altra sfida.",
-"q": "Cosa cucineremmo con quello che portiamo sulle spalle?"
-}
-],
-"percorsi":[
- {"n":"Sopravvivere bene","filo":"Dalla vita all'aperto alla cura degli altri.","c":["E7","A4","C1"]},
- {"n":"Costruire e navigare","filo":"Dal nodo alla barca: il progetto è sempre il centro.","c":["E5","A7","C8"]},
- {"n":"Il campo al servizio","filo":"Un campo che funziona e che lascia qualcosa dietro di sé.","c":["E4","A6","C7"]},
- {"n":"Voce e racconto","filo":"Raccontare quello che si fa, in scena, in video e sul territorio.","c":["E1","A3","C2"]},
- {"n":"Acqua e ambiente","filo":"Dal proprio impatto ai grandi temi, fino all'acqua vera.","c":["E8","A2","C4"]},
- {"n":"Fuoco e movimento","filo":"Gioco, fuoco e fatica: un percorso più fisico.","c":["E3","A8","C5"]}
-]
+ "nota": "MODIFICA QUI. Contesti, corsi e specialità arrivano dai documenti del settore e dall'elenco specialità. I campi cosa, output e fisico sono TESTI DI ESEMPIO (demo:true): sostituirli con le schede dei Maestri e togliere il flag.",
+ "contesti": {
+  "Crocevia": {
+   "d": "Fuori dal campo, in ambienti naturali speciali. Il tragitto è al massimo di 2 ore tra andata e ritorno.",
+   "dur": "Giornata fuori campo"
+  },
+  "Avamposto": {
+   "d": "Area fissa dentro il campo, allestita una volta e usata tutti i giorni. Qui si costruisce e si prova.",
+   "dur": "Giornata nell'Avamposto"
+  },
+  "Erranti": {
+   "d": "I Capi Corso vengono nel sottocampo e lavorano sulle situazioni reali delle pattuglie.",
+   "dur": "Giornata nel proprio sottocampo"
+  }
+ },
+ "aree": {
+  "IC": {
+   "n": "Impegno Civile",
+   "c": "ic"
+  },
+  "CO": {
+   "n": "Corporeità",
+   "c": "co"
+  },
+  "CR": {
+   "n": "Creatività",
+   "c": "cr"
+  },
+  "CA": {
+   "n": "Carattere",
+   "c": "ca"
+  }
+ },
+ "spec": {
+  "Animazione": [
+   "verde",
+   "CA"
+  ],
+  "Trappeur": [
+   "verde",
+   "CA"
+  ],
+  "Primo Soccorso": [
+   "verde",
+   "CA"
+  ],
+  "Videomaking": [
+   "gialla",
+   "CA"
+  ],
+  "Cucina": [
+   "verde",
+   "CR"
+  ],
+  "Fuochismo": [
+   "verde",
+   "CR"
+  ],
+  "Campismo": [
+   "verde",
+   "CR"
+  ],
+  "Pionierismo": [
+   "verde",
+   "CR"
+  ],
+  "Navigazione": [
+   "verde",
+   "CR"
+  ],
+  "Artigianato": [
+   "gialla",
+   "CR"
+  ],
+  "Carpenteria Navale": [
+   "gialla",
+   "CR"
+  ],
+  "Benessere": [
+   "gialla",
+   "CO"
+  ],
+  "Giochi di squadra": [
+   "gialla",
+   "CO"
+  ],
+  "Canottaggio": [
+   "gialla",
+   "CO"
+  ],
+  "Abilità Acquatiche": [
+   "verde",
+   "CO"
+  ],
+  "Esplorazione": [
+   "verde",
+   "CO"
+  ],
+  "Orientamento": [
+   "verde",
+   "CO"
+  ],
+  "Osservazione": [
+   "verde",
+   "CO"
+  ],
+  "Impatto Ambientale": [
+   "verde",
+   "IC"
+  ],
+  "Amicizia Internazionale": [
+   "verde",
+   "IC"
+  ],
+  "Sfide Globali": [
+   "gialla",
+   "IC"
+  ],
+  "Archeostoria": [
+   "gialla",
+   "IC"
+  ],
+  "Folklore": [
+   "gialla",
+   "IC"
+  ],
+  "Impatto nella Comunità": [
+   "gialla",
+   "IC"
+  ]
+ },
+ "corsi": [
+  {
+   "id": "E1",
+   "ctx": "Erranti",
+   "n": "Animazione",
+   "s": [
+    "Animazione"
+   ],
+   "prova": "Programmare e animare un fuoco di bivacco con la propria pattuglia, curando scenografia e coinvolgimento del pubblico.",
+   "cosa": "I Capi Corso arrivano nel sottocampo. La pattuglia sceglie un momento della vita di sottocampo da animare e costruisce scaletta, scene e canti.",
+   "output": "Una scaletta di fuoco di bivacco pronta da riusare in Reparto.",
+   "fisico": "Basso",
+   "demo": true
+  },
+  {
+   "id": "E2",
+   "ctx": "Erranti",
+   "n": "Cucina",
+   "s": [
+    "Cucina"
+   ],
+   "prova": "Progettare e realizzare un menù giornaliero per la pattuglia con almeno due tecniche di cottura, tenendo conto di esigenze alimentari diverse.",
+   "cosa": "Si parte dalla cucina di pattuglia così com'è. La pattuglia migliora un pasto vero, dalla conservazione dei cibi alla cottura.",
+   "output": "Il menù e due ricette provate, scritti nel quaderno di pattuglia.",
+   "fisico": "Basso",
+   "demo": true
+  },
+  {
+   "id": "E3",
+   "ctx": "Erranti",
+   "n": "Fuochismo",
+   "s": [
+    "Fuochismo"
+   ],
+   "prova": "Predisporre almeno tre tipi di fuoco e saperne accendere uno anche in condizioni avverse.",
+   "cosa": "Si lavora sul fuoco della pattuglia: legna, strutture, sicurezza e spegnimento senza lasciare tracce.",
+   "output": "Una scheda dei fuochi provati, con quando usare ciascuno.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "E4",
+   "ctx": "Erranti",
+   "n": "Campismo",
+   "s": [
+    "Campismo"
+   ],
+   "prova": "Progettare e realizzare la disposizione del sottocampo in base al terreno e alle esigenze di pattuglia e Reparto.",
+   "cosa": "La pattuglia riguarda il proprio angolo di sottocampo e lo rende più comodo con soluzioni pratiche.",
+   "output": "La pianta del sottocampo ridisegnata e una lista di migliorie fatte.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "E5",
+   "ctx": "Erranti",
+   "n": "Pionierismo",
+   "s": [
+    "Pionierismo"
+   ],
+   "prova": "Progettare e realizzare le principali costruzioni da campo (tavolo, cucina, sedute, coperture).",
+   "cosa": "Una costruzione utile al proprio angolo di pattuglia, dal progetto su carta alla prova d'uso.",
+   "output": "Una costruzione funzionante e il suo progetto.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "E6",
+   "ctx": "Erranti",
+   "n": "Benessere",
+   "s": [
+    "Benessere"
+   ],
+   "prova": "Usare almeno tre piante officinali per confezionare preparati e praticare una disciplina del benessere.",
+   "cosa": "Come si sta bene al campo: sonno, cura di sé, ritmi e piccole abitudini di pattuglia.",
+   "output": "Un patto di pattuglia sul benessere, scritto da loro.",
+   "fisico": "Basso",
+   "demo": true
+  },
+  {
+   "id": "E7",
+   "ctx": "Erranti",
+   "n": "Trappeur",
+   "s": [
+    "Trappeur"
+   ],
+   "prova": "Accendere un fuoco con acciarino ed esche naturali, costruire oggetti da bivacco e confezionare un kit di sopravvivenza personale.",
+   "cosa": "Tecniche di vita all'aperto applicate al sottocampo: usare quello che c'è, con ingegno e rispetto dell'ambiente.",
+   "output": "Un piccolo kit o attrezzo costruito dalla pattuglia.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "E8",
+   "ctx": "Erranti",
+   "n": "Impatto ambientale",
+   "s": [
+    "Impatto Ambientale"
+   ],
+   "prova": "Analizzare il proprio impatto ambientale quotidiano e svolgere azioni concrete per ridurlo.",
+   "cosa": "La pattuglia misura che impronta lascia il proprio sottocampo e sceglie cosa cambiare subito.",
+   "output": "Tre azioni di riduzione dell'impatto da portare in Reparto.",
+   "fisico": "Basso",
+   "demo": true
+  },
+  {
+   "id": "A1",
+   "ctx": "Avamposto",
+   "n": "Pionierismo (catapulte)",
+   "s": [
+    "Pionierismo"
+   ],
+   "prova": "Progettare e realizzare una grande costruzione, coordinando la pattuglia.",
+   "cosa": "Nell'Avamposto la pattuglia progetta e costruisce una catapulta, poi la mette alla prova con una sfida.",
+   "output": "Il progetto della costruzione e le misure che hanno funzionato.",
+   "fisico": "Alto",
+   "demo": true
+  },
+  {
+   "id": "A2",
+   "ctx": "Avamposto",
+   "n": "Sfide Globali",
+   "s": [
+    "Sfide Globali",
+    "Amicizia Internazionale"
+   ],
+   "prova": "Conoscere le organizzazioni scout internazionali (WOSM, WAGGGS) e approfondire uno dei loro progetti.",
+   "cosa": "Una sfida a squadre su temi globali, dal confronto con altre pattuglie ad un'azione concreta.",
+   "output": "Un'idea di azione globale da proporre al Reparto.",
+   "fisico": "Basso",
+   "demo": true
+  },
+  {
+   "id": "A3",
+   "ctx": "Avamposto",
+   "n": "Videomaking",
+   "s": [
+    "Videomaking"
+   ],
+   "prova": "Realizzare un video originale di 3-5 minuti con la pattuglia, partendo da sceneggiatura e storyboard.",
+   "cosa": "Dalla storia al montaggio: la pattuglia realizza un breve video sul campo.",
+   "output": "Un video breve girato e montato dalla pattuglia.",
+   "fisico": "Basso",
+   "demo": true
+  },
+  {
+   "id": "A4",
+   "ctx": "Avamposto",
+   "n": "Primo Soccorso",
+   "s": [
+    "Primo Soccorso"
+   ],
+   "prova": "Saper effettuare piccole medicazioni e interventi di soccorso, anche con strumenti di fortuna, e fare una chiamata di soccorso.",
+   "cosa": "Simulazioni guidate di situazioni da campo: cosa fare, cosa non fare e quando chiamare aiuto.",
+   "output": "La cassetta di pattuglia controllata e una scheda di intervento.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "A5",
+   "ctx": "Avamposto",
+   "n": "Fuochismo",
+   "s": [
+    "Fuochismo"
+   ],
+   "prova": "Predisporre almeno tre tipi di fuoco e saperne accendere uno anche in condizioni avverse.",
+   "cosa": "Un'area dedicata ai fuochi, con prove di accensione, legna diversa e fuochi per scopi diversi.",
+   "output": "Una scheda dei fuochi per usi diversi.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "A6",
+   "ctx": "Avamposto",
+   "n": "Cucina",
+   "s": [
+    "Cucina"
+   ],
+   "prova": "Cucinare una preparazione base con diverse tecniche di cottura e mantenere in ordine l'attrezzatura.",
+   "cosa": "Una cucina attrezzata dove la pattuglia prepara un pasto completo con tecniche diverse.",
+   "output": "Un pasto condiviso e le ricette da portare a casa.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "A7",
+   "ctx": "Avamposto",
+   "n": "Artigianato (forgiatura)",
+   "s": [
+    "Artigianato"
+   ],
+   "prova": "Progettare e realizzare un oggetto utile per la vita di pattuglia o di Reparto.",
+   "cosa": "Si lavora il metallo in sicurezza e si realizza un oggetto vero, dalla scelta del materiale alla finitura.",
+   "output": "Un oggetto per la pattuglia, realizzato dalle loro mani.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "A8",
+   "ctx": "Avamposto",
+   "n": "Giochi di Squadra",
+   "s": [
+    "Giochi di squadra"
+   ],
+   "prova": "Organizzare un torneo con la propria pattuglia o il Reparto, sperimentandosi anche nell'arbitraggio.",
+   "cosa": "Giochi cooperativi e di sfida in cui la pattuglia decide strategie e regole.",
+   "output": "Tre giochi nuovi da proporre al proprio Reparto.",
+   "fisico": "Alto",
+   "demo": true
+  },
+  {
+   "id": "C1",
+   "ctx": "Crocevia",
+   "n": "Hike naturalistici",
+   "s": [
+    "Esplorazione",
+    "Osservazione"
+   ],
+   "prova": "Progettare e realizzare un hike in un luogo di proprio interesse ancora inesplorato.",
+   "cosa": "Un hike fuori campo con osservazione dell'ambiente, orientamento e documentazione di ciò che si incontra.",
+   "output": "Un piccolo reportage dell'esplorazione da presentare al Reparto.",
+   "fisico": "Alto",
+   "demo": true
+  },
+  {
+   "id": "C2",
+   "ctx": "Crocevia",
+   "n": "Hike culturali",
+   "s": [
+    "Archeostoria",
+    "Folklore"
+   ],
+   "prova": "Conoscere le tradizioni popolari di un'area geografica e farne vivere una al Reparto o alla pattuglia.",
+   "cosa": "Un cammino tra luoghi, storie e tradizioni del territorio che ospita il campo.",
+   "output": "Una tradizione locale rielaborata per il Reparto.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "C3",
+   "ctx": "Crocevia",
+   "n": "Vela",
+   "s": [
+    "Navigazione",
+    "Abilità Acquatiche"
+   ],
+   "prova": "Conoscere i venti, le manovre e le dotazioni di sicurezza; armare e condurre un'imbarcazione a vela.",
+   "cosa": "Una giornata in barca con istruttori esterni: armare, manovrare e navigare in sicurezza.",
+   "output": "Il diario di bordo della pattuglia.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "C4",
+   "ctx": "Crocevia",
+   "n": "Canoa",
+   "s": [
+    "Abilità Acquatiche",
+    "Canottaggio"
+   ],
+   "prova": "Utilizzare e manovrare con destrezza un'imbarcazione a remi, sapendo cosa fare in caso di rovesciamento.",
+   "cosa": "Pagaiare in sicurezza, imparare le manovre base e fare un piccolo percorso insieme.",
+   "output": "Un gioco o un'attività in acqua da proporre in Reparto.",
+   "fisico": "Alto",
+   "demo": true
+  },
+  {
+   "id": "C5",
+   "ctx": "Crocevia",
+   "n": "Speleologia",
+   "s": [
+    "Esplorazione",
+    "Orientamento"
+   ],
+   "prova": "Progettare e realizzare un'esplorazione in un luogo di proprio interesse ancora inesplorato.",
+   "cosa": "Una grotta, un casco e il buio da gestire con la guida degli esperti. Si progetta, si entra, si torna.",
+   "output": "Una mappa o un racconto dell'esplorazione.",
+   "fisico": "Alto",
+   "demo": true
+  },
+  {
+   "id": "C6",
+   "ctx": "Crocevia",
+   "n": "Rafting",
+   "s": [
+    "Abilità Acquatiche",
+    "Canottaggio"
+   ],
+   "prova": "Utilizzare e manovrare un'imbarcazione a remi in equipaggio, sapendo come comportarsi in caso di rovesciamento.",
+   "cosa": "Discesa di un fiume con guida esperta. L'equipaggio è la pattuglia: si rema insieme o non si va avanti.",
+   "output": "Una breve restituzione sul lavoro di equipaggio.",
+   "fisico": "Alto",
+   "demo": true
+  },
+  {
+   "id": "C7",
+   "ctx": "Crocevia",
+   "n": "Servizio",
+   "s": [
+    "Impatto nella Comunità"
+   ],
+   "prova": "Promuovere momenti di confronto e partecipare a iniziative locali di cittadinanza attiva.",
+   "cosa": "Un servizio concreto per il territorio, insieme ad una realtà locale.",
+   "output": "Qualcosa di utile lasciato al territorio e una storia da raccontare.",
+   "fisico": "Medio",
+   "demo": true
+  },
+  {
+   "id": "C8",
+   "ctx": "Crocevia",
+   "n": "Carpenteria nautica",
+   "s": [
+    "Carpenteria Navale",
+    "Navigazione"
+   ],
+   "prova": "Costruire una piccola imbarcazione e un'attrezzatura nautica di vario genere con l'aiuto della pattuglia.",
+   "cosa": "In un cantiere vero si costruiscono o riparano parti di imbarcazione e attrezzatura di bordo.",
+   "output": "Un'attrezzatura nautica costruita dalla pattuglia.",
+   "fisico": "Medio",
+   "demo": true
+  }
+ ],
+ "legami": [
+  {
+   "a": "E1",
+   "b": "A3",
+   "t": "Stessa storia, due linguaggi",
+   "p": "Il fuoco di bivacco e il video partono entrambi da una scaletta: cosa raccontare, in che ordine, con quale ritmo. Chi ha animato sa tenere l'attenzione, chi gira un video sa cosa si vede davvero.",
+   "q": "Che storia del nostro Reparto vorremmo raccontare, in scena e in video?"
+  },
+  {
+   "a": "E1",
+   "b": "A8",
+   "t": "Guidare un gruppo",
+   "p": "Animare e giocare chiedono la stessa cosa: spiegare in poco tempo, coinvolgere tutti, accorgersi di chi resta fuori.",
+   "q": "Chi della pattuglia sa spiegare un gioco in un minuto?"
+  },
+  {
+   "a": "E1",
+   "b": "C2",
+   "t": "Dalla tradizione alla scena",
+   "p": "L'Hike culturale raccoglie canti, balli e storie del posto. L'animazione può trasformarli in un momento da far vivere agli altri.",
+   "q": "Quale tradizione locale vorremmo far vivere al Reparto?"
+  },
+  {
+   "a": "E2",
+   "b": "A6",
+   "t": "Dal piccolo al grande",
+   "p": "Negli Erranti si migliora il pasto della propria cucina di pattuglia. Nell'Avamposto si lavora in una cucina attrezzata, con più tecniche e più persone.",
+   "q": "Cosa del nostro pasto cambieremmo dopo aver visto una cucina attrezzata?"
+  },
+  {
+   "a": "E2",
+   "b": "A5",
+   "t": "Il fuoco è metà della cucina",
+   "p": "Che fuoco serve cambia come si cucina: calore, braci, tempi. I due corsi si completano.",
+   "q": "Che fuoco useremmo per cucinare il menù che abbiamo in mente?"
+  },
+  {
+   "a": "E2",
+   "b": "C2",
+   "t": "Cucina del posto",
+   "p": "Le ricette locali sono tradizione e cucina insieme: un piatto tipico può contare per due specialità.",
+   "q": "Quale piatto del posto sapremmo rifare in Reparto?"
+  },
+  {
+   "a": "E3",
+   "b": "A5",
+   "t": "Stesso sapere, scala diversa",
+   "p": "Nel sottocampo il fuoco serve a cucinare e a scaldarsi. Nell'Avamposto si provano più strutture e condizioni avverse.",
+   "q": "Quali strutture di fuoco useremo davvero in Reparto?"
+  },
+  {
+   "a": "E3",
+   "b": "A4",
+   "t": "Fuoco e sicurezza",
+   "p": "Prevenire un incendio e curare una scottatura sono due facce della stessa responsabilità.",
+   "q": "Cosa facciamo se qualcuno si scotta al fuoco della pattuglia?"
+  },
+  {
+   "a": "E4",
+   "b": "A1",
+   "t": "Il sottocampo si costruisce",
+   "p": "Campismo insegna a leggere il terreno e le esigenze. Pionierismo dà le costruzioni per rispondere.",
+   "q": "Quale costruzione renderebbe più comodo il nostro angolo?"
+  },
+  {
+   "a": "E4",
+   "b": "A7",
+   "t": "Oggetti che servono",
+   "p": "Un buon sottocampo ha tanti piccoli oggetti utili. Artigianato permette di farli invece di comprarli.",
+   "q": "Quale oggetto manca alla nostra pattuglia?"
+  },
+  {
+   "a": "E4",
+   "b": "C1",
+   "t": "Cosa porto davvero",
+   "p": "Un campo e un hike pongono la stessa domanda: cosa serve, cosa si lascia a casa, come si ripara. Il kit personale vale per entrambi.",
+   "q": "Cosa metteremmo nel kit personale di ognuno?"
+  },
+  {
+   "a": "E5",
+   "b": "A1",
+   "t": "Dal piccolo al grande",
+   "p": "Prima una costruzione utile al proprio angolo, poi una grande costruzione da coordinare con tutta la pattuglia.",
+   "q": "Chi coordinerebbe il cantiere e chi controllerebbe la sicurezza?"
+  },
+  {
+   "a": "E5",
+   "b": "A7",
+   "t": "Dal progetto all'oggetto",
+   "p": "Il pionierismo parte dal progetto su carta. L'artigianato porta lo stesso metodo su legno o metallo.",
+   "q": "Che progetto sapremmo disegnare e poi costruire?"
+  },
+  {
+   "a": "E5",
+   "b": "C3",
+   "t": "Nodi che cambiano nome",
+   "p": "Molti nodi di pionierismo si ritrovano in barca come nodi marinareschi. Chi li conosce parte avanti.",
+   "q": "Quali nodi sappiamo già e quali ci mancano per la barca?"
+  },
+  {
+   "a": "E6",
+   "b": "A4",
+   "t": "Prevenire e intervenire",
+   "p": "Il benessere previene i problemi, il primo soccorso interviene quando arrivano. Insieme formano una cultura della cura.",
+   "q": "Cosa facciamo ogni giorno per stare bene e cosa facciamo se uno sta male?"
+  },
+  {
+   "a": "E6",
+   "b": "A8",
+   "t": "Corpo e gioco",
+   "p": "Muoversi, respirare e giocare con gli altri fanno parte dello stesso stile di vita. Un torneo può essere anche un momento di benessere.",
+   "q": "Che momento di movimento vorremmo proporre al Reparto?"
+  },
+  {
+   "a": "E6",
+   "b": "C1",
+   "t": "Il corpo in cammino",
+   "p": "Camminare tutto il giorno mette alla prova ciò che si è imparato su sonno, respirazione e cura di sé.",
+   "q": "Come ci prepariamo il corpo per una giornata di cammino?"
+  },
+  {
+   "a": "E7",
+   "b": "A5",
+   "t": "Fuoco in condizioni difficili",
+   "p": "Acciarino ed esche naturali sono la versione essenziale dell'accendere un fuoco anche con legna umida.",
+   "q": "Sapremmo accendere un fuoco senza fiammiferi?"
+  },
+  {
+   "a": "E7",
+   "b": "A4",
+   "t": "Strumenti di fortuna",
+   "p": "Il kit di sopravvivenza e le medicazioni con mezzi di fortuna chiedono la stessa mente: usare quello che c'è.",
+   "q": "Cosa c'è nel nostro zaino che servirebbe in un'emergenza?"
+  },
+  {
+   "a": "E7",
+   "b": "C1",
+   "t": "Vivere con poco",
+   "p": "L'hike con pernotto essenziale è il banco di prova di quello che si impara con i Trappeur.",
+   "q": "Cosa potremmo lasciare a casa senza rimpianti?"
+  },
+  {
+   "a": "E7",
+   "b": "C5",
+   "t": "Pochi mezzi, molta testa",
+   "p": "Nel bosco come sottoterra si lavora con equipaggiamento ridotto e con la calma del gruppo.",
+   "q": "Chi tiene la calma quando le cose vanno storte?"
+  },
+  {
+   "a": "E8",
+   "b": "A2",
+   "t": "Dal proprio impatto ai grandi temi",
+   "p": "Si parte da quanto pesa il proprio sottocampo e si arriva alle grandi sfide del mondo.",
+   "q": "Quale piccola azione nostra vale anche per una sfida globale?"
+  },
+  {
+   "a": "E8",
+   "b": "A6",
+   "t": "Mangiare sostenibile",
+   "p": "Cosa si cucina e da dove viene è una delle voci che pesano di più sull'ambiente.",
+   "q": "Quanto spreca la nostra cucina di pattuglia?"
+  },
+  {
+   "a": "E8",
+   "b": "C7",
+   "t": "Dall'analisi all'azione",
+   "p": "Dopo aver misurato l'impatto, il servizio porta un'azione concreta sul territorio.",
+   "q": "Cosa lasceremmo di utile al territorio che ci ospita?"
+  },
+  {
+   "a": "E8",
+   "b": "C4",
+   "t": "Il fiume come ambiente",
+   "p": "Navigare un fiume è anche osservare l'ambiente da vicino e chiedersi quanto lo rispettiamo.",
+   "q": "Cosa facciamo perché il fiume resti com'era?"
+  },
+  {
+   "a": "A1",
+   "b": "C8",
+   "t": "Costruire che galleggia",
+   "p": "Gli stessi principi, legature e progetto, cambiano quando la costruzione deve stare a galla.",
+   "q": "Cosa cambia se la nostra costruzione deve galleggiare?"
+  },
+  {
+   "a": "A7",
+   "b": "C8",
+   "t": "Materiali e attrezzatura",
+   "p": "Chi ha lavorato un materiale ritrova nel cantiere nautico gli stessi gesti: misurare, tagliare, finire.",
+   "q": "Quale attrezzo di bordo sapremmo costruire?"
+  },
+  {
+   "a": "A4",
+   "b": "C4",
+   "t": "Quando ci si rovescia",
+   "p": "In acqua il primo soccorso è parte del corso: si impara cosa fare con chi è in difficoltà.",
+   "q": "Chi sa fare cosa se qualcuno cade in acqua?"
+  },
+  {
+   "a": "A4",
+   "b": "C6",
+   "t": "Soccorso in acqua",
+   "p": "Il rafting mette alla prova la capacità di recuperare un compagno e di chiedere aiuto.",
+   "q": "Chi dà l'allarme e come?"
+  },
+  {
+   "a": "A4",
+   "b": "C5",
+   "t": "L'imprevisto lontano dai soccorsi",
+   "p": "In grotta si impara a prevenire e gestire un problema con pochi mezzi.",
+   "q": "Cosa porteremmo in una cassetta di primo soccorso da grotta?"
+  },
+  {
+   "a": "A2",
+   "b": "C7",
+   "t": "Dal pensiero all'azione",
+   "p": "Sfide Globali fa ragionare, Servizio fa fare: il secondo è la prova pratica del primo.",
+   "q": "Quale idea della sfida diventerebbe un servizio?"
+  },
+  {
+   "a": "A2",
+   "b": "C2",
+   "t": "Culture a confronto",
+   "p": "Conoscere realtà diverse e tradizioni locali sono due modi di allargare lo sguardo.",
+   "q": "Cosa scopriamo di noi guardando una cultura diversa?"
+  },
+  {
+   "a": "A3",
+   "b": "C1",
+   "t": "Documentare un'esplorazione",
+   "p": "Il reportage è una prova dell'Esplorazione. Il videomaking ne dà il linguaggio.",
+   "q": "Cosa merita di essere filmato in un hike?"
+  },
+  {
+   "a": "A3",
+   "b": "C2",
+   "t": "Raccontare un luogo",
+   "p": "Un luogo e le sue storie diventano un video breve da portare in Reparto.",
+   "q": "Quale storia del luogo racconteremmo in tre minuti?"
+  },
+  {
+   "a": "A8",
+   "b": "C6",
+   "t": "L'equipaggio come squadra",
+   "p": "Remare insieme è un gioco di squadra con ruoli veri. Chi ha giocato sa ascoltare.",
+   "q": "Come ci dividiamo i ruoli a bordo?"
+  },
+  {
+   "a": "A8",
+   "b": "C3",
+   "t": "Sana competizione",
+   "p": "La vela e il torneo condividono sfida, regata e regole. Competere bene si impara.",
+   "q": "Come gareggiamo senza dimenticare gli altri?"
+  },
+  {
+   "a": "A5",
+   "b": "C1",
+   "t": "Fuoco in cammino",
+   "p": "Un hike con pernotto chiede un fuoco rapido, piccolo e sicuro.",
+   "q": "Che fuoco accenderemmo la sera al bivacco?"
+  },
+  {
+   "a": "A6",
+   "b": "C1",
+   "t": "Cucinare lontano da casa",
+   "p": "Cosa si mangia in un hike? Cucinare leggero e senza spreco è un'altra sfida.",
+   "q": "Cosa cucineremmo con quello che portiamo sulle spalle?"
+  }
+ ],
+ "percorsi": [
+  {
+   "n": "Sopravvivere bene",
+   "filo": "Dalla vita all'aperto alla cura degli altri.",
+   "c": [
+    "E7",
+    "A4",
+    "C1"
+   ],
+   "q": "Se qualcuno si fa male o ci perdiamo, chi sa cosa fare e chi sa curare?"
+  },
+  {
+   "n": "Costruire e navigare",
+   "filo": "Dal nodo alla barca: il progetto è sempre il centro.",
+   "c": [
+    "E5",
+    "A7",
+    "C8"
+   ],
+   "q": "Che cosa vorremmo aver costruito alla fine dei tre giorni, e chi lo userà?"
+  },
+  {
+   "n": "Il campo al servizio",
+   "filo": "Un campo che funziona e che lascia qualcosa dietro di sé.",
+   "c": [
+    "E4",
+    "A6",
+    "C7"
+   ],
+   "q": "Cosa lascia il nostro passaggio a chi arriva dopo di noi?"
+  },
+  {
+   "n": "Voce e racconto",
+   "filo": "Raccontare quello che si fa, in scena, in video e sul territorio.",
+   "c": [
+    "E1",
+    "A3",
+    "C2"
+   ],
+   "q": "Quale storia vorremmo raccontare al Reparto, e con quale mezzo?"
+  },
+  {
+   "n": "Acqua e ambiente",
+   "filo": "Dal proprio impatto ai grandi temi, fino all'acqua vera.",
+   "c": [
+    "E8",
+    "A2",
+    "C4"
+   ],
+   "q": "Quale gesto del nostro Reparto cambieremmo dopo aver visto un fiume da vicino?"
+  },
+  {
+   "n": "Fuoco e movimento",
+   "filo": "Gioco, fuoco e fatica: un percorso più fisico.",
+   "c": [
+    "E3",
+    "A8",
+    "C5"
+   ],
+   "q": "Quanta fatica è giusta per la pattuglia, e chi si sente più in difficoltà?"
+  },
+  {
+   "n": "Dalla brace alla pentola",
+   "filo": "Cucinare con il fuoco che sapete accendere, anche lontano da casa.",
+   "c": [
+    "E2",
+    "A5",
+    "C1"
+   ],
+   "q": "Cosa cucineremmo al bivacco con quello che portiamo sulle spalle?"
+  },
+  {
+   "n": "Curarsi e curare",
+   "filo": "Cura di sé, degli altri e della comunità.",
+   "c": [
+    "E6",
+    "A4",
+    "C7"
+   ],
+   "q": "Di chi si prende cura la nostra pattuglia, e chi si prende cura di noi?"
+  },
+  {
+   "n": "Squadra!",
+   "filo": "Giocare, collaborare e remare tutti nella stessa direzione.",
+   "c": [
+    "E1",
+    "A8",
+    "C6"
+   ],
+   "q": "Chi guida quando serve guidare, e chi sa seguire quando serve seguire?"
+  },
+  {
+   "n": "Forze in gioco",
+   "filo": "Nodi, leve e vento: capire le forze per usarle.",
+   "c": [
+    "E5",
+    "A1",
+    "C3"
+   ],
+   "q": "Cosa succede alla nostra struttura quando arriva il vento?"
+  },
+  {
+   "n": "Il territorio che ci parla",
+   "filo": "Dall'ambiente ai grandi temi, passando da ciò che il luogo racconta.",
+   "c": [
+    "E8",
+    "A2",
+    "C2"
+   ],
+   "q": "Cosa ha da dire questo luogo che non avevamo mai ascoltato?"
+  },
+  {
+   "n": "Mani, voce e tradizioni",
+   "filo": "Creare un oggetto, una scena, un racconto che vengono da lontano.",
+   "c": [
+    "E1",
+    "A7",
+    "C2"
+   ],
+   "q": "Quale tradizione vorremmo far conoscere agli altri sottocampi?"
+  },
+  {
+   "n": "Natura essenziale",
+   "filo": "Poche cose e molta natura: vivere con l'essenziale.",
+   "c": [
+    "E7",
+    "A5",
+    "C5"
+   ],
+   "q": "Di cosa potremmo fare a meno, e di cosa no?"
+  },
+  {
+   "n": "Un passo alla volta",
+   "filo": "Tre corsi con poca fatica, per una pattuglia alla prima esperienza.",
+   "c": [
+    "E2",
+    "A2",
+    "C2"
+   ],
+   "q": "Cosa vorremmo imparare per sentirci più sicuri al prossimo campo?"
+  }
+ ],
+ "tag": {
+  "E1": {
+   "RAC": 2,
+   "SQU": 1
+  },
+  "E2": {
+   "CUR": 2,
+   "SQU": 1
+  },
+  "E3": {
+   "FUO": 2,
+   "SFI": 1
+  },
+  "E4": {
+   "COS": 1,
+   "SQU": 2,
+   "NAT": 1
+  },
+  "E5": {
+   "COS": 2,
+   "SQU": 1
+  },
+  "E6": {
+   "CUR": 2,
+   "NAT": 1
+  },
+  "E7": {
+   "NAT": 2,
+   "SFI": 1,
+   "FUO": 1
+  },
+  "E8": {
+   "CIV": 2,
+   "NAT": 1
+  },
+  "A1": {
+   "COS": 2,
+   "SFI": 1,
+   "SQU": 1
+  },
+  "A2": {
+   "CIV": 2,
+   "ESP": 1,
+   "RAC": 1
+  },
+  "A3": {
+   "RAC": 2,
+   "ESP": 1
+  },
+  "A4": {
+   "CUR": 2,
+   "SQU": 1
+  },
+  "A5": {
+   "FUO": 2,
+   "COS": 1
+  },
+  "A6": {
+   "CUR": 2,
+   "SQU": 1
+  },
+  "A7": {
+   "COS": 2,
+   "RAC": 1
+  },
+  "A8": {
+   "SQU": 2,
+   "SFI": 1
+  },
+  "C1": {
+   "NAT": 2,
+   "ESP": 2,
+   "SFI": 1
+  },
+  "C2": {
+   "ESP": 2,
+   "RAC": 1,
+   "CIV": 1
+  },
+  "C3": {
+   "ACQ": 2,
+   "ESP": 1,
+   "SQU": 1
+  },
+  "C4": {
+   "ACQ": 2,
+   "SFI": 1,
+   "SQU": 1
+  },
+  "C5": {
+   "ESP": 2,
+   "SFI": 2
+  },
+  "C6": {
+   "ACQ": 2,
+   "SFI": 2,
+   "SQU": 1
+  },
+  "C7": {
+   "CIV": 2,
+   "CUR": 1,
+   "SQU": 1
+  },
+  "C8": {
+   "COS": 2,
+   "ACQ": 1
+  }
+ },
+ "missione": {
+  "nota": "MODIFICA QUI. Profili, domande e pesi della Missione di Pattuglia sono una proposta di lavoro nostra, da validare. Ogni risposta assegna punti alle etichette; ogni corso ha le sue etichette nel blocco tag. fis = impegno fisico desiderato (1 basso, 2 medio, 3 alto).",
+  "profili": {
+   "ACQ": "gente d'acqua",
+   "FUO": "custodi del fuoco",
+   "COS": "costruttori",
+   "CUR": "gente di cura",
+   "RAC": "voci del campo",
+   "NAT": "esploratori di bosco",
+   "SQU": "squadra vera",
+   "SFI": "cuori forti",
+   "CIV": "cittadini del campo",
+   "ESP": "cercatori"
+  },
+  "perche": {
+   "ACQ": "acqua",
+   "FUO": "fuoco",
+   "COS": "costruire",
+   "CUR": "cura",
+   "RAC": "racconto",
+   "NAT": "natura",
+   "SQU": "squadra",
+   "SFI": "fatica",
+   "CIV": "impegno per gli altri",
+   "ESP": "scoperta"
+  },
+  "domande": [
+   {
+    "k": "Il bottino",
+    "t": "Cosa volete portare a casa dal campo?",
+    "r": [
+     {
+      "t": "Una storia da raccontare a tutto il Reparto.",
+      "w": {
+       "RAC": 2,
+       "ESP": 1
+      }
+     },
+     {
+      "t": "Qualcosa costruito con le nostre mani.",
+      "w": {
+       "COS": 2
+      }
+     },
+     {
+      "t": "Una sfida fisica che nessuno credeva possibile.",
+      "w": {
+       "SFI": 2,
+       "ESP": 1
+      }
+     },
+     {
+      "t": "Qualcosa di utile lasciato a chi viene dopo.",
+      "w": {
+       "CIV": 2,
+       "CUR": 1
+      }
+     }
+    ]
+   },
+   {
+    "k": "Il temporale",
+    "t": "Il cielo diventa nero. Cosa fa la pattuglia?",
+    "r": [
+     {
+      "t": "Rinforza le tende e sistema il campo.",
+      "w": {
+       "COS": 1,
+       "SQU": 2
+      }
+     },
+     {
+      "t": "Accende il fuoco e cucina per tutti.",
+      "w": {
+       "FUO": 2,
+       "CUR": 1
+      }
+     },
+     {
+      "t": "Inventa un gioco per tenere alto il morale.",
+      "w": {
+       "RAC": 1,
+       "SQU": 2
+      }
+     },
+     {
+      "t": "Si assicura che nessuno stia male.",
+      "w": {
+       "CUR": 2,
+       "SQU": 1
+      }
+     }
+    ]
+   },
+   {
+    "k": "Il terreno",
+    "t": "Dove vorreste passare la giornata?",
+    "r": [
+     {
+      "t": "Sull'acqua: fiume, lago o mare.",
+      "w": {
+       "ACQ": 3
+      }
+     },
+     {
+      "t": "Nel bosco o in una grotta.",
+      "w": {
+       "NAT": 2,
+       "ESP": 1,
+       "SFI": 1
+      }
+     },
+     {
+      "t": "In un borgo, ad ascoltare cosa racconta.",
+      "w": {
+       "ESP": 2,
+       "RAC": 1,
+       "CIV": 1
+      }
+     },
+     {
+      "t": "Nel nostro campo, a costruire.",
+      "w": {
+       "COS": 2,
+       "SQU": 1
+      }
+     }
+    ]
+   },
+   {
+    "k": "Il punto forte",
+    "t": "Cosa vi riesce meglio come pattuglia?",
+    "r": [
+     {
+      "t": "Fare squadra.",
+      "w": {
+       "SQU": 2
+      }
+     },
+     {
+      "t": "Resistere alla fatica.",
+      "w": {
+       "SFI": 2
+      }
+     },
+     {
+      "t": "Inventare idee nuove.",
+      "w": {
+       "RAC": 2
+      }
+     },
+     {
+      "t": "Prendersi cura gli uni degli altri.",
+      "w": {
+       "CUR": 2
+      }
+     }
+    ]
+   },
+   {
+    "k": "L'ingiustizia",
+    "t": "Cosa vi fa arrabbiare di più?",
+    "r": [
+     {
+      "t": "Lo spreco e l'inquinamento.",
+      "w": {
+       "CIV": 2,
+       "NAT": 1
+      }
+     },
+     {
+      "t": "Chi resta solo e indietro.",
+      "w": {
+       "CUR": 2,
+       "CIV": 1
+      }
+     },
+     {
+      "t": "Le cose fatte male e in fretta.",
+      "w": {
+       "COS": 2
+      }
+     },
+     {
+      "t": "Chi dice «tanto non cambia niente».",
+      "w": {
+       "CIV": 2,
+       "RAC": 1
+      }
+     }
+    ]
+   },
+   {
+    "k": "La fatica",
+    "t": "Quanta fatica volete mettere?",
+    "r": [
+     {
+      "t": "Tanta: più è dura, meglio è.",
+      "w": {},
+      "fis": 3
+     },
+     {
+      "t": "Un po', ma con qualcosa da imparare.",
+      "w": {
+       "ESP": 1
+      },
+      "fis": 2
+     },
+     {
+      "t": "Poca: preferiamo pensare e creare.",
+      "w": {
+       "RAC": 1,
+       "COS": 1
+      },
+      "fis": 1
+     },
+     {
+      "t": "Dipende da chi c'è: decidiamo insieme.",
+      "w": {
+       "SQU": 1
+      },
+      "fis": 2
+     }
+    ]
+   }
+  ]
+ }
 }
 </script>
 
@@ -734,22 +1643,112 @@ function alert2(m){var n=$("#demo-note");n.querySelector("p").innerHTML="";n.que
 var noteHTML=$("#demo-note").innerHTML;function resetNote(){$("#demo-note").innerHTML=noteHTML}
 
 /* percorsi */
+var pf={area:null};
+function fisLabel(p){var v={"Basso":1,"Medio":2,"Alto":3},t=0;p.c.forEach(function(id){t+=v[by[id].fisico]||2});var m=t/p.c.length;return m<1.67?"basso":m<2.34?"medio":"alto"}
+function buildPathFilter(){
+  var F=$("#p-filter");F.textContent="";F.appendChild(el("span","flabel","Area PEG"));
+  var all=el("button","chip","Tutte");all.type="button";all.setAttribute("aria-pressed","true");all.dataset.v="";F.appendChild(all);
+  Object.keys(D.aree).forEach(function(a){var c=el("button","chip");c.type="button";c.setAttribute("aria-pressed","false");c.dataset.v=a;var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";c.appendChild(dt);c.appendChild(document.createTextNode(D.aree[a].n));F.appendChild(c)});
+  F.addEventListener("click",function(ev){var b=ev.target.closest(".chip");if(!b)return;pf.area=b.dataset.v||null;F.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});renderPaths()})}
 function renderPaths(){
   var P=$("#paths");P.textContent="";
-  D.percorsi.forEach(function(p){
+  var L=D.percorsi.filter(function(p){if(!pf.area)return true;return p.c.some(function(id){return areeCorso(by[id]).indexOf(pf.area)>=0})});
+  $("#p-count").textContent=L.length+(L.length===1?" percorso":" percorsi")+" su "+D.percorsi.length;
+  L.forEach(function(p){
     var d=el("article","path");d.appendChild(el("h3",null,p.n));d.appendChild(el("p","filo",p.filo));
     var ol=el("ol","steps");
-    p.c.forEach(function(id,i){var c=by[id];var li=el("li");li.appendChild(el("span","tag",c.ctx));
-      var w=el("div");var nb=el("button","more",c.n);nb.type="button";nb.style.fontSize="15px";nb.style.padding="0";nb.setAttribute("aria-label","Apri la scheda di "+c.n);nb.addEventListener("click",function(){goTo(id)});nb.className="";nb.style.cssText="background:none;border:0;padding:0;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;text-align:left;text-decoration:underline";w.appendChild(nb);var sp=el("div","specs");c.s.forEach(function(s){sp.appendChild(specChip(s))});w.appendChild(sp);li.appendChild(w);if(i>0){var lg=legame(by[p.c[i-1]],c);li.appendChild(el("span"));var vv=el("div","hint","Dal corso precedente · "+(lg?lg.t:"aree diverse, si allarga lo sguardo"));vv.style.marginTop="-4px";w.appendChild(vv)}
-      ol.appendChild(li)});
+    CTX.slice().forEach(function(k){
+      var id=p.c.filter(function(x){return by[x].ctx===k})[0];if(!id)return;var c=by[id];
+      var li=el("li");li.appendChild(el("span","tag",c.ctx));
+      var w=el("div");var nb=el("button",null,c.n);nb.type="button";nb.setAttribute("aria-label","Apri la scheda di "+c.n);nb.style.cssText="background:none;border:0;padding:0;font-weight:700;font-size:15px;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px";nb.addEventListener("click",function(){goTo(id)});
+      w.appendChild(nb);var sh=el("span","hint",c.s.join(" · "));sh.style.display="block";w.appendChild(sh);li.appendChild(w);ol.appendChild(li)});
     d.appendChild(ol);
     var ar=[];p.c.forEach(function(id){areeCorso(by[id]).forEach(function(a){if(ar.indexOf(a)<0)ar.push(a)})});
     var ad=el("div","areas");ar.forEach(function(a){var s=el("span","sp");s.style.background="var(--"+colClass(a)+"-t)";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));ad.appendChild(s)});
     d.appendChild(ad);
-    d.appendChild(el("p","hint",ar.length>=3?"Tocca "+ar.length+" aree PEG: un percorso ampio.":"Tocca "+ar.length+(ar.length===1?" area PEG: un percorso a fuoco.":" aree PEG.")));
+    d.appendChild(el("p","hint","Tocca "+ar.length+(ar.length===1?" area PEG":" aree PEG")+" · impegno fisico "+fisLabel(p)));
+    if(p.q){var q=el("p","pq");q.appendChild(el("b",null,"Per il CdP"));q.appendChild(document.createTextNode(p.q));d.appendChild(q)}
     var b=el("button","btn");b.type="button";b.textContent="Parti da questo percorso";b.addEventListener("click",function(){
       CTX.forEach(function(k){state.bozza[k]=[]});p.c.forEach(function(id){state.bozza[by[id].ctx].push(id)});save();renderAll();show("bozza")});
     d.appendChild(b);P.appendChild(d)})}
+$("#go-mis").addEventListener("click",function(){show("missione")});
+
+/* missione */
+var MIS={i:-1,ans:[]};
+function misScore(){
+  var M=D.missione,tot={},fis=[];
+  MIS.ans.forEach(function(sel,qi){sel.forEach(function(ri){var r=M.domande[qi].r[ri];
+    Object.keys(r.w||{}).forEach(function(t){tot[t]=(tot[t]||0)+r.w[t]});if(r.fis)fis.push(r.fis)})});
+  var fv={"Basso":1,"Medio":2,"Alto":3},sc={},why={};
+  D.corsi.forEach(function(c){
+    var w=D.tag[c.id]||{},sum=0,s=0,parts=[];
+    Object.keys(w).forEach(function(t){sum+=w[t];var x=(tot[t]||0)*w[t];s+=x;parts.push([t,x])});
+    var n=Math.sqrt(sum||1),v=s/n;
+    if(fis.length){var avg=fis.reduce(function(a,b){return a+b},0)/fis.length;v+=1.5-Math.abs(avg-(fv[c.fisico]||2))}
+    sc[c.id]=v;parts.sort(function(a,b){return b[1]-a[1]});why[c.id]=parts.filter(function(p){return p[1]>0}).slice(0,2).map(function(p){return M.perche[p[0]]})});
+  return {tot:tot,sc:sc,why:why}}
+function misResult(){
+  var M=D.missione,R=misScore();
+  var tags=Object.keys(R.tot).sort(function(a,b){return R.tot[b]-R.tot[a]});
+  var p1=M.profili[tags[0]],p2=M.profili[tags[1]];
+  var picks={};CTX.forEach(function(k){picks[k]=D.corsi.filter(function(c){return c.ctx===k}).sort(function(a,b){return R.sc[b.id]-R.sc[a.id]}).slice(0,2)});
+  var best=null,bs=-1;D.percorsi.forEach(function(p){var t=0;p.c.forEach(function(id){t+=R.sc[id]});if(t>bs){bs=t;best=p}});
+  var Q=[];var f=CTX.map(function(k){return picks[k][0]});
+  for(var i=0;i<f.length;i++)for(var j=i+1;j<f.length;j++){var cu=CUR[f[i].id+"|"+f[j].id];if(cu&&Q.indexOf(cu.q)<0)Q.push(cu.q)}
+  if(best&&best.q&&Q.length<3)Q.push(best.q);
+  var gen=["Se potessimo fare un solo corso, quale sarebbe e perché?","Quale di questi corsi ci porta più fuori dalla nostra zona di comfort, e ne abbiamo voglia?","Chi di noi non ha detto la sua? Cosa sceglierebbe?"];
+  gen.forEach(function(g){if(Q.length<3)Q.push(g)});
+  return {p1:p1,p2:p2,picks:picks,best:best,Q:Q.slice(0,3),why:R.why}}
+function renderMis(){
+  var B=$("#mis-box");B.textContent="";var M=D.missione,n=M.domande.length;
+  function pips(cur){var w=el("div","pips");w.setAttribute("role","img");w.setAttribute("aria-label","Prova "+(cur+1)+" di "+n);for(var i=0;i<n;i++)w.appendChild(el("span","pip"+(i<cur?" on":(i===cur?" cur":""))));return w}
+  if(MIS.i<0){
+    B.appendChild(el("p","mis-k","Missione di Pattuglia"));
+    B.appendChild(el("h2",null,"Sei prove per trovare i corsi che fanno per voi."));
+    B.appendChild(el("p",null,"Rispondete insieme, tutti con lo stesso telefono. Se la pattuglia è divisa, scegliete fino a due risposte. Alla fine trovate due corsi per contesto, in ordine di preferenza, da portare in Consiglio di Pattuglia."));
+    B.appendChild(el("p","flag","È un gioco per far partire la discussione: non decide al posto vostro. Domande e punteggi sono una proposta di lavoro."));
+    var go=el("button","btn pri","Iniziamo");go.type="button";go.addEventListener("click",function(){MIS={i:0,ans:[]};renderMis()});B.appendChild(go);return}
+  if(MIS.i<n){
+    var q=M.domande[MIS.i],sel=MIS.ans[MIS.i]||[];
+    B.appendChild(pips(MIS.i));
+    B.appendChild(el("p","mis-k","Prova "+(MIS.i+1)+" di "+n+" · "+q.k));
+    B.appendChild(el("h2",null,q.t));
+    var A=el("div","ans");
+    q.r.forEach(function(r,ri){
+      var b=el("button","an");b.type="button";var on=sel.indexOf(ri)>=0;b.setAttribute("aria-pressed",on?"true":"false");
+      var bx=el("span","box",on?"✓":"");b.appendChild(bx);b.appendChild(el("span",null,r.t));
+      b.addEventListener("click",function(){var cur=MIS.ans[MIS.i]||[];var k=cur.indexOf(ri);
+        if(k>=0)cur.splice(k,1);else{if(cur.length>=2)cur.shift();cur.push(ri)}
+        MIS.ans[MIS.i]=cur;renderMis();var nb=$("#mis-box .an:nth-child("+(ri+1)+")");if(nb)nb.focus()});
+      A.appendChild(b)});
+    B.appendChild(A);
+    var row=el("div","mis-row");
+    var back=el("button","btn",MIS.i===0?"Esci":"Indietro");back.type="button";back.addEventListener("click",function(){if(MIS.i===0)MIS={i:-1,ans:[]};else MIS.i--;renderMis()});
+    var nx=el("button","btn pri",MIS.i===n-1?"Vedi il risultato":"Avanti");nx.type="button";nx.disabled=!(sel.length>0);
+    nx.addEventListener("click",function(){MIS.i++;renderMis();window.scrollTo(0,0)});
+    row.appendChild(back);row.appendChild(el("span","grow"));row.appendChild(nx);B.appendChild(row);
+    B.appendChild(el("p","hint","Una o due risposte per prova."));return}
+  var R=misResult();
+  B.appendChild(el("p","mis-k","Missione compiuta"));
+  B.appendChild(el("h2","res-title","Siete "+R.p1+" e "+R.p2+"."));
+  B.appendChild(el("p",null,"Ecco due corsi per contesto, in ordine di preferenza. Aprite le schede e discutetene in Consiglio di Pattuglia."));
+  CTX.forEach(function(k){
+    var g=el("div","res-ctx");g.appendChild(el("h3",null,k));
+    R.picks[k].forEach(function(c,i){
+      var p=el("div","pick");p.appendChild(el("span","pos",(i+1)+"ª"));
+      var w=el("div");var nb=el("button","nm",c.n);nb.type="button";nb.addEventListener("click",function(){goTo(c.id)});w.appendChild(nb);
+      var wy=R.why[c.id];w.appendChild(el("span","why",(wy&&wy.length?"Perché: "+wy.join(" e ")+". ":"")+c.s.join(" · ")));
+      p.appendChild(w);g.appendChild(p)});
+    B.appendChild(g)});
+  if(R.best){var pb=el("p",null);pb.appendChild(el("strong",null,"Il percorso più vicino a voi: "));pb.appendChild(document.createTextNode(R.best.n.replace(/[!.?]$/,"")+". "+R.best.filo+" "));
+    var lk=el("button","btn","Vedi i percorsi");lk.type="button";lk.addEventListener("click",function(){show("percorsi")});B.appendChild(pb);B.appendChild(lk)}
+  var qh=el("h3",null,"Tre domande per il Consiglio di Pattuglia");qh.style.cssText="margin:6px 0 0;font-size:16px";B.appendChild(qh);
+  var ul=el("ul","qlist");R.Q.forEach(function(t){ul.appendChild(el("li",null,t))});B.appendChild(ul);
+  var row2=el("div","mis-row");
+  var tb=el("button","btn pri","Porta le preferenze nella bozza");tb.type="button";
+  tb.addEventListener("click",function(){CTX.forEach(function(k){state.bozza[k]=R.picks[k].map(function(c){return c.id})});save();renderAll();show("bozza");toast("Preferenze portate nella bozza.")});
+  var rf=el("button","btn","Rifate la missione");rf.type="button";rf.addEventListener("click",function(){MIS={i:0,ans:[]};renderMis();window.scrollTo(0,0)});
+  row2.appendChild(tb);row2.appendChild(rf);B.appendChild(row2)}
 
 /* bozza */
 function renderBozza(){
@@ -810,8 +1809,8 @@ function renderInfo(){
 
 /* navigazione */
 function show(v){
-  ["home","catalogo","percorsi","bozza","info"].forEach(function(k){$("#v-"+k).hidden=k!==v;$("#t-"+k).setAttribute("aria-selected",k===v?"true":"false")});
-  $("#demo-note").hidden=(v==="bozza"||v==="info");window.scrollTo(0,0);
+  ["home","catalogo","percorsi","missione","bozza","info"].forEach(function(k){$("#v-"+k).hidden=k!==v;$("#t-"+k).setAttribute("aria-selected",k===v?"true":"false")});
+  $("#demo-note").hidden=(v==="bozza"||v==="info"||v==="missione");window.scrollTo(0,0);
   try{history.replaceState(null,"","#"+v)}catch(e){}}
 $("#tabs").addEventListener("click",function(ev){var b=ev.target.closest(".tab");if(b)show(b.dataset.v)});
 window.addEventListener("hashchange",function(){route(location.hash.slice(1))});
@@ -827,12 +1826,13 @@ function buildHome(){
     b.addEventListener("click",function(){resetFilters();state.ctx=k;var ch=$("#f-ctx").querySelectorAll(".chip");ch.forEach(function(x){x.setAttribute("aria-pressed",x.dataset.v===k?"true":"false")});renderGrid();show("catalogo")});
     d.appendChild(b);C.appendChild(d)});
   $("#go-cat").addEventListener("click",function(){show("catalogo")});
-  $("#go-perc").addEventListener("click",function(){show("percorsi")})}
+  $("#go-perc").addEventListener("click",function(){show("percorsi")});
+  $("#go-mis2").addEventListener("click",function(){show("missione")})}
 function renderAll(){renderGrid();renderBozza()}
-buildFilters();renderPaths();renderInfo();renderAll();
+buildFilters();buildPathFilter();renderPaths();renderMis();renderInfo();renderAll();
 function route(h){
   if(h.indexOf("corso-")===0){var id=h.slice(6).toUpperCase();if(by[id]){goTo(id);return true}}
-  if(["home","catalogo","percorsi","bozza","info"].indexOf(h)>=0){show(h);return true}
+  if(["home","catalogo","percorsi","missione","bozza","info"].indexOf(h)>=0){show(h);return true}
   return false}
 buildHome();
 route(location.hash.slice(1));

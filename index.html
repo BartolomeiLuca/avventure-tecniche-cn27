@@ -115,7 +115,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .ctx{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .card h3{font-family:var(--font-d);font-size:19px;font-weight:700;line-height:1.25;margin:0}
 .specs{display:flex;flex-wrap:wrap;gap:6px}
-.sp{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 9px;border-radius:6px;font-weight:500}
+.sp{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:2px 9px;border-radius:6px;font-weight:500;border:2px solid var(--line);background:var(--surface)}
 .sp .ring{width:11px;height:11px;border-radius:50%;border:3px solid;background:transparent;flex:none}
 .sp.verde .ring{border-color:#3f7d2f}
 .sp.gialla .ring{border-color:#e3c21b}
@@ -177,7 +177,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .pq{margin:0;border-left:3px solid var(--accent);padding:2px 0 2px 10px;font-size:14px}
 .pq b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 </style>
-<p class="intro">Ogni pattuglia fa tre corsi in tre giorni diversi, uno per contesto. Questi percorsi mostrano come tre corsi possono tenersi insieme attraverso la stessa specialità, la stessa area PEG o lo stesso filo. Ogni corso compare in almeno un percorso. Sono proposte di lavoro da validare con i Maestri delle Tecniche, non itinerari obbligati: la combinazione dipende anche dai giorni assegnati dal GdL.</p>
+<p class="intro">Ogni pattuglia fa tre corsi in tre giorni diversi, uno per contesto. Questi percorsi mostrano come tre corsi possono tenersi insieme attraverso la stessa specialità, la stessa area PEG o lo stesso filo. Ogni corso compare in almeno un percorso. Sono proposte di lavoro da validare con i Maestri delle Tecniche, non itinerari obbligati: la combinazione dipende anche dai giorni assegnati dal GdL. I corsi sono a numero chiuso: se uno è troppo richiesto, i percorsi suggeriti servono come alternativa, e una seconda scelta coerente con la prima ha più probabilità di diventare una buona assegnazione.</p>
 <div class="notice" style="margin-bottom:14px"><p><strong>Non sapete da dove partire?</strong> Giocate la Missione di Pattuglia: sei prove, un minuto l'una, e trovate i corsi più adatti a voi. <button class="btn pri" id="go-mis" type="button" style="margin-left:6px">Giocate la Missione</button></p></div>
 <div class="frow" id="p-filter" style="margin-bottom:12px"></div>
 <p class="count" id="p-count"></p>
@@ -232,7 +232,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
 .msg{font-size:14px;color:var(--muted)}
 </style>
-<p class="intro">Qui il Consiglio di Pattuglia mette in ordine le sue idee: fino a due corsi per contesto, la prima è la preferita. È una bozza di lavoro, non un'iscrizione. Dopo il CdP si porta il riepilogo al Capo Reparto, che indica le preferenze della pattuglia. Resta salvata solo su questo dispositivo.</p>
+<p class="intro">Qui il Consiglio di Pattuglia mette in ordine le sue idee: fino a due corsi per contesto, la prima è la preferita. È una bozza di lavoro, non un'iscrizione. Per ogni corso scelto rispondete: «Cosa porteremo nel nostro Reparto tra un mese grazie a questo corso?». Se la risposta non c'è, la scelta non è pronta. Dopo il CdP si porta il riepilogo al Capo Reparto, che indica le preferenze della pattuglia. Resta salvata solo su questo dispositivo.</p>
 <div class="slots" id="slots"></div>
 <div class="summary">
   <h3>Cosa tocca la nostra bozza</h3>
@@ -269,6 +269,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
       <li>La pattuglia partecipa a tre Avventure Tecniche, in tre giorni diversi: una per contesto.</li>
       <li>Per ogni contesto si indicano due preferenze, per un totale di sei, in ordine.</li>
       <li>L'accesso ai corsi è a numero chiuso: il GdL assegna giorni e istanze.</li>
+      <li>La scelta è del Consiglio di Pattuglia, e vanno coperti gli interessi di tutte le annate. Il Consiglio di Reparto serve a condividere le scelte delle pattuglie.</li>
       <li>Questa app serve a conoscere i corsi e a preparare la scelta. Dopo il CdP la scelta si comunica al Capo Reparto, che indica la preferenza nella procedura ufficiale.</li>
     </ul>
   </div>
@@ -294,7 +295,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
  "contesti": {
   "Crocevia": {
    "d": "Fuori dal campo, in ambienti naturali speciali. Il tragitto è al massimo di 2 ore tra andata e ritorno.",
-   "dur": "Giornata fuori campo"
+   "dur": "Giornata fuori campo",
+   "specProposta": true
   },
   "Avamposto": {
    "d": "Area fissa dentro il campo, allestita una volta e usata tutti i giorni. Qui si costruisce e si prova.",
@@ -1538,9 +1540,9 @@ function buildFilters(){
 function specChip(s){
   var t=tipoOf(s),a=areaOf(s);
   var e=el("span","sp "+(t||""));
-  if(a)e.style.background="var(--"+colClass(a)+"-t)";
+  if(a)e.style.borderColor="var(--"+colClass(a)+")";
   var r=el("span","ring");e.appendChild(r);e.appendChild(document.createTextNode(s));
-  e.title=(t==="verde"?"Specialità verde (scout)":"Specialità gialla (interesse personale)")+(a?" · "+D.aree[a].n:"");
+  e.title=(t==="verde"?"Specialità verde (tecniche scout)":"Specialità gialla (interessi personali)")+(a?" · "+D.aree[a].n:"");
   return e}
 
 function match(c){
@@ -1601,6 +1603,7 @@ function card(c){
   var f=el("p",null);f.appendChild(el("strong",null,"Impegno fisico: "));f.appendChild(document.createTextNode(c.fisico));det.appendChild(f);
   det.appendChild(collegamenti(c));
   if(c.demo)det.appendChild(el("p","flag","Descrizione e output: testo di esempio."));
+  if(D.contesti[c.ctx].specProposta)det.appendChild(el("p","flag","Specialità collegate: proposta, da confermare."));
   b.appendChild(det);
   d.appendChild(b);
   var ft=el("div","card-f");
@@ -1664,7 +1667,7 @@ function renderPaths(){
       w.appendChild(nb);var sh=el("span","hint",c.s.join(" · "));sh.style.display="block";w.appendChild(sh);li.appendChild(w);ol.appendChild(li)});
     d.appendChild(ol);
     var ar=[];p.c.forEach(function(id){areeCorso(by[id]).forEach(function(a){if(ar.indexOf(a)<0)ar.push(a)})});
-    var ad=el("div","areas");ar.forEach(function(a){var s=el("span","sp");s.style.background="var(--"+colClass(a)+"-t)";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));ad.appendChild(s)});
+    var ad=el("div","areas");ar.forEach(function(a){var s=el("span","sp");s.style.borderColor="var(--"+colClass(a)+")";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));ad.appendChild(s)});
     d.appendChild(ad);
     d.appendChild(el("p","hint","Tocca "+ar.length+(ar.length===1?" area PEG":" aree PEG")+" · impegno fisico "+fisLabel(p)));
     if(p.q){var q=el("p","pq");q.appendChild(el("b",null,"Per il CdP"));q.appendChild(document.createTextNode(p.q));d.appendChild(q)}
@@ -1771,7 +1774,7 @@ function renderBozza(){
     S.appendChild(col)});
   var ar=[],n=0;CTX.forEach(function(k){state.bozza[k].forEach(function(id){n++;areeCorso(by[id]).forEach(function(a){if(ar.indexOf(a)<0)ar.push(a)})})});
   var A=$("#bozza-aree");A.textContent="";
-  ar.forEach(function(a){var s=el("span","sp");s.style.background="var(--"+colClass(a)+"-t)";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));A.appendChild(s)});
+  ar.forEach(function(a){var s=el("span","sp");s.style.borderColor="var(--"+colClass(a)+")";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));A.appendChild(s)});
   $("#bozza-nota").textContent=!n?"Aggiungete almeno un corso dal catalogo per vedere quali aree toccate.":
     ar.length>=3?"La vostra bozza tocca "+ar.length+" aree PEG, quindi è varia.":
     "La vostra bozza tocca "+ar.length+(ar.length===1?" sola area PEG":" aree PEG")+". Se volete allargare lo sguardo, guardate un corso di un'altra area.";
@@ -1801,11 +1804,11 @@ function renderInfo(){
   var C=$("#ctxinfo");C.textContent="";
   CTX.forEach(function(k){var b=el("div","ctxbox");b.appendChild(el("b",null,k));b.appendChild(el("span",null,D.contesti[k].d));C.appendChild(b)});
   var L=$("#legend");L.textContent="";
-  var r1=el("div","specs");Object.keys(D.aree).forEach(function(a){var s=el("span","sp");s.style.background="var(--"+colClass(a)+"-t)";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));r1.appendChild(s)});
-  L.appendChild(el("p",null,"Lo sfondo indica l'area PEG:"));L.appendChild(r1);
-  var r2=el("div","specs");var a=el("span","sp verde");a.appendChild(el("span","ring"));a.appendChild(document.createTextNode("Specialità verde: scout"));r2.appendChild(a);
-  var b=el("span","sp gialla");b.appendChild(el("span","ring"));b.appendChild(document.createTextNode("Specialità gialla: interesse personale"));r2.appendChild(b);
-  L.appendChild(el("p",null,"L'anello indica il tipo di specialità:"));L.appendChild(r2)}
+  var r1=el("div","specs");Object.keys(D.aree).forEach(function(a){var s=el("span","sp");s.style.borderColor="var(--"+colClass(a)+")";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));r1.appendChild(s)});
+  L.appendChild(el("p",null,"Il bordo indica l'area PEG:"));L.appendChild(r1);
+  var r2=el("div","specs");var a=el("span","sp verde");a.appendChild(el("span","ring"));a.appendChild(document.createTextNode("Specialità verdi: tecniche scout"));r2.appendChild(a);
+  var b=el("span","sp gialla");b.appendChild(el("span","ring"));b.appendChild(document.createTextNode("Specialità gialle: interessi personali"));r2.appendChild(b);
+  L.appendChild(el("p",null,"Il cerchio indica il tipo di specialità:"));L.appendChild(r2)}
 
 /* navigazione */
 function show(v){

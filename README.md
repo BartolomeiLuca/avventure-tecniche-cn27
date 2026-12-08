@@ -4,11 +4,15 @@ Catalogo consultabile dei 24 corsi delle Avventure Tecniche del Campo Nazionale 
 
 È una pagina unica, senza build e senza dipendenze oltre al font Montserrat da Google Fonts.
 
+## Fonte dei contenuti condivisi
+
+Terminologia (Reparto, CdP, CdR), regole su staff e priorità, domande per il CdP e modo di spiegare la scelta arrivano dalla presentazione ai Capi Reparto (Vademecum Staff di Reparto). Se una frase della app diverge, vince la presentazione e si corregge la app. Colori: il bordo indica l'area PEG (rosso Impegno Civile, verde Corporeità, giallo Creatività, blu Carattere); il cerchio indica il tipo di specialità (verde o gialla).
+
 ## Come aggiornare i contenuti
 
 Tutti i dati stanno nel blocco `<script type="application/json" id="dati">` in `index.html`:
 
-- `corsi`: un oggetto per corso (contesto, nome, specialità, prova di PO, cosa si fa, output). I campi `cosa`, `output` e `fisico` sono testi di esempio finché hanno `"demo":true`: sostituirli con le schede dei Maestri e togliere il flag.
+- `corsi`: un oggetto per corso (contesto, nome, specialità, prova di PO, cosa si fa, output). Il flag `specProposta` su un contesto segna come proposte le specialità collegate ai suoi corsi (oggi il Crocevia). I campi `cosa`, `output` e `fisico` sono testi di esempio finché hanno `"demo":true`: sostituirli con le schede dei Maestri e togliere il flag.
 - `spec`: tipo (verde o gialla) e area PEG di ogni specialità.
 - `legami`: i collegamenti tra corsi di contesti diversi, con etichetta, motivo e domanda per il CdP. Sono proposte da validare con i Maestri.
 - `percorsi`: i 14 percorsi suggeriti (nome, filo, tre id di corsi, una domanda per il CdP). Ogni corso deve comparire in almeno un percorso e ogni percorso ha un corso per contesto.

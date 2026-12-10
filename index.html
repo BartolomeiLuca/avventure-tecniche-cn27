@@ -45,6 +45,7 @@ h1{font-family:var(--font-d);font-weight:800;font-size:clamp(24px,6.5vw,36px);li
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .tab .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:12px;line-height:20px;text-align:center}
 main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+.notice summary{cursor:pointer}
 .notice{border-left:4px solid var(--accent);background:var(--surface);padding:10px 14px;margin:0 0 18px;border-radius:0 8px 8px 0;max-width:80ch}
 .notice p{margin:0}
 </style>
@@ -65,7 +66,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 </header>
 
 <main>
-<div class="notice" id="demo-note"><p><strong>Versione dimostrativa.</strong> Elenco corsi, specialità e prove di Progressione Orizzontale arrivano dai documenti ufficiali. Le descrizioni di giornata, gli output e l'impegno fisico sono testi di esempio da sostituire con le schede dei Maestri delle Tecniche. Le frasi di presentazione sotto il nome dei corsi sono proposte da validare con i Maestri. Le schede con testi di esempio sono segnate. I collegamenti fra corsi, i percorsi e la Missione di Pattuglia sono proposte di lavoro da validare con i Maestri.</p></div>
+<div class="notice" id="demo-note"><details><summary><strong>Versione dimostrativa:</strong> testi di esempio e collegamenti da validare con i Maestri. <u>Dettagli</u></summary><p style="margin-top:8px">Elenco corsi, specialità e prove di Progressione Orizzontale arrivano dai documenti ufficiali. Le descrizioni di giornata, gli output e l'impegno fisico sono testi di esempio da sostituire con le schede dei Maestri delle Tecniche. Le frasi di presentazione sotto il nome dei corsi sono proposte da validare con i Maestri. Le schede con testi di esempio sono segnate. I collegamenti fra corsi, i percorsi e la Missione di Pattuglia sono proposte di lavoro da validare con i Maestri.</p></details></div>
 
 <section id="v-home">
 <style>
@@ -86,6 +87,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 </style>
 <div class="hero">
   <h2>Tre giorni, tre contesti, tre corsi da scegliere insieme.</h2>
+  <div class="actions" style="margin:0 0 14px"><button class="btn pri" id="go-cat" type="button">Sfoglia i 24 corsi</button><button class="btn" id="go-perc" type="button">Vedi i 14 percorsi</button><button class="btn" id="go-mis2" type="button">Giocate la Missione</button></div>
   <p>Al Campo Nazionale ogni pattuglia vive tre Avventure Tecniche: una al Crocevia, una all'Avamposto e una con gli Erranti. Qui trovate i 24 corsi, cosa si impara e come i corsi si legano tra loro. Se ne parla in Consiglio di Pattuglia, poi la scelta va al Capo Reparto.</p>
 </div>
 <div class="ctxcards" id="ctxcards"></div>
@@ -94,7 +96,6 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
   <li><b>Seguite i collegamenti</b>Ogni corso suggerisce con quali altri si lega bene, con una domanda per il vostro Consiglio di Pattuglia.</li>
   <li><b>Preparate la bozza</b>Due corsi per contesto, in ordine di preferenza. Poi la portate al vostro Capo Reparto.</li>
 </ol>
-<div class="actions"><button class="btn pri" id="go-cat" type="button">Sfoglia i 24 corsi</button><button class="btn" id="go-perc" type="button">Vedi i 14 percorsi</button><button class="btn" id="go-mis2" type="button">Giocate la Missione</button></div>
 <p class="sitefoot">Campo Nazionale CNGEI 2027, Branca Esploratori. Questa pagina è uno strumento di consultazione: non iscrive nessuna pattuglia. Le preferenze le indica il Capo Reparto.</p>
 </section>
 
@@ -110,7 +111,9 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .count{color:var(--muted);font-size:14px;margin:0 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.card .band{height:6px}
+.card .band{height:10px}
+.chead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.alab{font-size:12px;font-weight:700;display:inline-flex;gap:5px;align-items:center;color:var(--ink)}
 .card-b{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
 .ctx{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .card h3{font-family:var(--font-d);font-size:19px;font-weight:700;line-height:1.25;margin:0}
@@ -1614,8 +1617,11 @@ function card(c){
   var ar=areeCorso(c);
   band.style.background=ar.length>1?"linear-gradient(90deg,"+ar.map(function(a,i){var p=Math.round(i*100/ar.length),q=Math.round((i+1)*100/ar.length);return "var(--"+colClass(a)+") "+p+"% "+q+"%"}).join(",")+")":(ar[0]?"var(--"+colClass(ar[0])+")":"var(--line)");
   d.appendChild(band);
+  if(ar.length)d.style.background=ar.length>1?"linear-gradient(135deg,"+ar.map(function(a,i){var p=Math.round(i*100/ar.length),q=Math.round((i+1)*100/ar.length);return "var(--"+colClass(a)+"-t) "+p+"% "+q+"%"}).join(",")+")":"var(--"+colClass(ar[0])+"-t)";
   var b=el("div","card-b");
-  b.appendChild(el("span","ctx",c.ctx+" · "+D.contesti[c.ctx].dur));
+  var hd=el("div","chead");hd.appendChild(el("span","ctx",c.ctx+" · "+D.contesti[c.ctx].dur));
+  var al=el("span","alab");ar.forEach(function(a,i){var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";al.appendChild(dt);al.appendChild(document.createTextNode(D.aree[a].n+(i<ar.length-1?" · ":"")))});hd.appendChild(al);
+  b.appendChild(hd);
   b.appendChild(el("h3",null,c.n));
   var sp=el("div","specs");c.s.forEach(function(s){sp.appendChild(specChip(s))});b.appendChild(sp);
   b.appendChild(el("p","short",c.reclame));
@@ -1830,7 +1836,7 @@ function renderInfo(){
   CTX.forEach(function(k){var b=el("div","ctxbox");b.appendChild(el("b",null,k));b.appendChild(el("span",null,D.contesti[k].d));C.appendChild(b)});
   var L=$("#legend");L.textContent="";
   var r1=el("div","specs");Object.keys(D.aree).forEach(function(a){var s=el("span","sp");s.style.borderColor="var(--"+colClass(a)+")";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));r1.appendChild(s)});
-  L.appendChild(el("p",null,"Il bordo indica l'area PEG:"));L.appendChild(r1);
+  L.appendChild(el("p",null,"Il colore indica l'area PEG: fascia e sfondo delle schede, bordo dei chip."));L.appendChild(r1);
   var r2=el("div","specs");var a=el("span","sp verde");a.appendChild(el("span","ring"));a.appendChild(document.createTextNode("Specialità verdi: tecniche scout"));r2.appendChild(a);
   var b=el("span","sp gialla");b.appendChild(el("span","ring"));b.appendChild(document.createTextNode("Specialità gialle: interessi personali"));r2.appendChild(b);
   L.appendChild(el("p",null,"Il cerchio indica il tipo di specialità:"));L.appendChild(r2)}

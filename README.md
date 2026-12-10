@@ -12,7 +12,7 @@ Terminologia (Reparto, CdP, CdR), regole su staff e priorità, domande per il Cd
 
 Tutti i dati stanno nel blocco `<script type="application/json" id="dati">` in `index.html`:
 
-- `corsi`: un oggetto per corso (contesto, nome, specialità, prova di PO, cosa si fa, output). Il flag `specProposta` su un contesto segna come proposte le specialità collegate ai suoi corsi (oggi il Crocevia). I campi `cosa`, `output` e `fisico` sono testi di esempio finché hanno `"demo":true`: sostituirli con le schede dei Maestri e togliere il flag.
+- `corsi`: un oggetto per corso (contesto, nome, specialità, `reclame`, prova di PO, cosa si fa, output). `reclame` è la frase di presentazione sotto il nome del corso: per ragazzi di 12-16 anni, una o due frasi, niente promesse che il corso non mantiene. Il flag `specProposta` su un contesto segna come proposte le specialità collegate ai suoi corsi (oggi il Crocevia). I campi `cosa`, `output` e `fisico` sono testi di esempio finché hanno `"demo":true`: sostituirli con le schede dei Maestri e togliere il flag.
 - `spec`: tipo (verde o gialla) e area PEG di ogni specialità.
 - `legami`: i collegamenti tra corsi di contesti diversi, con etichetta, motivo e domanda per il CdP. Sono proposte da validare con i Maestri.
 - `percorsi`: i 14 percorsi suggeriti (nome, filo, tre id di corsi, una domanda per il CdP). Ogni corso deve comparire in almeno un percorso e ogni percorso ha un corso per contesto.

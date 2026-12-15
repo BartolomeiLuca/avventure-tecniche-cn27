@@ -119,6 +119,8 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .card h3{font-family:var(--font-d);font-size:19px;font-weight:700;line-height:1.25;margin:0}
 .specs{display:flex;flex-wrap:wrap;gap:6px}
 .sp{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:2px 9px;border-radius:6px;font-weight:500;border:2px solid var(--line);background:var(--surface)}
+.sp.main{font-weight:700;border-width:3px}
+.sp .pl{font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.65}
 .sp .ring{width:11px;height:11px;border-radius:50%;border:3px solid;background:transparent;flex:none}
 .sp.verde .ring{border-color:#3f7d2f}
 .sp.gialla .ring{border-color:#e3c21b}
@@ -589,7 +591,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Animazione"
    ],
-   "prova": "Programmare e animare un fuoco di bivacco con la propria pattuglia, curando scenografia e coinvolgimento del pubblico.",
+   "prova": "Programmare e animare un fuoco di bivacco con l'aiuto della propria ptg/eqp o di un piccolo gruppo, usando diverse tecniche di espressione e curando scenografia, costumi, trucco, tempo di scena, coinvolgimento del pubblico, messaggi lanciati.",
    "cosa": "Scegliete un momento del campo e trasformatelo in uno show: scene, canti e un pubblico che non si annoia.",
    "output": "Una scaletta di fuoco di bivacco pronta da riusare in Reparto.",
    "fisico": "Basso",
@@ -606,7 +608,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Parlare davanti agli altri senza vergogna",
     "Una serata a tema per il sottocampo",
     "Animare quando c'è poca gente o fa freddo"
-   ]
+   ],
+   "pn": 3
   },
   {
    "id": "ER2",
@@ -615,7 +618,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Cucina"
    ],
-   "prova": "Progettare e realizzare un menù giornaliero per la pattuglia con almeno due tecniche di cottura, tenendo conto di esigenze alimentari diverse.",
+   "prova": "Progettare e realizzare un menù giornaliero per la ptg/eqp utilizzando almeno due diverse tecniche di cottura. Considerare le varianti delle principali esigenze alimentari (vegetariana, vegana, no latticini, ecc.), la stagionalità e la provenienza degli alimenti.",
    "cosa": "Il pasto di pattuglia, ma fatto bene davvero: tecniche di cottura, conservazione e un menù deciso da voi.",
    "output": "Il menù e due ricette provate, scritti nel quaderno di pattuglia.",
    "fisico": "Basso",
@@ -632,7 +635,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Conservare il cibo",
     "Un menù vario con quello che c'è",
     "Pulire e riordinare la cucina"
-   ]
+   ],
+   "pn": 3
   },
   {
    "id": "ER3",
@@ -641,7 +645,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Fuochismo"
    ],
-   "prova": "Predisporre almeno tre tipi di fuoco e saperne accendere uno anche in condizioni avverse.",
+   "prova": "Preparare la legna tagliandola e/o spaccandola con gli strumenti a disposizione usati correttamente. Predisporre almeno tre tipologie diverse di fuoco, sapendone accendere almeno uno anche in condizioni avverse o con tecniche non convenzionali (acciarino, archetto, ecc.).",
    "cosa": "Accendere un fuoco è facile finché non piove. Imparate quelli che servono davvero e a spegnerli senza lasciare tracce.",
    "output": "Una scheda dei fuochi provati, con quando usare ciascuno.",
    "fisico": "Medio",
@@ -658,7 +662,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Fuochi diversi per cucinare",
     "Sicurezza e spegnimento",
     "Organizzare i turni del fuoco"
-   ]
+   ],
+   "pn": 2
   },
   {
    "id": "ER4",
@@ -667,7 +672,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Campismo"
    ],
-   "prova": "Progettare e realizzare la disposizione del sottocampo in base al terreno e alle esigenze di pattuglia e Reparto.",
+   "prova": "Progettare e realizzare la disposizione di un sottocampo tenendo conto della conformazione dell'area e delle esigenze di ptg/eqp e Reparto, ideando e realizzando soluzioni pratiche per rendere la vita al campo più confortevole.",
    "cosa": "Il vostro angolo di sottocampo può essere molto più comodo. Rifatelo voi, partendo dal terreno e da come vive la pattuglia.",
    "output": "La pianta del sottocampo ridisegnata e una lista di migliorie fatte.",
    "fisico": "Medio",
@@ -684,7 +689,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Organizzare gli spazi della pattuglia",
     "Ombra e riparo dal caldo",
     "Tenere tutto in ordine"
-   ]
+   ],
+   "pn": 3
   },
   {
    "id": "ER5",
@@ -693,7 +699,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Pionierismo"
    ],
-   "prova": "Progettare e realizzare le principali costruzioni da campo (tavolo, cucina, sedute, coperture).",
+   "prova": "Saper realizzare correttamente almeno due/tre nodi per tipologia e le principali legature. Progettare e realizzare le principali costruzioni da campo (tavolo, cucina, sedute, coperture, ecc.).",
    "cosa": "Dal disegno alla prova d'uso: una costruzione vera per il vostro angolo di sottocampo. Se regge, è vostra.",
    "output": "Una costruzione funzionante e il suo progetto.",
    "fisico": "Medio",
@@ -710,7 +716,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Una copertura o un riparo",
     "Legature e nodi",
     "Un portaoggetti per la pattuglia"
-   ]
+   ],
+   "pn": 2
   },
   {
    "id": "ER6",
@@ -719,7 +726,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Benessere"
    ],
-   "prova": "Usare almeno tre piante officinali per confezionare preparati e praticare una disciplina del benessere.",
+   "prova": "Utilizzare almeno tre diverse piante officinali per confezionare preparati (infusi, unguenti, ecc.), specificandone le proprietà benefiche. Dimostrare di saper praticare almeno una delle discipline del benessere.",
    "cosa": "Un campo è lungo e stancante. Qui imparate a stare bene: piante, ritmi, piccole abitudini e un patto di pattuglia scritto da voi.",
    "output": "Un patto di pattuglia sul benessere, scritto da loro.",
    "fisico": "Basso",
@@ -736,7 +743,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Rilassarsi dopo una giornata dura",
     "Stare bene dentro la pattuglia",
     "Piante e tisane"
-   ]
+   ],
+   "pn": 2
   },
   {
    "id": "ER7",
@@ -745,7 +753,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Trappeur"
    ],
-   "prova": "Accendere un fuoco con acciarino ed esche naturali, costruire oggetti da bivacco e confezionare un kit di sopravvivenza personale.",
+   "prova": "Usare un acciarino ed esche raccolte in natura per accendere un fuoco e saperlo mantenere. Usare e manutenere con cura un coltellino multiuso e/o da outdoor. Costruire uno o più oggetti utili al bivacco con materiali rinvenuti in natura (naturali e/o di riciclo) e confezionare un piccolo kit di sopravvivenza personale.",
    "cosa": "Fuoco con l'acciarino e attrezzi da bivacco costruiti con quello che trovate in giro: ingegno e niente sprechi.",
    "output": "Un piccolo kit o attrezzo costruito dalla pattuglia.",
    "fisico": "Medio",
@@ -762,7 +770,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Cavarsela con quello che si trova",
     "Un piccolo kit di sopravvivenza",
     "Attrezzi di legno fatti da noi"
-   ]
+   ],
+   "pn": 2
   },
   {
    "id": "ER8",
@@ -771,7 +780,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Impatto Ambientale"
    ],
-   "prova": "Analizzare il proprio impatto ambientale quotidiano e svolgere azioni concrete per ridurlo.",
+   "prova": "Analizzare il proprio impatto ambientale nella vita di tutti i giorni, individuando e svolgendo azioni concrete per ridurlo (mobilità sostenibile, economia delle risorse).",
    "cosa": "Che impronta lascia il vostro sottocampo? Misuratela, poi scegliete tre cose da cambiare subito.",
    "output": "Tre azioni di riduzione dell'impatto da portare in Reparto.",
    "fisico": "Basso",
@@ -788,7 +797,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Differenziata in sottocampo",
     "Meno plastica",
     "Lasciare il posto come l'abbiamo trovato"
-   ]
+   ],
+   "pn": 2
   },
   {
    "id": "AV1",
@@ -797,7 +807,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Pionierismo"
    ],
-   "prova": "Progettare e realizzare una grande costruzione, coordinando la pattuglia.",
+   "prova": "Progettare e realizzare una grande costruzione, coordinando la ptg/eqp o il reparto.",
    "cosa": "Progettate e costruite una catapulta, poi mettetela alla prova in una sfida. Funziona? Lo scoprite subito.",
    "output": "Il progetto della costruzione e le misure che hanno funzionato.",
    "fisico": "Alto",
@@ -807,7 +817,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Sapete fare nodi e legature (quadra, diagonale, treppiede) senza guardare?",
     "Avete già costruito in pattuglia qualcosa più grande di un tavolo, come una torre o un portale?",
     "Sapete progettare una costruzione con disegno e lista dei materiali, e controllare che sia sicura prima di usarla?"
-   ]
+   ],
+   "pn": 3
   },
   {
    "id": "AV2",
@@ -816,11 +827,12 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Sfide Globali"
    ],
-   "prova": "Approfondire almeno due sfide globali con film, articoli o documentari e condividere con la pattuglia o il Reparto cosa si è scoperto e che posizione si è maturata.",
+   "prova": "Approfondire almeno due delle principali sfide globali tramite film, articoli, libri, documentari, ecc., condividendo con la ptg/eqp o il reparto gli esiti della ricerca e la posizione maturata in merito.",
    "cosa": "Una sfida a squadre sui grandi problemi del mondo, contro altre pattuglie. Alla fine non si discute soltanto: si decide cosa fare.",
    "output": "Un'idea di azione globale da proporre al Reparto.",
    "fisico": "Basso",
-   "demo": true
+   "demo": true,
+   "pn": 2
   },
   {
    "id": "AV3",
@@ -829,11 +841,12 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Videomaking"
    ],
-   "prova": "Realizzare un video originale di 3-5 minuti con la pattuglia, partendo da sceneggiatura e storyboard.",
+   "prova": "Realizzare un video originale e creativo (tra i 3 e i 5 minuti) con l'aiuto del Reparto e/o della Ptg/Eqp, partendo da una sceneggiatura e da uno storyboard che raccontino un episodio a scelta, individuando le risorse materiali e umane necessarie.",
    "cosa": "Un video vero da 3 a 5 minuti: sceneggiatura, storyboard, riprese e montaggio. Il campo è il vostro set.",
    "output": "Un video breve girato e montato dalla pattuglia.",
    "fisico": "Basso",
-   "demo": true
+   "demo": true,
+   "pn": 3
   },
   {
    "id": "AV4",
@@ -842,7 +855,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Primo Soccorso"
    ],
-   "prova": "Saper effettuare piccole medicazioni e interventi di soccorso, anche con strumenti di fortuna, e fare una chiamata di soccorso.",
+   "prova": "Saper effettuare piccole medicazioni e interventi di soccorso (scottature, distorsioni, colpi di sole, ferite da taglio, escoriazioni, epistassi, trasporto, ecc.) anche con strumenti di fortuna. Saper valutare l'opportunità di un intervento e saper effettuare una chiamata di soccorso.",
    "cosa": "Qualcuno si fa male: e voi, cosa fate? Provate situazioni da campo, anche con materiali di fortuna, e imparate quando chiamare aiuto.",
    "output": "La cassetta di pattuglia controllata e una scheda di intervento.",
    "fisico": "Medio",
@@ -852,7 +865,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Sapete cosa fare in un'emergenza: chi chiama il 112, cosa dice, cosa si fa nel frattempo?",
     "Sapete fare una fasciatura, fermare un sanguinamento o sistemare una distorsione con la cassetta di pattuglia?",
     "Sapete organizzarvi quando qualcuno si fa male, con chi aiuta, chi chiama e chi tiene calmi gli altri, anche con materiali di fortuna?"
-   ]
+   ],
+   "pn": 2
   },
   {
    "id": "AV5",
@@ -861,7 +875,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Fuochismo"
    ],
-   "prova": "Predisporre almeno tre tipi di fuoco e saperne accendere uno anche in condizioni avverse.",
+   "prova": "Gestire in più occasioni della vita di reparto o ptg/eqp tutte le fasi di un fuoco, dalla ricerca e taglio della legna al suo spegnimento, tenendo conto delle norme di sicurezza personali e ambientali.",
    "cosa": "Un'area tutta per i fuochi: legna diversa e fuochi per scopi diversi. Provate e riprovate, finché sapete quale accendere e quando.",
    "output": "Una scheda dei fuochi per usi diversi.",
    "fisico": "Medio",
@@ -871,7 +885,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Sapete accendere in sicurezza un fuoco per cucinare e spegnerlo del tutto, senza lasciare tracce?",
     "Sapete costruire almeno tre tipi di fuoco diversi e scegliere quale serve per cosa?",
     "Sapete tenere acceso un fuoco per ore, con turni e legna pronta, anche se il tempo peggiora?"
-   ]
+   ],
+   "pn": 3
   },
   {
    "id": "AV6",
@@ -880,7 +895,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Cucina"
    ],
-   "prova": "Cucinare una preparazione base con diverse tecniche di cottura e mantenere in ordine l'attrezzatura.",
+   "prova": "Cucinare una preparazione base (salse, sughi, impasti, creme, fritti, ecc.) conoscendo le caratteristiche delle diverse tecniche di cottura (forno, vapore, fornello, fuoco, trapper, ecc.). Manutenere correttamente l'attrezzatura da cucina della ptg/eqp ed escogitare le strategie di conservazione del cibo più adatte al contesto.",
    "cosa": "Una cucina attrezzata e un pasto completo da preparare insieme, con tecniche diverse. Poi si mangia, e le ricette restano a voi.",
    "output": "Un pasto condiviso e le ricette da portare a casa.",
    "fisico": "Medio",
@@ -890,7 +905,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Sapete cucinare un piatto completo su fuoco o fornello da campo, senza un adulto che vi segue?",
     "Sapete preparare un menù per tutta la pattuglia con almeno due modi di cottura diversi, pensando a chi non mangia certe cose?",
     "Sapete dividervi i ruoli in cucina, tenere tutto pulito e fare arrivare il pasto caldo a tutti insieme?"
-   ]
+   ],
+   "pn": 2
   },
   {
    "id": "AV7",
@@ -899,11 +915,12 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Artigianato"
    ],
-   "prova": "Progettare e realizzare un oggetto utile per la vita di pattuglia o di Reparto.",
+   "prova": "Progettare e realizzare un oggetto utile per la vita di ptg/eqp e/o reparto o per un'attività di autofinanziamento.",
    "cosa": "Si lavora il metallo e si finisce con un oggetto vero, fatto dalle vostre mani: dalla scelta del materiale alla finitura, in sicurezza.",
    "output": "Un oggetto per la pattuglia, realizzato dalle loro mani.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "pn": 3
   },
   {
    "id": "AV8",
@@ -912,11 +929,12 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Giochi di squadra"
    ],
-   "prova": "Organizzare un torneo con la propria pattuglia o il Reparto, sperimentandosi anche nell'arbitraggio.",
+   "prova": "Organizzare un torneo dello sport praticato con la propria ptg/eqp e/o il reparto, sperimentandosi nell'arbitraggio.",
    "cosa": "Cooperare o sfidarsi? Strategie e regole le decidete voi, e vi provate anche come arbitri. Alla fine, giochi nuovi per il Reparto.",
    "output": "Tre giochi nuovi da proporre al proprio Reparto.",
    "fisico": "Alto",
-   "demo": true
+   "demo": true,
+   "pn": 3
   },
   {
    "id": "CR1",
@@ -926,7 +944,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Orientamento",
     "Esplorazione"
    ],
-   "prova": "Saper progettare una breve escursione per la pattuglia, con strumenti classici o digitali, tenendo conto di distanze, dislivelli e tempi di percorrenza.",
+   "prova": "Saper progettare una breve escursione per una Ptg/Eqp con strumenti classici o digitali, considerando distanze, dislivelli e tempi di percorrenza, preferibilmente realizzandone il profilo topografico.",
    "cosa": "Si esce dal campo per un hike: orientarsi, osservare l'ambiente e documentare quello che trovate. Alla fine avete un reportage vero.",
    "output": "Un piccolo reportage dell'esplorazione da presentare al Reparto.",
    "fisico": "Alto",
@@ -939,18 +957,19 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Sapete dire dove siete su una carta e quale direzione prendere, usando la bussola e senza telefono?",
     "Avete già fatto un'escursione di una giornata con lo zaino, a un ritmo che regge tutta la pattuglia?",
     "Sapete preparare un'escursione, con percorso, tempi, punti acqua e meteo, e documentare quello che incontrate?"
-   ]
+   ],
+   "pn": 3
   },
   {
    "id": "CR2",
    "ctx": "Crocevia",
    "n": "Hike culturali",
    "s": [
+    "Guida",
     "Archeostoria",
-    "Esplorazione",
-    "Folklore"
+    "Esplorazione"
    ],
-   "prova": "Organizzare e proporre alla pattuglia o al Reparto un'attività interattiva su un periodo o un evento storico, per esempio visitando un museo o una mostra.",
+   "prova": "Condurre un itinerario di visita guidata della tua città, focalizzandosi su uno di questi aspetti: naturalistico, sociale, culturale o storico.",
    "cosa": "Un cammino tra luoghi, storie e tradizioni del posto che ospita il campo. Una tradizione locale diventa vostra e la fate vivere al Reparto.",
    "output": "Una tradizione locale rielaborata per il Reparto.",
    "fisico": "Medio",
@@ -963,7 +982,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Sapete orientarvi in un posto nuovo con una mappa o un'app, senza un adulto che vi guida?",
     "Avete già visitato un museo, un sito storico o un paese sapendo prima cosa cercare e come raccontarlo agli altri?",
     "Sapete preparare e condurre voi una visita: cosa vedere, quanto tempo serve, come arrivare?"
-   ]
+   ],
+   "pn": 3
   },
   {
    "id": "CR3",
@@ -973,7 +993,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Navigazione",
     "Abilità Acquatiche"
    ],
-   "prova": "Conoscere i venti, le manovre e le dotazioni di sicurezza; armare e condurre un'imbarcazione a vela.",
+   "prova": "Conoscere i diversi venti e il loro effetto sulle vele, la presa di terzaroli, l'effetto evolutivo del timone, i nomi delle manovre e delle vele e i nodi marinareschi. Conoscere le dotazioni di sicurezza e il loro impiego a bordo.",
    "cosa": "Una giornata in barca con istruttori esterni: leggere il vento, manovrare e navigare in sicurezza. Il diario di bordo è vostro.",
    "output": "Il diario di bordo della pattuglia.",
    "fisico": "Medio",
@@ -986,7 +1006,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Sapete fare almeno tre nodi marinareschi senza guardare?",
     "Siete già stati su una barca a vela, e sapete dire il nome delle parti principali?",
     "Avete già tenuto la barra o regolato le vele, e sapete cosa fare se qualcuno cade in acqua?"
-   ]
+   ],
+   "pn": 1
   },
   {
    "id": "CR4",
@@ -996,7 +1017,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Canottaggio",
     "Abilità Acquatiche"
    ],
-   "prova": "Utilizzare e manovrare con destrezza un'imbarcazione a remi, sapendo cosa fare in caso di rovesciamento.",
+   "prova": "Utilizzare e manovrare con destrezza un'imbarcazione a remi (barca, canoa, kayak, ecc.) o praticare uno sport con imbarcazione (in singolo o in equipaggio), sapendo come comportarsi in caso di rovesciamento/scuffiamento.",
    "cosa": "Pagaiate in sicurezza, imparate le manovre base e fate un percorso insieme. E se la canoa si rovescia? Imparate anche quello.",
    "output": "Un gioco o un'attività in acqua da proporre in Reparto.",
    "fisico": "Alto",
@@ -1009,17 +1030,18 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Avete già pagaiato su una canoa o un kayak, almeno una volta?",
     "Sapete salire, scendere e andare dritti in due, senza ribaltarvi?",
     "Sapete cosa fare se la canoa si rovescia, e lo avete già provato davvero?"
-   ]
+   ],
+   "pn": 2
   },
   {
    "id": "CR5",
    "ctx": "Crocevia",
    "n": "Speleologia",
    "s": [
-    "Avventura",
-    "Esplorazione"
+    "Esplorazione",
+    "Avventura"
    ],
-   "prova": "Conoscere l'attrezzatura personale per affrontare in sicurezza il percorso, e i pericoli e le difficoltà che si possono incontrare.",
+   "prova": "Documentare e geo-referenziare, nel modo ritenuto più opportuno (racconti, fotografie, disegni, video, ecc.), gli aspetti naturalistici e antropici che catturano il proprio interesse. Realizzare un reportage dell'esplorazione compiuta e presentarlo al Reparto.",
    "cosa": "Casco in testa, buio intorno e una grotta da esplorare con la guida di esperti. Si progetta, si entra, si torna.",
    "output": "Una mappa o un racconto dell'esplorazione.",
    "fisico": "Alto",
@@ -1032,7 +1054,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Sapete camminare al buio con una sola luce frontale, restando uniti come gruppo?",
     "Siete già entrati in una grotta o in un tunnel naturale, anche turistico?",
     "Avete già fatto un tratto stretto, strisciando o scendendo con le mani, mantenendo la calma?"
-   ]
+   ],
+   "pn": 3
   },
   {
    "id": "CR6",
@@ -1043,7 +1066,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Abilità Acquatiche",
     "Canottaggio"
    ],
-   "prova": "Conoscere l'attrezzatura personale per affrontare in sicurezza il percorso, e i pericoli e le difficoltà che si possono incontrare.",
+   "prova": "Conoscere l'attrezzatura personale utile per compiere in sicurezza un percorso (a piedi, in bicicletta, in natante o con altri mezzi). Conoscere i pericoli e le difficoltà che si possono incontrare nella sua realizzazione.",
    "cosa": "Discesa di un fiume con una guida esperta. L'equipaggio è la vostra pattuglia: si rema insieme o non si va avanti.",
    "output": "Una breve restituzione sul lavoro di equipaggio.",
    "fisico": "Alto",
@@ -1056,7 +1079,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Avete già fatto un'uscita in acqua mossa, come un fiume o un torrente, anche solo da passeggeri?",
     "Sapete remare a tempo, tutti insieme, quando una persona dà il ritmo?",
     "Sapete cosa fare se qualcuno cade in acqua o la barca si rovescia, e lo avete già provato?"
-   ]
+   ],
+   "pn": 1
   },
   {
    "id": "CR7",
@@ -1065,11 +1089,12 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "s": [
     "Impatto nella Comunità"
    ],
-   "prova": "Promuovere momenti di confronto e partecipare a iniziative locali di cittadinanza attiva.",
+   "prova": "Promuovere uno o più momenti di confronto e sensibilizzazione su un tema di interesse della comunità e partecipare alle iniziative locali (manifestazioni, banchetti informativi, sit-in, ecc.).",
    "cosa": "Un lavoro vero per il territorio, insieme a una realtà del posto. Quando ve ne andate, qualcosa di utile è rimasto e avete una storia da raccontare.",
    "output": "Qualcosa di utile lasciato al territorio e una storia da raccontare.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "pn": 3
   },
   {
    "id": "CR8",
@@ -1079,11 +1104,12 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "Carpenteria Navale",
     "Navigazione"
    ],
-   "prova": "Costruire una piccola imbarcazione e un'attrezzatura nautica di vario genere con l'aiuto della pattuglia.",
+   "prova": "Costruire una piccola imbarcazione e attrezzatura nautica di vario genere (es. scandaglio a mano, parabordi, gancio d'accosto, remi, ecc.) con l'aiuto della propria ptg/eqp, da utilizzare in un'attività.",
    "cosa": "Un cantiere vero, con pezzi di barca e attrezzatura di bordo da costruire o riparare. Alla fine avete in mano qualcosa fatto da voi.",
    "output": "Un'attrezzatura nautica costruita dalla pattuglia.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "pn": 3
   }
  ],
  "legami": [
@@ -1836,8 +1862,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
   "scala": [
    {
     "n": 1,
-    "t": "Si parte da qui",
-    "d": "Ne abbiamo sentito parlare, ma al campo lo facciamo solo se qualcuno ci guida passo passo."
+    "t": "È la prima volta",
+    "d": "Ne abbiamo solo sentito parlare: mai fatto davvero. Qui serve qualcuno che ci guidi passo passo."
    },
    {
     "n": 2,
@@ -1905,12 +1931,13 @@ function buildFilters(){
   $("#q").addEventListener("input",function(){state.q=this.value.trim().toLowerCase();renderGrid()});
 }
 
-function specChip(s){
+function specChip(s,main){
   var t=tipoOf(s),a=areaOf(s);
-  var e=el("span","sp "+(t||""));
+  var e=el("span","sp "+(t||"")+(main?" main":""));
   if(a)e.style.borderColor="var(--"+colClass(a)+")";
   var r=el("span","ring");e.appendChild(r);e.appendChild(document.createTextNode(s));
-  e.title=(t==="verde"?"Specialità verde (tecniche scout)":"Specialità gialla (interessi personali)")+(a?" · "+D.aree[a].n:"");
+  if(main)e.appendChild(el("span","pl","Principale"));
+  e.title=(main?"Specialità principale · ":"")+(t==="verde"?"Specialità verde (tecniche scout)":"Specialità gialla (interessi personali)")+(a?" · "+D.aree[a].n:"");
   return e}
 
 function match(c){
@@ -2017,20 +2044,21 @@ function card(c){
   var al=el("span","alab");ar.forEach(function(a,i){var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";al.appendChild(dt);al.appendChild(document.createTextNode(D.aree[a].n+(i<ar.length-1?" · ":"")))});hd.appendChild(al);
   b.appendChild(hd);
   b.appendChild(el("h3",null,c.n));
-  var sp=el("div","specs");c.s.forEach(function(s){sp.appendChild(specChip(s))});b.appendChild(sp);
+  var sp=el("div","specs");c.s.forEach(function(s,i){sp.appendChild(specChip(s,i===0))});b.appendChild(sp);
   b.appendChild(el("p","short",c.cosa));
   if(reqText(c).length)b.appendChild(el("p","reqline","Cosa vi serve per partire: "+reqText(c).join("; ")+"."));
   var mb=el("button","more","Scheda e collegamenti");mb.type="button";mb.setAttribute("aria-expanded",opened[c.id]?"true":"false");mb.dataset.more=c.id;b.appendChild(mb);
   var det=el("div","det");det.hidden=!opened[c.id];det.id="d-"+c.id;
-  if(c.prova){var pp=el("p",null);pp.appendChild(el("strong",null,"Prova di PO: "));pp.appendChild(document.createTextNode(c.prova));det.appendChild(pp)}
+  if(c.prova){var pp=el("p",null);pp.appendChild(el("strong",null,"Prova di PO: "));pp.appendChild(document.createTextNode((c.pn?c.s[0]+", prova "+c.pn+". ":"")+c.prova));det.appendChild(pp)}
   else det.appendChild(el("p","flag","Prova di PO da definire con il Maestro della Tecnica."));
   var o=el("p",null);o.appendChild(el("strong",null,"Cosa si porta a casa: "));o.appendChild(document.createTextNode(c.output));det.appendChild(o);
   var f=el("p",null);f.appendChild(el("strong",null,"Impegno fisico: "));f.appendChild(document.createTextNode(c.fisico));det.appendChild(f);
   if(c.req)det.appendChild(capacita(c,false));
   if(c.livello)det.appendChild(rimando(c));
   det.appendChild(collegamenti(c));
+  if(c.prova&&!c.fonteP)det.appendChild(el("p","flag","Prova di PO scelta: proposta, da confermare con il Maestro."));
   if(c.demo)det.appendChild(el("p","flag","Descrizione e output: testo di esempio."));
-  if(c.req)det.appendChild(el("p","flag","Cosa vi serve per partire: proposta, da confermare con il Maestro."));
+  if(c.req&&!c.fonteR)det.appendChild(el("p","flag","Cosa vi serve per partire: proposta, da confermare con il Maestro."));
   if(D.contesti[c.ctx].specProposta&&!c.fonteS)det.appendChild(el("p","flag","Specialità collegate: proposta, da confermare."));
   b.appendChild(det);
   d.appendChild(b);
@@ -2279,17 +2307,37 @@ function route(h){
 buildHome();
 route(location.hash.slice(1));
 
-/* Collegamento con at27.it: legge solo i corsi approvati dai Maestri (specialità collegate e tre domande del livello).
+/* Collegamento con at27.it. Dal database arriva sempre la specialità principale (decisa dai Responsabili); dai corsi approvati
+   dai Maestri arrivano anche secondarie, tre domande del livello, cosa, output, prova del PO, impegno fisico, requisiti ed etichette.
    Se la lettura non riesce, restano i testi di questa pagina. */
 var SYNC={url:"https://xsfexkemqeijwemknncf.supabase.co/rest/v1/rpc/catalogo_pubblico",key:"sb_publishable_bjJ1FjQdlxi0mUFdkCoYHQ_iuJ88AWH"};
+var TAGMAP={"acqua":"ACQ","fuoco":"FUO","costruire":"COS","cura":"CUR","racconto":"RAC","natura":"NAT","squadra":"SQU","fatica":"SFI","impegno per gli altri":"CIV","scoperta":"ESP"};
+function testo(x,max){return typeof x==="string"&&x.trim().length>0&&x.length<=max?x.trim():null}
 function applicaMaestri(rows){
   var cambiato=false;
   (rows||[]).forEach(function(r){var c=by[mig(String(r.corso||""))];if(!c)return;
+    if(typeof r.principale==="string"&&D.spec[r.principale]&&r.principale!==c.s[0]){
+      c.s=[r.principale].concat(c.s.filter(function(x){return x!==r.principale}).slice(0,2));
+      c.prova=null;c.pn=null;cambiato=true}
     if(Array.isArray(r.specialita_collegate)){
       var coll=r.specialita_collegate.filter(function(x,i,a){return D.spec[x]&&x!==c.s[0]&&a.indexOf(x)===i}).slice(0,2);
       if(coll.length){c.s=[c.s[0]].concat(coll);c.fonteS="maestro";cambiato=true}}
     if(c.livello&&Array.isArray(r.domande_livello)&&r.domande_livello.length===3&&r.domande_livello.every(function(q){return typeof q==="string"&&q.length>=8&&q.length<=220})){
-      c.q=r.domande_livello.slice();c.fonteQ="maestro";cambiato=true}});
+      c.q=r.domande_livello.slice();c.fonteQ="maestro";cambiato=true}
+    var cosa=testo(r.cosa,1500),out=testo(r.output,1500),ok=false;
+    if(cosa){c.cosa=cosa;ok=true}
+    if(out){c.output=out;ok=true}
+    if(cosa&&out)c.demo=false;
+    if(r.fisico==="Basso"||r.fisico==="Medio"||r.fisico==="Alto"){c.fisico=r.fisico;ok=true}
+    if(Array.isArray(r.capacita)){
+      var cap=r.capacita.map(function(x){return testo(x,140)}).filter(Boolean).slice(0,6);
+      if(cap.length){c.req=cap.length===1&&/^nessuna\.?$/i.test(cap[0])?null:cap;c.fonteR="maestro";ok=true}}
+    if(typeof r.prova==="string"&&r.prova.length>=15&&[1,2,3].indexOf(r.prova_n)>=0&&r.principale===c.s[0]){
+      c.prova=r.prova;c.pn=r.prova_n;c.fonteP="maestro";ok=true}
+    if(Array.isArray(r.etichette)){
+      var w={};r.etichette.slice(0,3).forEach(function(e,i){var k=TAGMAP[e];if(k&&w[k]===undefined)w[k]=i===0?2:1});
+      if(Object.keys(w).length){D.tag[c.id]=w;ok=true}}
+    if(ok){c.fonteA="maestro";cambiato=true}});
   if(cambiato)renderAll();
   return cambiato}
 function sincronizza(){

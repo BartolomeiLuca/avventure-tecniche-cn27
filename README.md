@@ -30,10 +30,17 @@ Link diretti: `#home`, `#catalogo`, `#percorsi`, `#missione`, `#bozza`, `#info` 
 
 ## Collegamento con at27.it (Maestri)
 
-Il catalogo legge, all'apertura, la funzione `catalogo_pubblico()` del progetto Supabase `avventure-tecniche-cn27` (stesso database di at27.it). La funzione è di sola lettura e restituisce solo i corsi con scheda **approvata** e solo due campi: `specialita_collegate` (al massimo 2, scelte tra quelle suggerite per quel corso, in ordine) e `domande_livello` (esattamente 3 domande, 8-220 caratteri). Se la lettura non riesce, restano i testi di questo file, segnati come proposta.
+Il catalogo legge, all'apertura, la funzione `catalogo_pubblico()` del progetto Supabase `avventure-tecniche-cn27` (stesso database di at27.it). La funzione è di sola lettura, accessibile senza login. Se la lettura non riesce restano i testi del file.
 
-- Chiavi nella scheda (`schede.dati`): `specialita_collegate` (lista di nomi) e `domande_livello` (lista di 3 testi).
+**Sempre, per tutti i 24 corsi:** `principale`, cioè la specialità principale (`corsi.specialita[1]`, decisa dai Responsabili AT). Se nel database cambia, il catalogo la segue e toglie la prova locale, che apparteneva alla vecchia principale.
+
+**Solo per i corsi con scheda `approvata`:** `specialita_collegate` (max 2, solo tra le `specialita_suggerite` del corso, mai la principale), `domande_livello` (3 testi, 8-220 caratteri), `cosa`, `output`, `fisico` (Basso/Medio/Alto), `capacita` (righe; «Nessuna» = nessun requisito), `etichette` (max 3, in ordine: la prima pesa 2, le altre 1 nelle etichette della Missione), `prova_n` (1-3) e `prova` (testo esatto del PO, preso da `prove_po` per la principale; la prova libera 4 non passa).
+
+- Chiavi nella scheda (`schede.dati`): `specialita_collegate`, `domande_livello`, `cosa`, `output`, `fisico`, `capacita`, `etichette`, `prova_n`.
+- La principale è unica fonte nel database. Un corso con `principale_candidate` valorizzato (oggi CR2 e CR5) è «da confermare con il Maestro»: sceglie una volta tra le candidate (`corso_scegli_principale`), poi si blocca. Altrimenti la cambiano solo i Responsabili (`corso_imposta_principale`). Quando cambia, nella scheda si azzerano `prova_n`, `prova`, `po_*` e la nuova principale esce dalle secondarie.
 - Suggerimenti per corso: tabella `specialita_suggerite` (corso, specialità, ordine). Il Maestro sceglie al massimo 2 tra quelli del proprio corso.
 - Le domande dei Maestri sostituiscono le nostre solo nei corsi che hanno `livello:true`; per attivare la scala su un altro corso lo decide chi cura il catalogo.
-- Legami tra corsi: scritti a mano (peso 3) > stessa specialità principale o collegata di una scheda (2,1-2,3, la prima collegata pesa più della seconda) > etichette della Missione (2,15) > specialità collegata in comune ma non principale (1,5) > stessa area (1, mostrata solo se non c'è niente di meglio).
+- Regola di unicità: non deve essere unica la specialità, ma la coppia (specialità principale, prova) tra corsi di contesti diversi, perché una pattuglia fa un corso per contesto. at27.it avvisa i Responsabili, non blocca.
+- Le prove locali (`pn`) sono i testi esatti del PO. Finché il Maestro non sceglie, la scelta è una proposta e il catalogo lo dice.
+- Legami tra corsi: scritti a mano (peso 3) > stessa specialità principale o collegata di una scheda (2,1-2,3, la prima collegata pesa più della seconda) > etichette della Missione (2,15) > specialità collegata in comune ma non principale (1,5) > stessa area. I legami scritti a mano restano un livello editoriale: li scriviamo noi, i Maestri no.
 - La chiave nel file è quella pubblicabile (`sb_publishable_...`): è pensata per stare nel browser e non apre altro che questa funzione.

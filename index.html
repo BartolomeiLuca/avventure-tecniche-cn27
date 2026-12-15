@@ -1728,6 +1728,8 @@ function nomiAree(c){return areeCorso(c).map(function(a){return D.aree[a].n})}
 var CUR={};(D.legami||[]).forEach(function(x){CUR[x.a+"|"+x.b]=x;CUR[x.b+"|"+x.a]=x});
 function legame(a,b){
   var cu=CUR[a.id+"|"+b.id];if(cu)return {k:"cur",tipo:cu.t,t:cu.t+". "+cu.p,q:cu.q};
+  var ta=D.tag[a.id],tb=D.tag[b.id],tc=Object.keys(ta||{}).filter(function(t){return tb&&tb[t]&&Math.min(ta[t],tb[t])===2});
+  if(tc.length&&a.ctx!==b.ctx)return {k:"tag",t:"in tutti e due si parla di "+tc.map(function(t){return D.missione.perche[t]}).join(" e ")};
   var sh=a.s.filter(function(x){return b.s.indexOf(x)>=0});
   if(sh.length)return {k:"spec",t:"stessa specialità: "+sh.join(", ")};
   var aa=areeCorso(a),bb=areeCorso(b),ar=aa.filter(function(x){return bb.indexOf(x)>=0});
@@ -1738,7 +1740,7 @@ function collegamenti(c){
   var any=false;
   CTX.forEach(function(k){
     if(k===c.ctx)return;
-    var L=[];D.corsi.forEach(function(d){if(d.ctx!==k)return;var lg=legame(c,d);if(lg)L.push({d:d,lg:lg,sc:lg.k==="cur"?3:(lg.k==="spec"?2:1)})});
+    var L=[];D.corsi.forEach(function(d){if(d.ctx!==k)return;var lg=legame(c,d);if(lg)L.push({d:d,lg:lg,sc:lg.k==="cur"?3:((lg.k==="spec"||lg.k==="tag")?2:1)})});
     L.sort(function(x,y){return y.sc-x.sc});
     var nc=L.filter(function(x){return x.sc===3}).length;
     L=L.slice(0,Math.max(nc,nc>=2?nc:3));if(!L.length)return;any=true;

@@ -26,3 +26,14 @@ Quando i contenuti sono definitivi, togliere il riquadro "Versione dimostrativa"
 GitHub Pages: Settings, Pages, Source "Deploy from a branch", branch `main`, cartella `/ (root)`.
 
 Link diretti: `#home`, `#catalogo`, `#percorsi`, `#missione`, `#bozza`, `#info` e `#corso-AV4` per aprire una scheda (id dei corsi, gli stessi della guida dei Maestri: ER1-ER8 Erranti, AV1-AV8 Avamposto, CR1-CR8 Crocevia; i vecchi E/A/C1-8 vengono ancora riconosciuti).
+
+
+## Collegamento con at27.it (Maestri)
+
+Il catalogo legge, all'apertura, la funzione `catalogo_pubblico()` del progetto Supabase `avventure-tecniche-cn27` (stesso database di at27.it). La funzione è di sola lettura e restituisce solo i corsi con scheda **approvata** e solo due campi: `specialita_collegate` (al massimo 2, scelte tra quelle suggerite per quel corso, in ordine) e `domande_livello` (esattamente 3 domande, 8-220 caratteri). Se la lettura non riesce, restano i testi di questo file, segnati come proposta.
+
+- Chiavi nella scheda (`schede.dati`): `specialita_collegate` (lista di nomi) e `domande_livello` (lista di 3 testi).
+- Suggerimenti per corso: tabella `specialita_suggerite` (corso, specialità, ordine). Il Maestro sceglie al massimo 2 tra quelli del proprio corso.
+- Le domande dei Maestri sostituiscono le nostre solo nei corsi che hanno `livello:true`; per attivare la scala su un altro corso lo decide chi cura il catalogo.
+- Legami tra corsi: scritti a mano (peso 3) > stessa specialità principale o collegata di una scheda (2,1-2,3, la prima collegata pesa più della seconda) > etichette della Missione (2,15) > specialità collegata in comune ma non principale (1,5) > stessa area (1, mostrata solo se non c'è niente di meglio).
+- La chiave nel file è quella pubblicabile (`sb_publishable_...`): è pensata per stare nel browser e non apre altro che questa funzione.

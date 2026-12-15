@@ -451,6 +451,134 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
   "Avventura": [
    "verde",
    "CA"
+  ],
+  "Arte": [
+   "gialla",
+   "CR"
+  ],
+  "Guida": [
+   "verde",
+   "IC"
+  ],
+  "Meteo": [
+   "verde",
+   "CA"
+  ],
+  "Nuoto": [
+   "gialla",
+   "CO"
+  ],
+  "Coding": [
+   "gialla",
+   "CR"
+  ],
+  "Musica": [
+   "gialla",
+   "CA"
+  ],
+  "Lettura": [
+   "gialla",
+   "CA"
+  ],
+  "Olimpia": [
+   "gialla",
+   "CO"
+  ],
+  "Ciclismo": [
+   "gialla",
+   "CO"
+  ],
+  "Sartoria": [
+   "gialla",
+   "CR"
+  ],
+  "Fai Da Te": [
+   "gialla",
+   "CA"
+  ],
+  "Scrittura": [
+   "gialla",
+   "CA"
+  ],
+  "Astronomia": [
+   "gialla",
+   "CA"
+  ],
+  "Fotografia": [
+   "gialla",
+   "CR"
+  ],
+  "Hebertismo": [
+   "verde",
+   "CO"
+  ],
+  "Interprete": [
+   "gialla",
+   "IC"
+  ],
+  "Arrampicata": [
+   "gialla",
+   "CO"
+  ],
+  "Carpenteria": [
+   "gialla",
+   "CR"
+  ],
+  "Giornalismo": [
+   "gialla",
+   "CA"
+  ],
+  "Informatica": [
+   "gialla",
+   "CA"
+  ],
+  "Agroecologia": [
+   "gialla",
+   "IC"
+  ],
+  "Meccatronica": [
+   "gialla",
+   "CR"
+  ],
+  "Arti Grafiche": [
+   "gialla",
+   "CR"
+  ],
+  "Collezionismo": [
+   "gialla",
+   "CA"
+  ],
+  "Comunicazione": [
+   "verde",
+   "CA"
+  ],
+  "Sport di strada": [
+   "gialla",
+   "CO"
+  ],
+  "Difesa Personale": [
+   "gialla",
+   "CO"
+  ],
+  "Espressione corporea": [
+   "gialla",
+   "CO"
+  ],
+  "Cittadinanza Digitale": [
+   "gialla",
+   "IC"
+  ],
+  "Conservazione Mondiale": [
+   "gialla",
+   "IC"
+  ],
+  "Scienze di Laboratorio": [
+   "gialla",
+   "CR"
+  ],
+  "Spiritualità nel Mondo": [
+   "verde",
+   "IC"
   ]
  },
  "corsi": [
@@ -1801,7 +1929,9 @@ function legame(a,b){
   var ta=D.tag[a.id],tb=D.tag[b.id],tc=Object.keys(ta||{}).filter(function(t){return tb&&tb[t]&&Math.min(ta[t],tb[t])===2});
   if(tc.length&&a.ctx!==b.ctx)return {k:"tag",t:"in tutti e due si parla di "+tc.map(function(t){return D.missione.perche[t]}).join(" e ")};
   var sh=a.s.filter(function(x){return b.s.indexOf(x)>=0});
-  if(sh.length)return {k:"spec",t:"stessa specialità: "+sh.join(", ")};
+  if(sh.length){var pa=b.s.indexOf(a.s[0]),pb=a.s.indexOf(b.s[0]),pp=Math.min(pa<0?9:pa,pb<0?9:pb);
+    if(pp<9)return {k:"spec",sc:2.3-0.1*Math.min(pp,2),t:"stessa specialità: "+sh.join(", ")};
+    return {k:"specw",sc:1.5,t:"tra le specialità di tutti e due c'è "+sh.join(", ")}}
   var aa=areeCorso(a),bb=areeCorso(b),ar=aa.filter(function(x){return bb.indexOf(x)>=0});
   if(ar.length)return {k:"area",t:"stessa area: "+ar.map(function(x){return D.aree[x].n}).join(", ")};
   return null}
@@ -1810,8 +1940,9 @@ function collegamenti(c){
   var any=false;
   CTX.forEach(function(k){
     if(k===c.ctx)return;
-    var L=[];D.corsi.forEach(function(d){if(d.ctx!==k)return;var lg=legame(c,d);if(lg)L.push({d:d,lg:lg,sc:lg.k==="cur"?3:((lg.k==="spec"||lg.k==="tag")?2:1)})});
+    var L=[];D.corsi.forEach(function(d){if(d.ctx!==k)return;var lg=legame(c,d);if(lg)L.push({d:d,lg:lg,sc:lg.sc||(lg.k==="cur"?3:(lg.k==="tag"?2.15:1))})});
     L.sort(function(x,y){return y.sc-x.sc});
+    if(L.some(function(x){return x.sc>=1.5}))L=L.filter(function(x){return x.sc>=1.5});
     var nc=L.filter(function(x){return x.sc===3}).length;
     L=L.slice(0,Math.max(nc,nc>=2?nc:3));if(!L.length)return;any=true;
     var g=el("div","cgrp");g.appendChild(el("span","gl",k));
@@ -1900,7 +2031,7 @@ function card(c){
   det.appendChild(collegamenti(c));
   if(c.demo)det.appendChild(el("p","flag","Descrizione e output: testo di esempio."));
   if(c.req)det.appendChild(el("p","flag","Cosa vi serve per partire: proposta, da confermare con il Maestro."));
-  if(D.contesti[c.ctx].specProposta)det.appendChild(el("p","flag","Specialità collegate: proposta, da confermare."));
+  if(D.contesti[c.ctx].specProposta&&!c.fonteS)det.appendChild(el("p","flag","Specialità collegate: proposta, da confermare."));
   b.appendChild(det);
   d.appendChild(b);
   var ft=el("div","card-f");
@@ -2147,6 +2278,27 @@ function route(h){
   return false}
 buildHome();
 route(location.hash.slice(1));
+
+/* Collegamento con at27.it: legge solo i corsi approvati dai Maestri (specialità collegate e tre domande del livello).
+   Se la lettura non riesce, restano i testi di questa pagina. */
+var SYNC={url:"https://xsfexkemqeijwemknncf.supabase.co/rest/v1/rpc/catalogo_pubblico",key:"sb_publishable_bjJ1FjQdlxi0mUFdkCoYHQ_iuJ88AWH"};
+function applicaMaestri(rows){
+  var cambiato=false;
+  (rows||[]).forEach(function(r){var c=by[mig(String(r.corso||""))];if(!c)return;
+    if(Array.isArray(r.specialita_collegate)){
+      var coll=r.specialita_collegate.filter(function(x,i,a){return D.spec[x]&&x!==c.s[0]&&a.indexOf(x)===i}).slice(0,2);
+      if(coll.length){c.s=[c.s[0]].concat(coll);c.fonteS="maestro";cambiato=true}}
+    if(c.livello&&Array.isArray(r.domande_livello)&&r.domande_livello.length===3&&r.domande_livello.every(function(q){return typeof q==="string"&&q.length>=8&&q.length<=220})){
+      c.q=r.domande_livello.slice();c.fonteQ="maestro";cambiato=true}});
+  if(cambiato)renderAll();
+  return cambiato}
+function sincronizza(){
+  if(!window.fetch)return;
+  var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},6000);
+  fetch(SYNC.url,{method:"POST",headers:{"apikey":SYNC.key,"Content-Type":"application/json"},body:"{}",signal:ac?ac.signal:undefined})
+    .then(function(r){return r.ok?r.json():[]}).then(function(rows){clearTimeout(tm);applicaMaestri(rows)})
+    .catch(function(){clearTimeout(tm)})}
+sincronizza();
 })();
 </script>
 </body>

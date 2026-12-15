@@ -2042,7 +2042,7 @@ function livelloGuide(c,edit){
 function reqText(c){return c.req||[]}
 function capacita(c,edit){
   var box=el("div","reqb");box.appendChild(el("h4",null,"Cosa vi serve per partire"));
-  if(!c.req.length){box.appendChild(el("p",null,"Nessuna capacità particolare."));return box}
+  if(!c.req.length){box.appendChild(el("p",null,"Niente: non serve saper già fare nulla di particolare."));return box}
   if(edit)box.appendChild(el("p",null,D.livello.reqIntro));
   var ul=el("ul");c.req.forEach(function(t){ul.appendChild(el("li",null,t))});box.appendChild(ul);
   if(edit){var lb=el("label","conf"),cb=el("input");cb.type="checkbox";cb.checked=!!livOf(c.id).c;
@@ -2367,7 +2367,7 @@ function applicaMaestri(rows){
     if(r.fisico==="Basso"||r.fisico==="Medio"||r.fisico==="Alto"){c.fisico=r.fisico;ok=true}
     if(Array.isArray(r.capacita)){
       var cap=r.capacita.map(function(x){return testo(x,140)}).filter(Boolean).slice(0,6);
-      if(cap.length){c.req=cap.length===1&&/^nessuna\.?$/i.test(cap[0])?null:cap;c.fonteR="maestro";ok=true}}
+      if(cap.length){c.req=cap.length===1&&/^(nessuna|niente|nulla)\.?$/i.test(cap[0])?null:cap;c.fonteR="maestro";ok=true}}
     if(typeof r.prova==="string"&&r.prova.length>=15&&[1,2,3].indexOf(r.prova_n)>=0&&r.principale===c.s[0]){
       c.prova=r.prova;c.pn=r.prova_n;c.fonteP="maestro";ok=true}
     if(Array.isArray(r.etichette)){

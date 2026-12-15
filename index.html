@@ -219,6 +219,21 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 
 <section id="v-bozza" hidden>
 <style>
+.liv{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.liv h4{margin:0;font-size:15px}
+.liv p{margin:0}
+.scala{display:grid;gap:6px}
+.lvl{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 10px}
+label.lvl{cursor:pointer}
+.lvl .lt{display:grid;gap:2px;font-size:14px}
+.qs summary{cursor:pointer;font-weight:600}
+.qs ul{margin:8px 0;padding-left:20px}
+.temi{display:grid;gap:6px}
+.tema{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
+.liv .txt{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font:inherit}
+.livc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:14px;margin-bottom:18px}
+.livc[hidden]{display:none}
+.livc h3{margin:0;font-family:var(--font-d);font-size:18px}
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:18px}
 .slot-col{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
 .slot-col h3{font-family:var(--font-d);margin:0 0 10px;font-size:20px}
@@ -237,6 +252,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
 </style>
 <p class="intro">Qui il Consiglio di Pattuglia mette in ordine le sue idee: fino a due corsi per contesto, la prima è la preferita. È una bozza di lavoro, non un'iscrizione. Per ogni corso scelto rispondete: «Cosa porteremo nel nostro Reparto tra un mese grazie a questo corso?». Se la risposta non c'è, la scelta non è pronta. Dopo il CdP si porta il riepilogo al Capo Reparto, che indica le preferenze della pattuglia. Resta salvata solo su questo dispositivo.</p>
 <div class="slots" id="slots"></div>
+<div class="livc" id="livsec" hidden></div>
 <div class="summary">
   <h3>Cosa tocca la nostra bozza</h3>
   <div class="areas" id="bozza-aree"></div>
@@ -273,6 +289,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
       <li>Per ogni contesto si indicano due preferenze, per un totale di sei, in ordine.</li>
       <li>L'accesso ai corsi è a numero chiuso: il GdL assegna giorni e istanze.</li>
       <li>La scelta è del Consiglio di Pattuglia, e vanno coperti gli interessi di tutte le annate. Il Consiglio di Reparto serve a condividere le scelte delle pattuglie.</li>
+      <li>Per gli Erranti si indica anche il livello della pattuglia, da 1 a 3, aiutandosi con alcune domande, e si possono segnalare fino a due temi di cui avete bisogno. Il Capo Reparto li riporta quando la procedura ufficiale lo prevede.</li>
       <li>Questa app serve a conoscere i corsi e a preparare la scelta. Dopo il CdP la scelta si comunica al Capo Reparto, che indica la preferenza nella procedura ufficiale.</li>
     </ul>
   </div>
@@ -439,7 +456,19 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "I Capi Corso arrivano nel sottocampo. La pattuglia sceglie un momento della vita di sottocampo da animare e costruisce scaletta, scene e canti.",
    "output": "Una scaletta di fuoco di bivacco pronta da riusare in Reparto.",
    "fisico": "Basso",
-   "demo": true
+   "demo": true,
+   "livello": true,
+   "q": [
+    "Avete mai preparato un fuoco di bivacco con una scaletta scritta, o si improvvisa?",
+    "Chi in pattuglia se la sente di stare davanti a tutti: tutti, qualcuno o nessuno?"
+   ],
+   "temi": [
+    "Sistemare il nostro fuoco di bivacco",
+    "Giochi e canti per il sottocampo",
+    "Parlare davanti agli altri senza vergogna",
+    "Una serata a tema per il sottocampo",
+    "Animare quando c'è poca gente o fa freddo"
+   ]
   },
   {
    "id": "E2",
@@ -453,7 +482,19 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Si parte dalla cucina di pattuglia così com'è. La pattuglia migliora un pasto vero, dalla conservazione dei cibi alla cottura.",
    "output": "Il menù e due ricette provate, scritti nel quaderno di pattuglia.",
    "fisico": "Basso",
-   "demo": true
+   "demo": true,
+   "livello": true,
+   "q": [
+    "Sapete cucinare per tutta la pattuglia senza sprechi e senza che qualcuno resti a bocca asciutta?",
+    "Sapete come si conserva il cibo al campo?"
+   ],
+   "temi": [
+    "Cucinare più in fretta",
+    "Cucinare con poco fuoco o poca acqua",
+    "Conservare il cibo",
+    "Un menù vario con quello che c'è",
+    "Pulire e riordinare la cucina"
+   ]
   },
   {
    "id": "E3",
@@ -467,7 +508,19 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Si lavora sul fuoco della pattuglia: legna, strutture, sicurezza e spegnimento senza lasciare tracce.",
    "output": "Una scheda dei fuochi provati, con quando usare ciascuno.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "livello": true,
+   "q": [
+    "Sapete accendere un fuoco con la legna umida o con il vento?",
+    "Sapete spegnerlo e lasciare il posto pulito?"
+   ],
+   "temi": [
+    "Accendere con vento o pioggia",
+    "Risparmiare legna",
+    "Fuochi diversi per cucinare",
+    "Sicurezza e spegnimento",
+    "Organizzare i turni del fuoco"
+   ]
   },
   {
    "id": "E4",
@@ -481,7 +534,19 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "La pattuglia riguarda il proprio angolo di sottocampo e lo rende più comodo con soluzioni pratiche.",
    "output": "La pianta del sottocampo ridisegnata e una lista di migliorie fatte.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "livello": true,
+   "q": [
+    "Il vostro angolo di sottocampo: l'avete progettato o è venuto com'è venuto?",
+    "Sapete sistemarlo quando piove o tira vento?"
+   ],
+   "temi": [
+    "Montare le tende più in fretta",
+    "Sistemare l'angolo quando piove",
+    "Organizzare gli spazi della pattuglia",
+    "Ombra e riparo dal caldo",
+    "Tenere tutto in ordine"
+   ]
   },
   {
    "id": "E5",
@@ -495,7 +560,19 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Una costruzione utile al proprio angolo di pattuglia, dal progetto su carta alla prova d'uso.",
    "output": "Una costruzione funzionante e il suo progetto.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "livello": true,
+   "q": [
+    "Sapete fare i nodi e le legature base senza guardare?",
+    "Avete mai costruito qualcosa partendo da un disegno?"
+   ],
+   "temi": [
+    "Un tavolo o delle sedute",
+    "Una cucina da campo",
+    "Una copertura o un riparo",
+    "Legature e nodi",
+    "Un portaoggetti per la pattuglia"
+   ]
   },
   {
    "id": "E6",
@@ -509,7 +586,19 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Come si sta bene al campo: sonno, cura di sé, ritmi e piccole abitudini di pattuglia.",
    "output": "Un patto di pattuglia sul benessere, scritto da loro.",
    "fisico": "Basso",
-   "demo": true
+   "demo": true,
+   "livello": true,
+   "q": [
+    "Sapete cosa vi fa stare bene o male al campo: sonno, cibo, acqua, riposo?",
+    "Come vi accorgete che uno di voi è a pezzi?"
+   ],
+   "temi": [
+    "Dormire meglio",
+    "Gestire stanchezza e caldo",
+    "Rilassarsi dopo una giornata dura",
+    "Stare bene dentro la pattuglia",
+    "Piante e tisane"
+   ]
   },
   {
    "id": "E7",
@@ -523,7 +612,19 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Tecniche di vita all'aperto applicate al sottocampo: usare quello che c'è, con ingegno e rispetto dell'ambiente.",
    "output": "Un piccolo kit o attrezzo costruito dalla pattuglia.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "livello": true,
+   "q": [
+    "Avete mai acceso un fuoco senza fiammiferi?",
+    "Avete mai costruito un attrezzo con materiali naturali?"
+   ],
+   "temi": [
+    "Fuoco senza fiammiferi",
+    "Oggetti da bivacco",
+    "Cavarsela con quello che si trova",
+    "Un piccolo kit di sopravvivenza",
+    "Attrezzi di legno fatti da noi"
+   ]
   },
   {
    "id": "E8",
@@ -537,7 +638,19 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "La pattuglia misura che impronta lascia il proprio sottocampo e sceglie cosa cambiare subito.",
    "output": "Tre azioni di riduzione dell'impatto da portare in Reparto.",
    "fisico": "Basso",
-   "demo": true
+   "demo": true,
+   "livello": true,
+   "q": [
+    "Sapete cosa buttate in sottocampo e dove va a finire?",
+    "Avete mai cambiato un'abitudine per ridurre l'impatto?"
+   ],
+   "temi": [
+    "Meno rifiuti",
+    "Meno acqua sprecata",
+    "Differenziata in sottocampo",
+    "Meno plastica",
+    "Lasciare il posto come l'abbiamo trovato"
+   ]
   },
   {
    "id": "A1",
@@ -1516,6 +1629,33 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     ]
    }
   ]
+ },
+ "livello": {
+  "intro": "Per alcuni corsi la giornata cambia in base a quanto la pattuglia sa già fare. Quando scegliete gli Erranti si indica un livello da 1 a 3: serve ai Capi Corso per partire dal punto giusto, non è un voto.",
+  "scala": [
+   {
+    "n": 1,
+    "t": "Si parte da qui",
+    "d": "Ne abbiamo sentito parlare, ma al campo lo facciamo solo se qualcuno ci guida passo passo."
+   },
+   {
+    "n": 2,
+    "t": "Ce la caviamo",
+    "d": "Lo sappiamo fare, di solito senza adulti, ma con qualche pasticcio e qualche dubbio."
+   },
+   {
+    "n": 3,
+    "t": "Siamo già bravi",
+    "d": "Lo facciamo bene in autonomia e vogliamo spingerci oltre."
+   }
+  ],
+  "comuni": [
+   "L'ultima volta che l'avete fatto, chi lo ha fatto davvero? Tutta la pattuglia o sempre le stesse due persone?",
+   "Se oggi vi dicessero «fatelo da soli», dove vi bloccate per primi?",
+   "Cosa non vi è riuscito l'ultima volta, e cosa avete cambiato dopo?"
+  ],
+  "regola": "Rispondete con sincerità: un livello più basso non è peggio, il corso funziona meglio se parte da dove siete davvero. Decide il Consiglio di Pattuglia, e se i pareri sono lontani vale il livello che descrive la maggior parte della pattuglia, non quello dei più bravi.",
+  "desiderataIntro": "Se in pattuglia avete già in mente qualcosa che al campo vi serve davvero, scegliete fino a due temi. Aiutano i Capi Corso a preparare la giornata su misura, per quanto possibile."
  }
 }
 </script>
@@ -1611,6 +1751,41 @@ function collegamenti(c){
   box.appendChild(el("p","flag","Collegamenti proposti da validare con i Maestri delle Tecniche."));
   return box}
 
+var KEYL="cn27_at_livello_v1";
+var liv={};try{var rl=localStorage.getItem(KEYL);if(rl)liv=JSON.parse(rl)||{}}catch(e){}
+function saveLiv(){try{localStorage.setItem(KEYL,JSON.stringify(liv))}catch(e){}}
+function livOf(id){if(!liv[id])liv[id]={l:0,t:[],x:""};return liv[id]}
+function livelloGuide(c,edit){
+  var L=D.livello,box=el("div","liv");
+  box.appendChild(el("h4",null,"Il livello della vostra pattuglia"));
+  box.appendChild(el("p",null,L.intro));
+  var sc=el("div","scala");
+  L.scala.forEach(function(s){
+    var r=el(edit?"label":"div","lvl");
+    if(edit){var i=el("input");i.type="radio";i.name="liv-"+c.id;i.value=s.n;i.checked=livOf(c.id).l===s.n;
+      i.addEventListener("change",function(){livOf(c.id).l=s.n;saveLiv();$("#riepilogo").value=riepilogo()});r.appendChild(i)}
+    var t=el("span","lt");t.appendChild(el("b",null,s.n+" · "+s.t));t.appendChild(el("span",null,s.d));r.appendChild(t);sc.appendChild(r)});
+  box.appendChild(sc);
+  var qd=el("details","qs");if(edit)qd.open=true;qd.appendChild(el("summary",null,"Domande per decidere"));
+  var ul=el("ul");L.comuni.concat(c.q||[]).forEach(function(q){ul.appendChild(el("li",null,q))});qd.appendChild(ul);
+  qd.appendChild(el("p","hint",L.regola));box.appendChild(qd);
+  return box}
+function desiderata(c){
+  var box=el("div","liv"),st=livOf(c.id);
+  box.appendChild(el("h4",null,"Cosa vi serve davvero? (facoltativo)"));
+  box.appendChild(el("p",null,D.livello.desiderataIntro));
+  var g=el("div","temi");
+  c.temi.forEach(function(t,i){
+    var lb=el("label","tema"),cb=el("input");cb.type="checkbox";cb.checked=st.t.indexOf(i)>=0;
+    cb.addEventListener("change",function(){var a=livOf(c.id).t,k=a.indexOf(i);
+      if(cb.checked){if(a.length>=2){cb.checked=false;toast("Al massimo due temi.");return}a.push(i)}else if(k>=0)a.splice(k,1);
+      saveLiv();$("#riepilogo").value=riepilogo()});
+    lb.appendChild(cb);lb.appendChild(document.createTextNode(t));g.appendChild(lb)});
+  box.appendChild(g);
+  var x=el("input","txt");x.type="text";x.maxLength=80;x.placeholder="Altro, in una riga (senza nomi di persone)";x.value=st.x||"";
+  x.addEventListener("input",function(){livOf(c.id).x=x.value;saveLiv();$("#riepilogo").value=riepilogo()});
+  box.appendChild(x);return box}
+
 function card(c){
   var d=el("article","card");d.id="c-"+c.id;
   var band=el("div","band");
@@ -1632,6 +1807,7 @@ function card(c){
   else det.appendChild(el("p","flag","Prova di PO da definire con il Maestro della Tecnica."));
   var o=el("p",null);o.appendChild(el("strong",null,"Cosa si porta a casa: "));o.appendChild(document.createTextNode(c.output));det.appendChild(o);
   var f=el("p",null);f.appendChild(el("strong",null,"Impegno fisico: "));f.appendChild(document.createTextNode(c.fisico));det.appendChild(f);
+  if(c.livello)det.appendChild(livelloGuide(c,false));
   det.appendChild(collegamenti(c));
   if(c.demo)det.appendChild(el("p","flag","Descrizione e output: testo di esempio."));
   if(D.contesti[c.ctx].specProposta)det.appendChild(el("p","flag","Specialità collegate: proposta, da confermare."));
@@ -1803,6 +1979,11 @@ function renderBozza(){
       else{s.appendChild(el("span",null,"Nessun corso scelto"));s.appendChild(el("span"))}
       col.appendChild(s)}
     S.appendChild(col)});
+  var LS=$("#livsec");LS.textContent="";var fl=[];
+  CTX.forEach(function(k){state.bozza[k].forEach(function(id){if(by[id].livello)fl.push(by[id])})});
+  LS.hidden=!fl.length;
+  if(fl.length){LS.appendChild(el("h3",null,"Livello e desiderata per gli Erranti"));
+    fl.forEach(function(c){var w=el("div",null);w.appendChild(el("h4",null,c.n));w.appendChild(livelloGuide(c,true));w.appendChild(desiderata(c));LS.appendChild(w)})}
   var ar=[],n=0;CTX.forEach(function(k){state.bozza[k].forEach(function(id){n++;areeCorso(by[id]).forEach(function(a){if(ar.indexOf(a)<0)ar.push(a)})})});
   var A=$("#bozza-aree");A.textContent="";
   ar.forEach(function(a){var s=el("span","sp");s.style.borderColor="var(--"+colClass(a)+")";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));A.appendChild(s)});
@@ -1819,7 +2000,12 @@ function renderBozza(){
 function riepilogo(){
   var L=["Bozza di pattuglia per le Avventure Tecniche · CN27","(non è un'iscrizione: le preferenze le indica il Capo Reparto)",""];
   CTX.forEach(function(k){L.push(k.toUpperCase());
-    for(var i=0;i<2;i++){var id=state.bozza[k][i];L.push(" "+(i+1)+"ª preferenza: "+(id?by[id].n+" ("+by[id].s.join(", ")+")":"da decidere"))}
+    for(var i=0;i<2;i++){var id=state.bozza[k][i];L.push(" "+(i+1)+"ª preferenza: "+(id?by[id].n+" ("+by[id].s.join(", ")+")":"da decidere"));
+      var cc=id?by[id]:null;
+      if(cc&&cc.livello){var st=liv[id]||{l:0,t:[],x:""};
+        L.push("    Livello della pattuglia: "+(st.l?st.l+" su 3 ("+D.livello.scala[st.l-1].t+")":"da indicare"));
+        var ds=st.t.map(function(j){return cc.temi[j]});if(st.x)ds.push("altro: "+st.x);
+        if(ds.length)L.push("    Desiderata: "+ds.join("; "))}}
     L.push("")});
   L.push("Pattuglia: ____________   Reparto: ____________   Data del CdP: ____________");
   return L.join("\n")}
@@ -1828,7 +2014,7 @@ $("#copia").addEventListener("click",function(){
   var t=$("#riepilogo").value;
   function fallback(){var ta=$("#riepilogo");ta.focus();ta.select();toast("Selezionato: copialo con il tuo comando di copia.")}
   try{navigator.clipboard.writeText(t).then(function(){toast("Copiato.")},fallback)}catch(e){fallback()}});
-$("#svuota").addEventListener("click",function(){CTX.forEach(function(k){state.bozza[k]=[]});save();renderAll();toast("Bozza svuotata.")});
+$("#svuota").addEventListener("click",function(){CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();save();renderAll();toast("Bozza svuotata.")});
 
 /* info */
 function renderInfo(){

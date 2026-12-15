@@ -25,4 +25,4 @@ Quando i contenuti sono definitivi, togliere il riquadro "Versione dimostrativa"
 
 GitHub Pages: Settings, Pages, Source "Deploy from a branch", branch `main`, cartella `/ (root)`.
 
-Link diretti: `#home`, `#catalogo`, `#percorsi`, `#missione`, `#bozza`, `#info` e `#corso-A4` per aprire una scheda (id dei corsi: E1-E8 Erranti, A1-A8 Avamposto, C1-C8 Crocevia).
+Link diretti: `#home`, `#catalogo`, `#percorsi`, `#missione`, `#bozza`, `#info` e `#corso-AV4` per aprire una scheda (id dei corsi, gli stessi della guida dei Maestri: ER1-ER8 Erranti, AV1-AV8 Avamposto, CR1-CR8 Crocevia; i vecchi E/A/C1-8 vengono ancora riconosciuti).

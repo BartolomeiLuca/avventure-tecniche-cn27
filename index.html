@@ -233,6 +233,11 @@ label.lvl{cursor:pointer}
 .liv .txt{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font:inherit}
 .livc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:14px;margin-bottom:18px}
 .livc[hidden]{display:none}
+.reqb{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+.reqb h4{margin:0;font-size:15px}.reqb p{margin:0}
+.reqb ul{margin:0;padding-left:20px}
+.reqline{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--ink)}
+.conf{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer}
 .livc h3{margin:0;font-family:var(--font-d);font-size:18px}
 .slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:18px}
 .slot-col{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
@@ -289,6 +294,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
       <li>Per ogni contesto si indicano due preferenze, per un totale di sei, in ordine.</li>
       <li>L'accesso ai corsi è a numero chiuso: il GdL assegna giorni e istanze.</li>
       <li>La scelta è del Consiglio di Pattuglia, e vanno coperti gli interessi di tutte le annate. Il Consiglio di Reparto serve a condividere le scelte delle pattuglie.</li>
+      <li>Alcuni corsi richiedono capacità precise (per esempio saper nuotare): le trovate sulla scheda e nella bozza, dove il Consiglio di Pattuglia conferma di averle. Se la scheda non ne indica, il Maestro non ne ha ancora definite.</li>
       <li>Per gli Erranti si indica anche il livello della pattuglia, da 1 a 3, aiutandosi con alcune domande, e si possono segnalare fino a due temi di cui avete bisogno. Il Capo Reparto li riporta quando la procedura ufficiale lo prevede.</li>
       <li>Questa app serve a conoscere i corsi e a preparare la scelta. Dopo il CdP la scelta si comunica al Capo Reparto, che indica la preferenza nella procedura ufficiale.</li>
     </ul>
@@ -749,7 +755,13 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Si lavora il metallo in sicurezza e si realizza un oggetto vero, dalla scelta del materiale alla finitura.",
    "output": "Un oggetto per la pattuglia, realizzato dalle loro mani.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "req": [
+    {
+     "t": "Accettare di lavorare vicino al fuoco con le protezioni, seguendo le regole di sicurezza",
+     "ob": true
+    }
+   ]
   },
   {
    "id": "A8",
@@ -778,7 +790,13 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Un hike fuori campo con osservazione dell'ambiente, orientamento e documentazione di ciò che si incontra.",
    "output": "Un piccolo reportage dell'esplorazione da presentare al Reparto.",
    "fisico": "Alto",
-   "demo": true
+   "demo": true,
+   "req": [
+    {
+     "t": "Camminare per diverse ore su sentiero, con lo zaino da giornata",
+     "ob": true
+    }
+   ]
   },
   {
    "id": "C2",
@@ -793,7 +811,13 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Un cammino tra luoghi, storie e tradizioni del territorio che ospita il campo.",
    "output": "Una tradizione locale rielaborata per il Reparto.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "req": [
+    {
+     "t": "Camminare per diverse ore, anche su strade e sentieri non asfaltati",
+     "ob": true
+    }
+   ]
   },
   {
    "id": "C3",
@@ -808,7 +832,17 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Una giornata in barca con istruttori esterni: armare, manovrare e navigare in sicurezza.",
    "output": "Il diario di bordo della pattuglia.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "req": [
+    {
+     "t": "Saper nuotare",
+     "ob": true
+    },
+    {
+     "t": "Stare a proprio agio in barca, anche quando si bagna tutto",
+     "ob": false
+    }
+   ]
   },
   {
    "id": "C4",
@@ -823,7 +857,17 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Pagaiare in sicurezza, imparare le manovre base e fare un piccolo percorso insieme.",
    "output": "Un gioco o un'attività in acqua da proporre in Reparto.",
    "fisico": "Alto",
-   "demo": true
+   "demo": true,
+   "req": [
+    {
+     "t": "Saper nuotare",
+     "ob": true
+    },
+    {
+     "t": "Stare a proprio agio in acqua con il giubbotto di salvataggio",
+     "ob": false
+    }
+   ]
   },
   {
    "id": "C5",
@@ -838,7 +882,17 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Una grotta, un casco e il buio da gestire con la guida degli esperti. Si progetta, si entra, si torna.",
    "output": "Una mappa o un racconto dell'esplorazione.",
    "fisico": "Alto",
-   "demo": true
+   "demo": true,
+   "req": [
+    {
+     "t": "Accettare di muoversi in spazi stretti e al buio",
+     "ob": true
+    },
+    {
+     "t": "Camminare per un tratto su terreno sconnesso",
+     "ob": false
+    }
+   ]
   },
   {
    "id": "C6",
@@ -853,7 +907,17 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "Discesa di un fiume con guida esperta. L'equipaggio è la pattuglia: si rema insieme o non si va avanti.",
    "output": "Una breve restituzione sul lavoro di equipaggio.",
    "fisico": "Alto",
-   "demo": true
+   "demo": true,
+   "req": [
+    {
+     "t": "Saper nuotare",
+     "ob": true
+    },
+    {
+     "t": "Accettare di bagnarsi e di stare in acqua mossa con il giubbotto",
+     "ob": true
+    }
+   ]
   },
   {
    "id": "C7",
@@ -882,7 +946,13 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "cosa": "In un cantiere vero si costruiscono o riparano parti di imbarcazione e attrezzatura di bordo.",
    "output": "Un'attrezzatura nautica costruita dalla pattuglia.",
    "fisico": "Medio",
-   "demo": true
+   "demo": true,
+   "req": [
+    {
+     "t": "Usare attrezzi manuali con attenzione, seguendo le istruzioni",
+     "ob": true
+    }
+   ]
   }
  ],
  "legami": [
@@ -1655,7 +1725,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "Cosa non vi è riuscito l'ultima volta, e cosa avete cambiato dopo?"
   ],
   "regola": "Rispondete con sincerità: un livello più basso non è peggio, il corso funziona meglio se parte da dove siete davvero. Decide il Consiglio di Pattuglia, e se i pareri sono lontani vale il livello che descrive la maggior parte della pattuglia, non quello dei più bravi.",
-  "desiderataIntro": "Se in pattuglia avete già in mente qualcosa che al campo vi serve davvero, scegliete fino a due temi. Aiutano i Capi Corso a preparare la giornata su misura, per quanto possibile."
+  "desiderataIntro": "Se in pattuglia avete già in mente qualcosa che al campo vi serve davvero, scegliete fino a due temi. Aiutano i Capi Corso a preparare la giornata su misura, per quanto possibile.",
+  "reqIntro": "Per scegliere questo corso la pattuglia deve avere queste capacità. Se qualcuno non le ha, scegliete un altro corso, oppure parlatene prima con il Capo Reparto."
  }
 }
 </script>
@@ -1716,7 +1787,7 @@ function match(c){
   if(state.ctx&&c.ctx!==state.ctx)return false;
   if(state.area&&areeCorso(c).indexOf(state.area)<0)return false;
   if(state.tipo&&!c.s.some(function(s){return tipoOf(s)===state.tipo}))return false;
-  if(state.q){var h=(c.n+" "+c.s.join(" ")+" "+c.ctx+" "+c.reclame+" "+c.cosa).toLowerCase();if(h.indexOf(state.q)<0)return false}
+  if(state.q){var h=(c.n+" "+c.s.join(" ")+" "+c.ctx+" "+c.reclame+" "+c.cosa+" "+reqText(c).join(" ")).toLowerCase();if(h.indexOf(state.q)<0)return false}
   return true}
 
 function inBozza(id){var c=by[id];return state.bozza[c.ctx].indexOf(id)>=0}
@@ -1770,6 +1841,16 @@ function livelloGuide(c,edit){
   var ul=el("ul");L.comuni.concat(c.q||[]).forEach(function(q){ul.appendChild(el("li",null,q))});qd.appendChild(ul);
   qd.appendChild(el("p","hint",L.regola));box.appendChild(qd);
   return box}
+function reqText(c){return (c.req||[]).filter(function(r){return r.ob}).map(function(r){return r.t})}
+function capacita(c,edit){
+  var box=el("div","reqb");box.appendChild(el("h4",null,"Capacità necessarie"));
+  box.appendChild(el("p",null,D.livello.reqIntro));
+  var ul=el("ul");c.req.forEach(function(r){var li=el("li",null);li.appendChild(el("b",null,r.ob?"Necessario: ":"Utile: "));li.appendChild(document.createTextNode(r.t));ul.appendChild(li)});
+  box.appendChild(ul);
+  if(edit){var lb=el("label","conf"),cb=el("input");cb.type="checkbox";cb.checked=!!livOf(c.id).c;
+    cb.addEventListener("change",function(){livOf(c.id).c=cb.checked;saveLiv();$("#riepilogo").value=riepilogo()});
+    lb.appendChild(cb);lb.appendChild(document.createTextNode("Nella nostra pattuglia le abbiamo tutti"));box.appendChild(lb)}
+  return box}
 function desiderata(c){
   var box=el("div","liv"),st=livOf(c.id);
   box.appendChild(el("h4",null,"Cosa vi serve davvero? (facoltativo)"));
@@ -1800,6 +1881,7 @@ function card(c){
   b.appendChild(el("h3",null,c.n));
   var sp=el("div","specs");c.s.forEach(function(s){sp.appendChild(specChip(s))});b.appendChild(sp);
   b.appendChild(el("p","short",c.reclame));
+  if(reqText(c).length)b.appendChild(el("p","reqline","Serve: "+reqText(c).join("; ")+"."));
   var mb=el("button","more","Scheda e collegamenti");mb.type="button";mb.setAttribute("aria-expanded",opened[c.id]?"true":"false");mb.dataset.more=c.id;b.appendChild(mb);
   var det=el("div","det");det.hidden=!opened[c.id];det.id="d-"+c.id;
   var cs=el("p",null);cs.appendChild(el("strong",null,"Cosa si fa: "));cs.appendChild(document.createTextNode(c.cosa));det.appendChild(cs);
@@ -1807,9 +1889,11 @@ function card(c){
   else det.appendChild(el("p","flag","Prova di PO da definire con il Maestro della Tecnica."));
   var o=el("p",null);o.appendChild(el("strong",null,"Cosa si porta a casa: "));o.appendChild(document.createTextNode(c.output));det.appendChild(o);
   var f=el("p",null);f.appendChild(el("strong",null,"Impegno fisico: "));f.appendChild(document.createTextNode(c.fisico));det.appendChild(f);
+  if(c.req)det.appendChild(capacita(c,false));
   if(c.livello)det.appendChild(livelloGuide(c,false));
   det.appendChild(collegamenti(c));
   if(c.demo)det.appendChild(el("p","flag","Descrizione e output: testo di esempio."));
+  if(c.req)det.appendChild(el("p","flag","Capacità necessarie: proposta, da confermare con il Maestro."));
   if(D.contesti[c.ctx].specProposta)det.appendChild(el("p","flag","Specialità collegate: proposta, da confermare."));
   b.appendChild(det);
   d.appendChild(b);
@@ -1980,10 +2064,10 @@ function renderBozza(){
       col.appendChild(s)}
     S.appendChild(col)});
   var LS=$("#livsec");LS.textContent="";var fl=[];
-  CTX.forEach(function(k){state.bozza[k].forEach(function(id){if(by[id].livello)fl.push(by[id])})});
+  CTX.forEach(function(k){state.bozza[k].forEach(function(id){if(by[id].livello||by[id].req)fl.push(by[id])})});
   LS.hidden=!fl.length;
-  if(fl.length){LS.appendChild(el("h3",null,"Livello e desiderata per gli Erranti"));
-    fl.forEach(function(c){var w=el("div",null);w.appendChild(el("h4",null,c.n));w.appendChild(livelloGuide(c,true));w.appendChild(desiderata(c));LS.appendChild(w)})}
+  if(fl.length){LS.appendChild(el("h3",null,"Prima di confermare: capacità, livello e desiderata"));
+    fl.forEach(function(c){var w=el("div",null);w.appendChild(el("h4",null,c.n+" · "+c.ctx));if(c.req)w.appendChild(capacita(c,true));if(c.livello){w.appendChild(livelloGuide(c,true));w.appendChild(desiderata(c))}LS.appendChild(w)})}
   var ar=[],n=0;CTX.forEach(function(k){state.bozza[k].forEach(function(id){n++;areeCorso(by[id]).forEach(function(a){if(ar.indexOf(a)<0)ar.push(a)})})});
   var A=$("#bozza-aree");A.textContent="";
   ar.forEach(function(a){var s=el("span","sp");s.style.borderColor="var(--"+colClass(a)+")";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(D.aree[a].n));A.appendChild(s)});
@@ -2002,6 +2086,7 @@ function riepilogo(){
   CTX.forEach(function(k){L.push(k.toUpperCase());
     for(var i=0;i<2;i++){var id=state.bozza[k][i];L.push(" "+(i+1)+"ª preferenza: "+(id?by[id].n+" ("+by[id].s.join(", ")+")":"da decidere"));
       var cc=id?by[id]:null;
+      if(cc&&cc.req)L.push("    Capacità necessarie ("+reqText(cc).join("; ")+"): "+((liv[id]&&liv[id].c)?"confermate dal CdP":"da verificare"));
       if(cc&&cc.livello){var st=liv[id]||{l:0,t:[],x:""};
         L.push("    Livello della pattuglia: "+(st.l?st.l+" su 3 ("+D.livello.scala[st.l-1].t+")":"da indicare"));
         var ds=st.t.map(function(j){return cc.temi[j]});if(st.x)ds.push("altro: "+st.x);

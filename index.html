@@ -2082,7 +2082,7 @@ function card(c){
   b.appendChild(el("h3",null,c.n));
   var sp=el("div","specs");c.s.forEach(function(s,i){sp.appendChild(specChip(s,i===0))});b.appendChild(sp);
   b.appendChild(el("p","short",c.cosa));
-  if(reqText(c).length)b.appendChild(el("p","reqline","Cosa vi serve per partire: "+reqText(c).join("; ")+"."));
+  if(reqText(c).length)b.appendChild(el("p","reqline","Cosa vi serve per partire: "+reqText(c).map(function(t){return t.replace(/[.\s]+$/,"")}).join("; ")+"."));
   var mb=el("button","more","Scheda e collegamenti");mb.type="button";mb.setAttribute("aria-expanded",opened[c.id]?"true":"false");mb.dataset.more=c.id;b.appendChild(mb);
   var det=el("div","det");det.hidden=!opened[c.id];det.id="d-"+c.id;
   if(c.prova){var pp=el("p",null);pp.appendChild(el("strong",null,"Prova di PO: "));pp.appendChild(document.createTextNode((c.pn?c.s[0]+", prova "+c.pn+". ":"")+c.prova));det.appendChild(pp)}

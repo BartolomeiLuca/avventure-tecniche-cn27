@@ -2343,10 +2343,10 @@ function route(h){
 buildHome();
 route(location.hash.slice(1));
 
-/* Collegamento con at27.it. Dal database arriva sempre la specialità principale (decisa dai Responsabili); dai corsi approvati
+/* Collegamento con l'app dei Maestri (at27.cngei.it). Dal database arriva sempre la specialità principale (decisa dai Responsabili); dai corsi approvati
    dai Maestri arrivano anche secondarie, tre domande del livello, cosa, output, prova del PO, impegno fisico, requisiti ed etichette.
    Se la lettura non riesce, restano i testi di questa pagina. */
-var SYNC={url:"https://xsfexkemqeijwemknncf.supabase.co/rest/v1/rpc/catalogo_pubblico",key:"sb_publishable_bjJ1FjQdlxi0mUFdkCoYHQ_iuJ88AWH"};
+var SYNC={url:"https://at27.cngei.it/catalogo-pubblico"};
 var TAGMAP={"acqua":"ACQ","fuoco":"FUO","costruire":"COS","cura":"CUR","racconto":"RAC","natura":"NAT","squadra":"SQU","fatica":"SFI","impegno per gli altri":"CIV","scoperta":"ESP"};
 function testo(x,max){return typeof x==="string"&&x.trim().length>0&&x.length<=max?x.trim():null}
 function applicaMaestri(rows){
@@ -2379,7 +2379,7 @@ function applicaMaestri(rows){
 function sincronizza(){
   if(!window.fetch)return;
   var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},6000);
-  fetch(SYNC.url,{method:"POST",headers:{"apikey":SYNC.key,"Content-Type":"application/json"},body:"{}",signal:ac?ac.signal:undefined})
+  fetch(SYNC.url,{signal:ac?ac.signal:undefined})
     .then(function(r){return r.ok?r.json():[]}).then(function(rows){clearTimeout(tm);applicaMaestri(rows)})
     .catch(function(){clearTimeout(tm)})}
 sincronizza();

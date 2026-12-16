@@ -2352,6 +2352,7 @@ function applicaMaestri(rows){
     if(c.livello&&Array.isArray(r.domande_livello)&&r.domande_livello.length===3&&r.domande_livello.every(function(q){return typeof q==="string"&&q.length>=8&&q.length<=220})){
       c.q=r.domande_livello.slice();c.fonteQ="maestro";cambiato=true}
     var cosa=testo(r.cosa,1500),out=testo(r.output,1500),ok=false;
+    var tit=testo(r.titolo,80);if(tit&&tit!==c.n){c.n=tit;ok=true}
     if(cosa){c.cosa=cosa;ok=true}
     if(out){c.output=out;ok=true}
     if(cosa&&out)c.demo=false;

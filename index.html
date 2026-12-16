@@ -965,8 +965,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "ctx": "Crocevia",
    "n": "Hike naturalistici",
    "s": [
-    "Orientamento",
-    "Esplorazione"
+    "Orientamento"
    ],
    "prova": "Saper progettare una breve escursione per una Ptg/Eqp con strumenti classici o digitali, considerando distanze, dislivelli e tempi di percorrenza, preferibilmente realizzandone il profilo topografico.",
    "cosa": "Si esce dal campo per un hike: orientarsi, osservare l'ambiente e documentare quello che trovate. Alla fine avete un reportage vero.",
@@ -989,9 +988,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "ctx": "Crocevia",
    "n": "Hike culturali",
    "s": [
-    "Guida",
-    "Archeostoria",
-    "Esplorazione"
+    "Guida"
    ],
    "prova": "Condurre un itinerario di visita guidata della tua città, focalizzandosi su uno di questi aspetti: naturalistico, sociale, culturale o storico.",
    "cosa": "Un cammino tra luoghi, storie e tradizioni del posto che ospita il campo. Una tradizione locale diventa vostra e la fate vivere al Reparto.",
@@ -1014,8 +1011,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "ctx": "Crocevia",
    "n": "Vela",
    "s": [
-    "Navigazione",
-    "Abilità Acquatiche"
+    "Navigazione"
    ],
    "prova": "Conoscere i diversi venti e il loro effetto sulle vele, la presa di terzaroli, l'effetto evolutivo del timone, i nomi delle manovre e delle vele e i nodi marinareschi. Conoscere le dotazioni di sicurezza e il loro impiego a bordo.",
    "cosa": "Una giornata in barca con istruttori esterni: leggere il vento, manovrare e navigare in sicurezza. Il diario di bordo è vostro.",
@@ -1038,8 +1034,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "ctx": "Crocevia",
    "n": "Canoa",
    "s": [
-    "Canottaggio",
-    "Abilità Acquatiche"
+    "Canottaggio"
    ],
    "prova": "Utilizzare e manovrare con destrezza un'imbarcazione a remi (barca, canoa, kayak, ecc.) o praticare uno sport con imbarcazione (in singolo o in equipaggio), sapendo come comportarsi in caso di rovesciamento/scuffiamento.",
    "cosa": "Pagaiate in sicurezza, imparate le manovre base e fate un percorso insieme. E se la canoa si rovescia? Imparate anche quello.",
@@ -1062,8 +1057,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "ctx": "Crocevia",
    "n": "Speleologia",
    "s": [
-    "Esplorazione",
-    "Avventura"
+    "Esplorazione"
    ],
    "prova": "Documentare e geo-referenziare, nel modo ritenuto più opportuno (racconti, fotografie, disegni, video, ecc.), gli aspetti naturalistici e antropici che catturano il proprio interesse. Realizzare un reportage dell'esplorazione compiuta e presentarlo al Reparto.",
    "cosa": "Casco in testa, buio intorno e una grotta da esplorare con la guida di esperti. Si progetta, si entra, si torna.",
@@ -1086,9 +1080,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "ctx": "Crocevia",
    "n": "Rafting",
    "s": [
-    "Avventura",
-    "Abilità Acquatiche",
-    "Canottaggio"
+    "Avventura"
    ],
    "prova": "Conoscere l'attrezzatura personale utile per compiere in sicurezza un percorso (a piedi, in bicicletta, in natante o con altri mezzi). Conoscere i pericoli e le difficoltà che si possono incontrare nella sua realizzazione.",
    "cosa": "Discesa di un fiume con una guida esperta. L'equipaggio è la vostra pattuglia: si rema insieme o non si va avanti.",
@@ -1131,8 +1123,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    "ctx": "Crocevia",
    "n": "Carpenteria nautica",
    "s": [
-    "Carpenteria Navale",
-    "Navigazione"
+    "Carpenteria Navale"
    ],
    "prova": "Costruire una piccola imbarcazione e attrezzatura nautica di vario genere (es. scandaglio a mano, parabordi, gancio d'accosto, remi, ecc.) con l'aiuto della propria ptg/eqp, da utilizzare in un'attività.",
    "cosa": "Un cantiere vero, con pezzi di barca e attrezzatura di bordo da costruire o riparare. Alla fine avete in mano qualcosa fatto da voi.",
@@ -2095,7 +2086,7 @@ function card(c){
   if(c.prova&&!c.fonteP)det.appendChild(el("p","flag","Prova di PO scelta: proposta, da confermare con il Maestro."));
   if(c.demo)det.appendChild(el("p","flag","Descrizione e output: testo di esempio."));
   if(c.req&&!c.fonteR)det.appendChild(el("p","flag","Cosa vi serve per partire: proposta, da confermare con il Maestro."));
-  if(D.contesti[c.ctx].specProposta&&!c.fonteS)det.appendChild(el("p","flag","Specialità collegate: proposta, da confermare."));
+  if(D.contesti[c.ctx].specProposta&&!c.fonteS&&c.s.length>1)det.appendChild(el("p","flag","Specialità collegate: proposta, da confermare."));
   b.appendChild(det);
   d.appendChild(b);
   var ft=el("div","card-f");

@@ -283,7 +283,6 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
 </style>
 <p class="intro">Qui il Consiglio di Pattuglia mette in ordine le sue idee. È una bozza di lavoro, non un'iscrizione: resta salvata solo su questo dispositivo e dopo il CdP la portate al Capo Reparto, che indica le preferenze della pattuglia.</p>
 <ol class="bsteps"><li>Scegliete fino a due corsi per contesto: il primo è il preferito.</li><li>Completate la scheda di ogni corso: livello ed eventuali capacità.</li><li>Copiate il riepilogo e portatelo al Capo Reparto.</li></ol>
-<p class="callout">Per ogni corso scelto chiedetevi: <b>«Cosa porteremo nel nostro Reparto tra un mese grazie a questo corso?»</b> Se la risposta non c'è, la scelta non è pronta.</p>
 <h2 class="bh"><span>1</span>Le vostre scelte</h2>
 <div class="slots" id="slots"></div>
 <div id="livsec" hidden></div>
@@ -1993,7 +1992,7 @@ function specChip(s,main){
   if(a)e.style.borderColor="var(--"+colClass(a)+")";
   var r=el("span","ring");e.appendChild(r);e.appendChild(document.createTextNode(s));
   if(main)e.appendChild(el("span","pl","Principale"));
-  e.title=(main?"Specialità principale · ":"")+(t==="verde"?"Specialità verde (tecniche scout)":"Specialità gialla (interessi personali)")+(a?" · "+D.aree[a].n:"");
+  e.title=(main?"Specialità principale · ":"")+(t==="verde"?"Specialità verde (tecniche scout)":"Specialità gialla (interessi personali)");
   return e}
 
 function match(c){
@@ -2098,7 +2097,6 @@ function card(c){
   if(ar.length)d.style.background=ar.length>1?"linear-gradient(135deg,"+ar.map(function(a,i){var p=Math.round(i*100/ar.length),q=Math.round((i+1)*100/ar.length);return "var(--"+colClass(a)+"-t) "+p+"% "+q+"%"}).join(",")+")":"var(--"+colClass(ar[0])+"-t)";
   var b=el("div","card-b");
   var hd=el("div","chead");hd.appendChild(el("span","ctx",c.ctx+" · "+D.contesti[c.ctx].dur));
-  var al=el("span","alab");ar.forEach(function(a,i){var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";al.appendChild(dt);al.appendChild(document.createTextNode(D.aree[a].n+(i<ar.length-1?" · ":"")))});hd.appendChild(al);
   b.appendChild(hd);
   b.appendChild(el("h3",null,c.n));
   var sp=el("div","specs");c.s.forEach(function(s,i){sp.appendChild(specChip(s,i===0))});b.appendChild(sp);

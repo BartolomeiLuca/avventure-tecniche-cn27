@@ -94,7 +94,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 <ol class="how">
   <li><b>Guardate i corsi</b>Ogni scheda dice che cosa si fa, quale prova di Progressione Orizzontale conta e cosa si porta a casa.</li>
   <li><b>Seguite i collegamenti</b>Ogni corso suggerisce con quali altri si lega bene, con una domanda per il vostro Consiglio di Pattuglia.</li>
-  <li><b>Preparate la bozza</b>Due corsi per contesto, in ordine di preferenza. Poi la portate al vostro Capo Reparto.</li>
+  <li><b>Preparate la bozza</b>Tre corsi per contesto, in ordine di preferenza. Poi la portate al vostro Capo Reparto.</li>
 </ol>
 <p class="sitefoot">Campo Nazionale CNGEI 2027, Branca Esploratori. Questa pagina è uno strumento di consultazione: non iscrive nessuna pattuglia. Le preferenze le indica il Capo Reparto.</p>
 </section>
@@ -182,7 +182,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .pq{margin:0;border-left:3px solid var(--accent);padding:2px 0 2px 10px;font-size:14px}
 .pq b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 </style>
-<p class="intro">Ogni pattuglia fa tre corsi in tre giorni diversi, uno per contesto. Questi percorsi mostrano come tre corsi possono tenersi insieme attraverso la stessa specialità, la stessa area PEG o lo stesso filo. Ogni corso compare in almeno un percorso. Sono proposte di lavoro da validare con i Maestri delle Tecniche, non itinerari obbligati: la combinazione dipende anche dai giorni assegnati dal GdL. I corsi sono a numero chiuso: se uno è troppo richiesto, i percorsi suggeriti servono come alternativa, e una seconda scelta coerente con la prima ha più probabilità di diventare una buona assegnazione.</p>
+<p class="intro">Ogni pattuglia fa tre corsi in tre giorni diversi, uno per contesto. Questi percorsi mostrano come tre corsi possono tenersi insieme attraverso la stessa specialità, la stessa area PEG o lo stesso filo. Ogni corso compare in almeno un percorso. Sono proposte di lavoro da validare con i Maestri delle Tecniche, non itinerari obbligati: la combinazione dipende anche dai giorni assegnati dal GdL. I corsi sono a numero chiuso: se uno è troppo richiesto, i percorsi suggeriti servono come alternativa, e le scelte successive, coerenti con la prima, hanno più probabilità di diventare una buona assegnazione.</p>
 <div class="notice" style="margin-bottom:14px"><p><strong>Non sapete da dove partire?</strong> Giocate la Missione di Pattuglia: sei prove, un minuto l'una, e trovate i corsi più adatti a voi. <button class="btn pri" id="go-mis" type="button" style="margin-left:6px">Giocate la Missione</button></p></div>
 <div class="frow" id="p-filter" style="margin-bottom:12px"></div>
 <p class="count" id="p-count"></p>
@@ -282,7 +282,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
 .msg{font-size:14px;color:var(--muted)}
 </style>
 <p class="intro">Qui il Consiglio di Pattuglia mette in ordine le sue idee. È una bozza di lavoro, non un'iscrizione: resta salvata solo su questo dispositivo e dopo il CdP la portate al Capo Reparto, che indica le preferenze della pattuglia.</p>
-<ol class="bsteps"><li>Scegliete fino a due corsi per contesto: il primo è il preferito.</li><li>Completate la scheda di ogni corso: livello ed eventuali capacità.</li><li>Copiate il riepilogo e portatelo al Capo Reparto.</li></ol>
+<ol class="bsteps"><li>Scegliete tre corsi per contesto, in ordine: il primo è il preferito.</li><li>Completate la scheda di ogni corso: livello ed eventuali capacità.</li><li>Copiate il riepilogo e portatelo al Capo Reparto.</li></ol>
 <h2 class="bh"><span>1</span>Le vostre scelte</h2>
 <div class="slots" id="slots"></div>
 <div id="livsec" hidden></div>
@@ -321,7 +321,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     <h2>Come funziona</h2>
     <ul>
       <li>La pattuglia partecipa a tre Avventure Tecniche, in tre giorni diversi: una per contesto.</li>
-      <li>Per ogni contesto si indicano due preferenze, per un totale di sei, in ordine.</li>
+      <li>Per ogni contesto si indicano tre preferenze, per un totale di nove, in ordine.</li>
       <li>L'accesso ai corsi è a numero chiuso: il GdL assegna giorni e istanze e, se le richieste superano i posti, si assegna per sorteggio, totalmente a caso. L'ordine o la data di invio non danno nessuna priorità.</li>
       <li>La scelta è del Consiglio di Pattuglia, e vanno coperti gli interessi di tutte le annate. Il Consiglio di Reparto serve a condividere le scelte delle pattuglie.</li>
       <li>Alcuni corsi richiedono capacità precise (per esempio saper nuotare): le trovate in «Cosa vi serve per partire», sulla scheda e nella bozza, dove il Consiglio di Pattuglia conferma di averle. Se la scheda non ne indica, il Maestro non le ha ancora definite.</li>
@@ -1958,7 +1958,7 @@ function colClass(a){return D.aree[a].c}
 var opened={};
 var state={ctx:null,area:null,tipo:null,q:"",bozza:{Crocevia:[],Avamposto:[],Erranti:[]}};
 function mig(i){return /^[ECA][1-8]$/.test(i)?({E:"ER",A:"AV",C:"CR"}[i[0]]+i[1]):i}
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);CTX.forEach(function(k){if(Array.isArray(p[k]))state.bozza[k]=p[k].map(mig).filter(function(i){return by[i]&&by[i].ctx===k}).slice(0,2)})}}catch(e){}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);CTX.forEach(function(k){if(Array.isArray(p[k]))state.bozza[k]=p[k].map(mig).filter(function(i){return by[i]&&by[i].ctx===k}).slice(0,3)})}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state.bozza))}catch(e){}}
 function total(){return CTX.reduce(function(n,k){return n+state.bozza[k].length},0)}
 
@@ -2151,7 +2151,7 @@ function toast(m){var e=$("#msg");e.textContent=m;setTimeout(function(){if(e.tex
 function toggle(id){
   var c=by[id],arr=state.bozza[c.ctx],i=arr.indexOf(id);
   if(i>=0)arr.splice(i,1);
-  else{if(arr.length>=2){alert2("In "+c.ctx+" avete già due corsi nella bozza. Toglietene uno per aggiungere "+c.n+".");return}arr.push(id)}
+  else{if(arr.length>=3){alert2("In "+c.ctx+" avete già tre corsi nella bozza. Toglietene uno per aggiungere "+c.n+".");return}arr.push(id)}
   save();renderAll()}
 function alert2(m){var n=$("#demo-note");n.querySelector("p").innerHTML="";n.querySelector("p").appendChild(el("strong",null,"Attenzione. "));n.querySelector("p").appendChild(document.createTextNode(m));n.scrollIntoView({block:"nearest"});setTimeout(resetNote,5000)}
 var noteHTML=$("#demo-note").innerHTML;function resetNote(){$("#demo-note").innerHTML=noteHTML}
@@ -2205,7 +2205,7 @@ function misResult(){
   var M=D.missione,R=misScore();
   var tags=Object.keys(R.tot).sort(function(a,b){return R.tot[b]-R.tot[a]});
   var p1=M.profili[tags[0]],p2=M.profili[tags[1]];
-  var picks={};CTX.forEach(function(k){picks[k]=D.corsi.filter(function(c){return c.ctx===k}).sort(function(a,b){return R.sc[b.id]-R.sc[a.id]}).slice(0,2)});
+  var picks={};CTX.forEach(function(k){picks[k]=D.corsi.filter(function(c){return c.ctx===k}).sort(function(a,b){return R.sc[b.id]-R.sc[a.id]}).slice(0,3)});
   var best=null,bs=-1;D.percorsi.forEach(function(p){var t=0;p.c.forEach(function(id){t+=R.sc[id]});if(t>bs){bs=t;best=p}});
   var Q=[];var f=CTX.map(function(k){return picks[k][0]});
   for(var i=0;i<f.length;i++)for(var j=i+1;j<f.length;j++){var cu=CUR[f[i].id+"|"+f[j].id];if(cu&&Q.indexOf(cu.q)<0)Q.push(cu.q)}
@@ -2219,7 +2219,7 @@ function renderMis(){
   if(MIS.i<0){
     B.appendChild(el("p","mis-k","Missione di Pattuglia"));
     B.appendChild(el("h2",null,"Sei prove per trovare i corsi che fanno per voi."));
-    B.appendChild(el("p",null,"Rispondete insieme, tutti con lo stesso telefono. Se la pattuglia è divisa, scegliete fino a due risposte. Alla fine trovate due corsi per contesto, in ordine di preferenza, da portare in Consiglio di Pattuglia."));
+    B.appendChild(el("p",null,"Rispondete insieme, tutti con lo stesso telefono. Se la pattuglia è divisa, scegliete fino a due risposte. Alla fine trovate tre corsi per contesto, in ordine di preferenza, da portare in Consiglio di Pattuglia."));
     B.appendChild(el("p","flag","È un gioco per far partire la discussione: non decide al posto vostro. Domande e punteggi sono una proposta di lavoro."));
     var go=el("button","btn pri","Iniziamo");go.type="button";go.addEventListener("click",function(){MIS={i:0,ans:[]};renderMis()});B.appendChild(go);return}
   if(MIS.i<n){
@@ -2245,7 +2245,7 @@ function renderMis(){
   var R=misResult();
   B.appendChild(el("p","mis-k","Missione compiuta"));
   B.appendChild(el("h2","res-title","Siete "+R.p1+" e "+R.p2+"."));
-  B.appendChild(el("p",null,"Ecco due corsi per contesto, in ordine di preferenza. Aprite le schede e discutetene in Consiglio di Pattuglia."));
+  B.appendChild(el("p",null,"Ecco tre corsi per contesto, in ordine di preferenza. Aprite le schede e discutetene in Consiglio di Pattuglia."));
   CTX.forEach(function(k){
     var g=el("div","res-ctx");g.appendChild(el("h3",null,k));
     R.picks[k].forEach(function(c,i){
@@ -2269,14 +2269,14 @@ function renderBozza(){
   var S=$("#slots");S.textContent="";
   CTX.forEach(function(k){
     var col=el("div","slot-col");col.appendChild(el("h3",null,k));
-    for(var i=0;i<2;i++){
+    for(var i=0;i<3;i++){
       var id=state.bozza[k][i];var s=el("div","slot"+(id?"":" vuoto"));s.appendChild(el("span","pos",(i+1)+"ª"));
       if(id){var c=by[id];var w=el("div","nm",c.n);w.appendChild(el("span","sm",c.s.join(" · ")));s.appendChild(w);
         var m=el("div","mini");
         var up=el("button",null,"↑");up.type="button";up.title="Sposta in su";up.setAttribute("aria-label","Sposta "+c.n+" in su");up.disabled=i===0;
-        up.addEventListener("click",function(kk){return function(){var a=state.bozza[kk];var t=a[0];a[0]=a[1];a[1]=t;save();renderAll()}}(k));
-        var dn=el("button",null,"↓");dn.type="button";dn.title="Sposta in giù";dn.setAttribute("aria-label","Sposta "+c.n+" in giù");dn.disabled=i===1||state.bozza[k].length<2;
-        dn.addEventListener("click",function(kk){return function(){var a=state.bozza[kk];var t=a[0];a[0]=a[1];a[1]=t;save();renderAll()}}(k));
+        up.addEventListener("click",function(kk,ii){return function(){var a=state.bozza[kk];var t=a[ii];a[ii]=a[ii-1];a[ii-1]=t;save();renderAll()}}(k,i));
+        var dn=el("button",null,"↓");dn.type="button";dn.title="Sposta in giù";dn.setAttribute("aria-label","Sposta "+c.n+" in giù");dn.disabled=i>=state.bozza[k].length-1;
+        dn.addEventListener("click",function(kk,ii){return function(){var a=state.bozza[kk];var t=a[ii];a[ii]=a[ii+1];a[ii+1]=t;save();renderAll()}}(k,i));
         var x=el("button",null,"×");x.type="button";x.title="Togli";x.setAttribute("aria-label","Togli "+c.n);
         x.addEventListener("click",function(ii){return function(){toggle(ii)}}(id));
         m.appendChild(up);m.appendChild(dn);m.appendChild(x);s.appendChild(m)}
@@ -2314,7 +2314,7 @@ function renderBozza(){
 function riepilogo(){
   var L=["Bozza di pattuglia per le Avventure Tecniche · CN27","(non è un'iscrizione: le preferenze le indica il Capo Reparto)",""];
   CTX.forEach(function(k){L.push(k.toUpperCase());
-    for(var i=0;i<2;i++){var id=state.bozza[k][i];L.push(" "+(i+1)+"ª preferenza: "+(id?by[id].n+" ("+by[id].s.join(", ")+")":"da decidere"));
+    for(var i=0;i<3;i++){var id=state.bozza[k][i];L.push(" "+(i+1)+"ª preferenza: "+(id?by[id].n+" ("+by[id].s.join(", ")+")":"da decidere"));
       var cc=id?by[id]:null;
       if(cc&&cc.req&&cc.req.length)L.push("    Cosa serve per partire ("+reqText(cc).join("; ")+"): "+((liv[id]&&liv[id].c)?"confermato dal CdP":"da verificare"));
       if(cc&&cc.livello){var st=liv[id]||{l:0,t:[],x:""};

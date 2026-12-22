@@ -82,8 +82,10 @@ function carta(g,D,c,x0,oggi){
     g.segno(D.__segni.corsi[c.id],ix-.4,yy,14.5);
     var tw=iw-t-.8,cn=15,righe=function(){g.muto2=g.muto;g.muto=true;var a=g.testo(c.n,0,0,tw,cn,{f:800,i:1.02});g.muto=g.muto2;return a};
     while(cn>9&&(c.n.split(/\s+/).some(function(p){return g.larg(p,800,cn)>tw})||righe()>11.5))cn-=.5;
-    var ht=righe()+15*1.02*PT,ty=yy+Math.max(0,(14.5-ht)/2);
-    ty=g.testo(c.id,ix+t+.6,ty,tw,15,{f:800,i:1.02});ty=g.testo(c.n,ix+t+.6,ty,tw,cn,{f:800,i:1.02});
+    /* con un titolo del Maestro, accanto alla sigla resta il nome del corso nell'elenco ufficiale */
+    var uff=c.id+(c.n0&&c.n0.toLowerCase()!==c.n.toLowerCase()?" · "+c.n0:""),cu=uff===c.id?15:9.5;while(cu>6.5&&g.larg(uff,700,cu)>tw)cu-=.25;
+    var ht=righe()+cu*1.02*PT,ty=yy+Math.max(0,(14.5-ht)/2);
+    ty=g.testo(uff,ix+t+.6,ty,tw,cu,{f:cu<15?700:800,i:1.02});ty=g.testo(c.n,ix+t+.6,ty,tw,cn,{f:800,i:1.02});
     yy=Math.max(yy+14.5,ty)+2;
     function blocco(tit,txt){yy=g.testo(tit,ix,yy+1.6*k,iw,P,{f:700,i:1.27});yy=g.testo(txt,ix,yy,iw,P,{i:1.27})}
     function filetto(){yy+=2.4*k;g.linea(ix,yy,ix+iw,yy,.4,COL[c.ctx]);yy+=1.9*k}
@@ -96,7 +98,7 @@ function carta(g,D,c,x0,oggi){
       c.q.forEach(function(d,n){yy+=.7*k;g.testo((n+1)+".",ix,yy,4,8.8*k,{f:800,i:1.25});yy=g.testo(d,ix+4,yy,iw-4,8.8*k,{i:1.25})})}
     filetto();yy=g.testo("La prova di PO che vi vale",ix,yy,iw,P,{f:700,i:1.27})+1.2*k;
     function spec(s,etich,sx,sw,lato,cc,f){
-      var n=D.__segni.spec[s],off=n?lato+1.8:0;g.muto2=g.muto;g.muto=true;var a=g.testo(etich,0,0,sw-off,cc,{f:f,i:1.15});g.muto=g.muto2;
+      var n=D.__segni.spec[s],off=n?lato+1.8:0;while(cc>5.5&&etich.split(/\s+/).some(function(p){return g.larg(p,f,cc)>sw-off}))cc-=.25;g.muto2=g.muto;g.muto=true;var a=g.testo(etich,0,0,sw-off,cc,{f:f,i:1.15});g.muto=g.muto2;
       var alt=Math.max(n?lato:0,a);if(n)g.segno(n,sx,yy+(alt-lato)/2,lato);g.testo(etich,sx+off,yy+(alt-a)/2,sw-off,cc,{f:f,i:1.15});return alt}
     yy+=spec(c.s[0],c.s[0]+(c.pn?", prova "+c.pn:""),ix,iw,7,8.5*k,700)+1*k;
     yy=g.testo(c.prova||"La prova la sceglie il Maestro: la trovate nella scheda completa.",ix,yy,iw,7.8*k,{i:1.27});

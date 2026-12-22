@@ -6,7 +6,7 @@ Catalogo consultabile dei 24 corsi delle Avventure Tecniche del Campo Nazionale 
 
 ## Fonte dei contenuti condivisi
 
-Terminologia (Reparto, CdP, CdR), regole su staff e priorità, domande per il CdP e modo di spiegare la scelta arrivano dalla presentazione ai Capi Reparto (Vademecum Staff di Reparto). Se una frase della app diverge, vince la presentazione e si corregge la app. Colori: il bordo indica l'area PEG (rosso Impegno Civile, verde Corporeità, giallo Creatività, blu Carattere); il cerchio indica il tipo di specialità (verde o gialla).
+Terminologia (Reparto, CdP, CdR), regole su staff e priorità, domande per il CdP e modo di spiegare la scelta arrivano dalla presentazione ai Capi Reparto (Vademecum Staff di Reparto). Se una frase della app diverge, vince la presentazione e si corregge la app. Colori: la scheda ha il colore del contesto (viola Erranti, arancio Avamposto, petrolio Crocevia); il bordo della specialità indica l'area PEG (rosso Impegno Civile, verde Corporeità, giallo Creatività, blu Carattere); il cerchio indica il tipo di specialità (verde o gialla).
 
 ## Come aggiornare i contenuti
 
@@ -20,6 +20,10 @@ Tutti i dati stanno nel blocco `<script type="application/json" id="dati">` in `
 - `missione`: profili, domande e risposte della Missione di Pattuglia. Ogni risposta assegna punti alle etichette; `fis` indica l'impegno fisico desiderato (1 basso, 2 medio, 3 alto). Domande e punteggi sono una proposta di lavoro da validare.
 
 Quando i contenuti sono definitivi, togliere il riquadro "Versione dimostrativa" (elemento con id `demo-note`).
+
+## Kit da stampare
+
+`kit/kit.js` costruisce il PDF nel browser al clic, dopo aver riletto l'app dei Maestri: non c'è un file da rigenerare. Link diretto: `https://at27.it/#kit`. Testi dell'attività e del passaporto sono in `kit/kit.js`; i pittogrammi in `kit/segni.json` (`corsi`: segno per sigla, `spec`: segno per specialità). Le carte riducono da sole il corpo se i testi sono lunghi. Librerie incluse nella cartella: pdf-lib, fontkit (MIT), qrcode-generator (MIT); font Montserrat (OFL).
 
 ## Pubblicazione
 

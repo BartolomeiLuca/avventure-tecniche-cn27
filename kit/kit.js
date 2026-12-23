@@ -24,20 +24,20 @@ function hex(h){return PDFLib.rgb(parseInt(h.slice(1,3),16)/255,parseInt(h.slice
 /* «DPI» e simili restano come sono */
 function minuscola(t){return /^\S[A-ZÀ-Ý0-9]/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1)}
 /* la parte iniziale di un testo, fino alla fine di una parola */
-function corto(t,q){if(q>=1)return t;var n=Math.max(40,Math.floor(t.length*q));return t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"").replace(/[\s.,;:]+$/,"")+"[✖✕]��"}
+function corto(t,q){if(q>=1)return t;var n=Math.max(40,Math.floor(t.length*q));return t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"").replace(/[\s.,;:]+$/,"")+"…"}
 /* segni che il carattere non ha: si scrivono a parole, perché un «almeno» che sparisce cambia il requisito */
 function segniAParole(t){
   function parola(p){return function(m,off){return (off?" ":"")+p+" "}}
-  return t.replace(/[✖✕]��/g,"≥").replace(/⩽/g,"≤")
-    .replace(/(^|[^\d.,])([-[✖✕]��]?\d+(?:[.,]\d+)*)\s*≤\s*([^≤≥<>\d]+?)\s*≤\s*([-−]?\d+(?:[.,]\d+)*)/g,"$1$3 da $2 a $4")
-    .replace(/\s*[✖✕]��\s*/g,parola("almeno")).replace(/\s*≤\s*/g,parola("al massimo")).replace(/\s*≈\s*/g,parola("circa")).replace(/\s*≠\s*/g,parola("diverso da"))
+  return t.replace(/⩾/g,"≥").replace(/⩽/g,"≤")
+    .replace(/(^|[^\d.,])([-−]?\d+(?:[.,]\d+)*)\s*≤\s*([^≤≥<>\d]+?)\s*≤\s*([-−]?\d+(?:[.,]\d+)*)/g,"$1$3 da $2 a $4")
+    .replace(/\s*≥\s*/g,parola("almeno")).replace(/\s*≤\s*/g,parola("al massimo")).replace(/\s*≈\s*/g,parola("circa")).replace(/\s*≠\s*/g,parola("diverso da"))
     /* fra due numeri e un "per": 10 x 10 metri */
-    .replace(/(\d)\s*[[✖✕]��✕]\ufe0f?\s*(?=\d)/g,"$1×")
+    .replace(/(\d)\s*[\u2716\u2715]\ufe0f?\s*(?=\d)/g,"$1\u00d7")
     /* un divieto disegnato, se sparisce, diventa il suo contrario; in fondo vale per cio che lo precede */
-    .replace(/([^\s,;:.])\s*(?:🚫|[✖✕]��|❌|🚷|🚳|🚭|📵|❎|✖|✗|✘)\ufe0f?(?=\s*(?:$|[,;.\n)]))/gu,"$1: NO")
-    .replace(/\s*(?:🚫|[✖✕]��|❌|🚷|🚳|🚭|📵|❎|✖|✗|✘)\ufe0f?\s*/gu,parola("NO:"))
-    .replace(/(\d)?([[✖✕]��⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g,function(m,n,f){return (n?n+" ":"")+f.normalize("NFKD").replace("⁄","/")})
-    .replace(/[✖✕]��/g,"infinito").replace(/√/g,"radice di ").replace(/[−‐‑]/g,"-").replace(/[→⇒]/g,"»")}
+    .replace(/([^\s,;:.])\s*(?:🚫|⛔|❌|🚷|🚳|🚭|📵|❎|✖|✗|✘)\ufe0f?(?=\s*(?:$|[,;.\n)]))/gu,"$1: NO")
+    .replace(/\s*(?:🚫|⛔|❌|🚷|🚳|🚭|📵|❎|✖|✗|✘)\ufe0f?\s*/gu,parola("NO:"))
+    .replace(/(\d)?([⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g,function(m,n,f){return (n?n+" ":"")+f.normalize("NFKD").replace("⁄","/")})
+    .replace(/∞/g,"infinito").replace(/√/g,"radice di ").replace(/[−‐‑]/g,"-").replace(/[→⇒]/g,"»")}
 function senzaPunto(t){return t.replace(/[.\s]+$/,"")}
 /* rettangolo con raggi: alto-sinistra, alto-destra, basso-destra, basso-sinistra */
 function rett(x,y,w,h,r){
@@ -129,7 +129,7 @@ function carta(g,D,c,x0){
       var mezzo=(iw-2)/2,m=0;coll.forEach(function(s,n){m=Math.max(m,spec(s,s,ix+n*(mezzo+2),mezzo,6,7.5*k,500))});yy+=m}
     return yy}
   /* prima si rimpicciolisce. Se non basta si accorciano la descrizione e il risultato, mai i requisiti:
-     finiscono con «[✖✕]��» e il resto si legge sul sito. Solo alla fine si scende ancora di corpo. */
+     finiscono con «…» e il resto si legge sul sito. Solo alla fine si scende ancora di corpo. */
   var k=1,q=1;g.muto=true;
   while(corpo(k)>limite&&k>.7)k-=.01;
   while(corpo(k)>limite&&q>.05)q-=.05;
@@ -162,20 +162,20 @@ function passaporto(g,y0){
     g.testo(t,bx+3,y+1.8,mw-6,8.3,{f:700,i:1.25})})}
 
 var PASSI=[
-  ["20[✖✕]��","Ognuno sceglie da solo.","Ogni ragazzo legge tutte le carte in silenzio. Su ognuno dei 3 post-it verdi scrive un corso che gli piacerebbe fare. Sul post-it rosso scrive il corso che non vorrebbe fare e spiega il motivo in una riga.","Quando si comincia a parlare, fate iniziare i più giovani e lasciate per ultimi i più grandi."],
-  ["20[✖✕]��","La pattuglia confronta le scelte.","Ogni pattuglia mette i propri post-it su un tavolo e li legge insieme. Cerca i corsi che piacciono a molti e quelli su cui non c’è accordo, poi ne discute.","La pattuglia non decide contando i voti. Chi ha scritto un corso sul post-it rosso racconta che cosa lo preoccupa."],
-  ["30[✖✕]��","La pattuglia compila il passaporto.","Per ogni contesto la pattuglia sceglie tre corsi e li mette in ordine di preferenza. Per ogni corso risponde alle tre domande scritte sulla carta e segna il proprio livello. Per i corsi Erranti può scrivere anche che cosa le servirebbe davvero: chiedetele che cosa non ha funzionato all’ultimo campo. Poi cerca che cosa unisce i corsi scelti, come spiegato nella pagina seguente. Lo scrive nel riquadro «Il nostro filo».","Se la pattuglia non sa spiegare perché ha scelto quei corsi, aiutatela con le domande qui sotto."],
-  ["20[✖✕]��","Le pattuglie si raccontano le scelte.","Ogni pattuglia ha 2 minuti per presentare al Reparto i corsi scelti e spiegare che cosa li unisce.","Segnatevi i corsi scelti da più pattuglie: per quei corsi le seconde e le terze preferenze saranno importanti."]];
+  ["20′","Ognuno sceglie da solo.","Ogni ragazzo legge tutte le carte in silenzio. Su ognuno dei 3 post-it verdi scrive un corso che gli piacerebbe fare. Sul post-it rosso scrive il corso che non vorrebbe fare e spiega il motivo in una riga.","Quando si comincia a parlare, fate iniziare i più giovani e lasciate per ultimi i più grandi."],
+  ["20′","La pattuglia confronta le scelte.","Ogni pattuglia mette i propri post-it su un tavolo e li legge insieme. Cerca i corsi che piacciono a molti e quelli su cui non c’è accordo, poi ne discute.","La pattuglia non decide contando i voti. Chi ha scritto un corso sul post-it rosso racconta che cosa lo preoccupa."],
+  ["30′","La pattuglia compila il passaporto.","Per ogni contesto la pattuglia sceglie tre corsi e li mette in ordine di preferenza. Per ogni corso risponde alle tre domande scritte sulla carta e segna il proprio livello. Per i corsi Erranti può scrivere anche che cosa le servirebbe davvero: chiedetele che cosa non ha funzionato all’ultimo campo. Poi cerca che cosa unisce i corsi scelti, come spiegato nella pagina seguente. Lo scrive nel riquadro «Il nostro filo».","Se la pattuglia non sa spiegare perché ha scelto quei corsi, aiutatela con le domande qui sotto."],
+  ["20′","Le pattuglie si raccontano le scelte.","Ogni pattuglia ha 2 minuti per presentare al Reparto i corsi scelti e spiegare che cosa li unisce.","Segnatevi i corsi scelti da più pattuglie: per quei corsi le seconde e le terze preferenze saranno importanti."]];
 var X0=14,WCR=182,TCR=10,ICR=1.33;
 function titCR(g,t,xx,yy,ww){return g.testo(t,xx,yy,ww,12.5,{f:800,i:1.3})+1.2}
-function puntiCR(g,l,xx,yy,ww){l.forEach(function(p){g.scrivi("[✖✕]��",xx+.6,yy+TCR*(ICR/2+.35)*PT,700,TCR);yy=g.testo(p,xx+4.5,yy,ww-4.5,TCR,{i:ICR})+1});return yy}
+function puntiCR(g,l,xx,yy,ww){l.forEach(function(p){g.scrivi("•",xx+.6,yy+TCR*(ICR/2+.35)*PT,700,TCR);yy=g.testo(p,xx+4.5,yy,ww-4.5,TCR,{i:ICR})+1});return yy}
 function foglioCR(g){
   var x=X0,w=WCR,y=12,T=TCR,I=ICR;
-  y=g.testo("Per il Capo Reparto: l[✖✕]��attività",x,y,w,21,{f:800,i:1.1});
+  y=g.testo("Per il Capo Reparto: l’attività",x,y,w,21,{f:800,i:1.1});
   y=g.testo("Questa attività dura 90 minuti e aiuta le pattuglie a scegliere i corsi da sole, senza che decida un adulto. Alla fine ogni pattuglia ha scelto nove corsi (tre per ogni contesto) e sa spiegare perché li ha scelti.",x,y+2,w,T,{i:I});
   y=titCR(g,"Che cosa preparare",x,y+5,w);
   y=puntiCR(g,["Un solo mazzo di 24 carte per tutto il Reparto. Ritagliate le carte e stendetele su tre tavoli, uno per ogni contesto. Le carte restano sui tavoli e le pattuglie si spostano per leggerle.",
-    "Un passaporto per ogni pattuglia. Ogni foglio contiene due passaporti: se avete più di due pattuglie, stampate altre copie dell[✖✕]��ultima pagina.",
+    "Un passaporto per ogni pattuglia. Ogni foglio contiene due passaporti: se avete più di due pattuglie, stampate altre copie dell’ultima pagina.",
     "Tre post-it verdi e uno rosso per ogni ragazzo, le penne e un orologio."],x,y,w);
   y=titCR(g,"Come si svolge",x,y+4,w)+.6;
   PASSI.forEach(function(p){g.linea(x,y,x+w,y,.3,LIN);y+=2.4;g.scrivi(p[0],x,y+4.9,800,15);
@@ -192,20 +192,20 @@ function foglioLegami(g){
   y=g.testo("Per il Capo Reparto: come collegare i corsi",x,y,w,21,{f:800,i:1.1});
   y=g.testo("Al campo ogni pattuglia farà tre corsi, uno per contesto. Tre corsi collegati fra loro lasciano di più di tre corsi scelti a caso, perché quello che si impara in uno serve anche negli altri. Sulle carte la pattuglia trova tre modi per collegarli.",x,y+2,w,T,{i:I});
   y+=5;
-  [["1","Le etichette","Sotto il titolo di ogni carta ci sono tre etichette. Le ha scelte il Maestro che prepara il corso e dicono che cosa farà la pattuglia: per esempio «Costruire» o «Raccontare». La pattuglia cerca un[✖✕]��etichetta che si ripete in corsi di contesti diversi.","Esempio: la pattuglia trova «Raccontare» su una carta di Erranti, su una di Avamposto e su una di Crocevia. Questi tre corsi hanno qualcosa in comune: in tutti e tre si prepara una storia per qualcuno."],
+  [["1","Le etichette","Sotto il titolo di ogni carta ci sono tre etichette. Le ha scelte il Maestro che prepara il corso e dicono che cosa farà la pattuglia: per esempio «Costruire» o «Raccontare». La pattuglia cerca un’etichetta che si ripete in corsi di contesti diversi.","Esempio: la pattuglia trova «Raccontare» su una carta di Erranti, su una di Avamposto e su una di Crocevia. Questi tre corsi hanno qualcosa in comune: in tutti e tre si prepara una storia per qualcuno."],
    ["2","Le specialità collegate","Ogni corso ha una specialità principale. Alcune carte, sotto la prova di Progressione Orizzontale, indicano anche una o due specialità collegate. Se la specialità principale di un corso compare fra quelle collegate di un altro, i due corsi si aiutano a vicenda.","Esempio: se la carta di Trappeur indicasse Fuochismo fra le specialità collegate, la pattuglia potrebbe abbinarla al corso di Fuochismo."],
    ["3","Quello che si porta a casa","Ogni carta dice che cosa resta alla pattuglia alla fine del corso. La pattuglia si chiede se quel risultato può servire in un altro corso, oppure in Reparto dopo il campo.","Esempio: chi impara i nodi a Pionierismo li ritrova sulla barca a Vela."]
   ].forEach(function(p){g.linea(x,y,x+w,y,.3,LIN);y+=2.8;g.scrivi(p[0],x+1,y+6.2,800,20);
     var yy=g.testo(p[1],x+13,y,w-13,11.5,{f:800,i:1.3});yy=g.testo(p[2],x+13,yy+.4,w-13,T,{i:I});y=g.testo(p[3],x+13,yy+.8,w-13,T,{f:700,i:I})+3});
   g.linea(x,y,x+w,y,.3,LIN);
   y=g.testo("Trovare un collegamento non basta: la pattuglia deve saperlo spiegare. Nel riquadro «Il nostro filo» del passaporto scrive una frase completa, per esempio: «Abbiamo scelto questi corsi perché vogliamo tornare in Reparto capaci di raccontare quello che viviamo». Se la pattuglia preferisce un corso che non si collega agli altri, può sceglierlo lo stesso.",x,y+3,w,T,{i:I});
-  y=titCR(g,"Che cosa deve controllare il Capo Reparto prima dell[✖✕]��iscrizione",x,y+6,w);
+  y=titCR(g,"Che cosa deve controllare il Capo Reparto prima dell’iscrizione",x,y+6,w);
   y=puntiCR(g,[[["«Per partecipare dovete».",700],["Questa parte della carta dice che cosa deve saper fare ogni ragazzo, per esempio nuotare per 50 metri. Controllate che valga per tutti i ragazzi della pattuglia. Se anche uno solo non può, la pattuglia sceglie un altro corso. Quando iscrivete la pattuglia, siete voi a confermarlo.",500]],
     [["«Cosa mettere nello zaino».",700],["Questa parte della carta dice quali oggetti la pattuglia deve portare da casa. Senza quegli oggetti la pattuglia non può partecipare al corso. Se la pattuglia non li ha, potete aiutarla a trovarli o a farseli prestare.",500]],
     "Se una di queste due parti non compare sulla carta, per quel corso non dovete controllarla."],x,y,w);
   y=titCR(g,"Se avete meno di 90 minuti",x,y+4,w);
-  y=g.testo("Qualche giorno prima, mandate ai ragazzi il link at27.it e chiedete a ognuno di scegliere a casa i tre corsi che gli piacciono e quello che non vorrebbe fare. In Reparto cominciate dal secondo momento dell[✖✕]��attività.",x,y,w,T,{i:I});
-  y=titCR(g,"Dopo l[✖✕]��attività",x,y+4,w);
+  y=g.testo("Qualche giorno prima, mandate ai ragazzi il link at27.it e chiedete a ognuno di scegliere a casa i tre corsi che gli piacciono e quello che non vorrebbe fare. In Reparto cominciate dal secondo momento dell’attività.",x,y,w,T,{i:I});
+  y=titCR(g,"Dopo l’attività",x,y+4,w);
   y=g.testo("Raccogliete i passaporti e riportate le scelte di ogni pattuglia nel modulo di iscrizione.",x,y,w,T,{i:I});
   return y}
 
@@ -215,7 +215,7 @@ window.creaKit=function(D){
       doc.registerFontkit(fontkit);
       return Promise.all(R.ttf.map(function(b){return doc.embedFont(b,{subset:false})})).then(function(f){
         var F={};[500,700,800].forEach(function(p,i){var ok={};f[i].getCharacterSet().forEach(function(c){ok[c]=1});
-          F[p]={font:f[i],pulisci:function(t){return Array.from(segniAParole(String(t).normalize("NFC")).replace(/[\s\u200b]+/g," ")).filter(function(c){return ok[c.codePointAt(0)]}).join("")}}});
+          F[p]={font:f[i],pulisci:function(t){return Array.from(segniAParole(String(t).normalize("NFC")).replace(/[\s\u200b]+/g," ")).map(function(c){return ok[c.codePointAt(0)]?c:Array.from(c.normalize("NFKC")).filter(function(x){return ok[x.codePointAt(0)]}).join("")}).join("")}}});
         var adesso=new Date(),info={scala:{}};
         doc.setTitle("Kit Reparto, Avventure Tecniche CN27");doc.setLanguage("it-IT");doc.setCreationDate(adesso);
         /* sui testi interi, prima di dividerli in parole */

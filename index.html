@@ -95,6 +95,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 
 <main>
 <div class="notice" id="senza-maestri" role="status" hidden><p><strong>Attenzione.</strong> <span id="senza-maestri-t"></span> <button class="btn" id="senza-maestri-b" type="button">Riprovate</button></p></div>
+<div id="basso" role="alert" hidden style="position:fixed;left:12px;right:12px;bottom:14px;z-index:50;max-width:560px;margin:0 auto;padding:14px 16px;border-radius:12px;background:#1d2b26;color:#fff;font-weight:600;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.3)"></div>
 <div class="notice" id="demo-note"><details><summary><strong>Versione dimostrativa:</strong> testi di esempio e collegamenti da validare con i Maestri. <u>Dettagli</u></summary><p style="margin-top:8px">Elenco corsi, specialità e prove di Progressione Orizzontale arrivano dai documenti ufficiali. Le descrizioni di giornata, gli output e l'impegno fisico sono testi di esempio da sostituire con le schede dei Maestri delle Tecniche. Le frasi di presentazione sotto il nome dei corsi sono proposte da validare con i Maestri. Le schede con testi di esempio sono segnate. I collegamenti fra corsi, i percorsi e l'Impresa di Pattuglia sono proposte di lavoro da validare con i Maestri.</p></details></div>
 
 <section id="v-home">
@@ -2176,9 +2177,11 @@ function openCard(id,flash){
   var c=document.getElementById("c-"+id);if(!c)return;
   var det=document.getElementById("d-"+id),mb=c.querySelector(".more");
   opened[id]=true;if(det){det.hidden=false;mb.setAttribute("aria-expanded","true")}
-  c.scrollIntoView({block:"start",behavior:"smooth"});
+  c.scrollIntoView({block:"start",behavior:"instant"});
   if(flash){c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}}
-function goTo(id){resetFilters();show("catalogo");renderGrid();openCard(id,true)}
+/* i testi dei Maestri possono arrivare subito dopo: chi e venuto per questo corso ci deve restare */
+var mira=null;
+function goTo(id){resetFilters();muto=true;show("catalogo");muto=false;segna("corso-"+id);renderGrid();openCard(id,true);mira=id}
 
 function renderGrid(){
   var g=$("#grid");g.textContent="";
@@ -2200,8 +2203,8 @@ function toggle(id){
   if(i>=0)arr.splice(i,1);
   else{if(arr.length>=3){alert2("In "+c.ctx+" avete già tre corsi nella bozza. Toglietene uno per aggiungere "+c.n+".");return}arr.push(id)}
   save();renderAll()}
-function alert2(m){var n=$("#demo-note");n.querySelector("p").innerHTML="";n.querySelector("p").appendChild(el("strong",null,"Attenzione. "));n.querySelector("p").appendChild(document.createTextNode(m));n.scrollIntoView({block:"nearest"});setTimeout(resetNote,5000)}
-var noteHTML=$("#demo-note").innerHTML;function resetNote(){$("#demo-note").innerHTML=noteHTML}
+/* il messaggio sta in basso, vicino a dove si preme: la pagina non si sposta */
+var bassoT;function alert2(m){var n=$("#basso");n.textContent=m;n.hidden=false;clearTimeout(bassoT);bassoT=setTimeout(function(){n.hidden=true},7000)}
 
 /* prima di cancellare una bozza con dentro qualcosa si chiede */
 function sicuri(m,anche){return !(CTX.some(function(k){return state.bozza[k].length})||anche&&Object.keys(liv).some(function(id){return liv[id].l||liv[id].x}))||window.confirm(m)}
@@ -2334,20 +2337,20 @@ function renderBozza(){
       else{s.appendChild(el("span",null,"Nessun corso scelto"));s.appendChild(el("span"))}
       col.appendChild(s)}
     S.appendChild(col)});
-  var LS=$("#livsec");LS.textContent="";var fl=[];chips={};
+  var LS=$("#livsec"),ap={};LS.querySelectorAll("details.cc").forEach(function(d){var o=d.querySelector("details.opt");ap[d.dataset.id]=[d.open,!!o&&o.open]});LS.textContent="";var fl=[];chips={};
   CTX.forEach(function(k){state.bozza[k].forEach(function(id){if(by[id].livello||(by[id].req&&by[id].req.length))fl.push(by[id])})});
   LS.hidden=!fl.length;$("#nstep3").textContent=fl.length?"3":"2";
   if(fl.length){var h2=el("h2","bh");h2.innerHTML="<span>2</span>Completate i corsi";LS.appendChild(h2);
     LS.appendChild(el("p","bsub","Una scheda per ogni corso scelto. Aprite quella da completare."));
     var hw=el("div","howto");hw.appendChild(el("b",null,"Come si sceglie il livello"));hw.appendChild(el("p",null,"Per alcuni corsi si indica un livello da 1 a 3. Serve ai Capi Corso per partire dal punto giusto, non è un voto."));hw.appendChild(el("p",null,D.livello.come));hw.appendChild(el("p","hint",D.livello.regola));LS.appendChild(hw);
-    fl.forEach(function(c,ix){var d=el("details","cc");if(ix===0)d.open=true;
+    fl.forEach(function(c,ix){var d=el("details","cc");d.dataset.id=c.id;d.open=ap[c.id]?ap[c.id][0]:ix===0&&!Object.keys(ap).length;
       var sm=el("summary");var t=el("span");t.appendChild(document.createTextNode(c.n));t.appendChild(el("small",null,c.ctx+" · "+c.s.join(" · ")));sm.appendChild(t);
       var ch=el("span","chip");chips[c.id]=ch;sm.appendChild(ch);d.appendChild(sm);
       var w=el("div","in");
       if(c.req&&c.req.length)w.appendChild(capacita(c,true));
       if(c.porta&&c.porta.length)w.appendChild(portate(c));
       if(c.livello){w.appendChild(livelloGuide(c,true));
-        if(erranti(c)){var o=el("details","opt");o.appendChild(el("summary",null,"Qualcosa che vi serve davvero? (facoltativo)"));o.appendChild(desiderata(c));w.appendChild(o)}}
+        if(erranti(c)){var o=el("details","opt");o.open=!!(ap[c.id]&&ap[c.id][1]);o.appendChild(el("summary",null,"Qualcosa che vi serve davvero? (facoltativo)"));o.appendChild(desiderata(c));w.appendChild(o)}}
       d.appendChild(w);LS.appendChild(d)});
     updChips()}
   var ar=[],n=0;CTX.forEach(function(k){state.bozza[k].forEach(function(id){n++;areeCorso(by[id]).forEach(function(a){if(ar.indexOf(a)<0)ar.push(a)})})});
@@ -2399,9 +2402,13 @@ function show(v){
   ["home","catalogo","percorsi","missione","bozza","info"].forEach(function(k){$("#v-"+k).hidden=k!==v;$("#t-"+k).setAttribute("aria-selected",k===v?"true":"false")});
   $("#top").classList.toggle("dentro",v!=="home");
   $("#demo-note").hidden=(v==="bozza"||v==="info"||v==="missione");window.scrollTo(0,0);
-  try{history.replaceState(null,"","#"+(v==="missione"?"impresa":v))}catch(e){}}
+  if(!muto)segna(v==="missione"?"impresa":v)}
+/* ogni vista e un passo indietro possibile; quando e il browser a muoversi l'indirizzo e gia giusto */
+var muto=false,daStoria=false;
+function segna(h){if(location.hash==="#"+h)return;try{history[daStoria?"replaceState":"pushState"](null,"","#"+h)}catch(e){}}
 $("#tabs").addEventListener("click",function(ev){var b=ev.target.closest(".tab");if(b)show(b.dataset.v)});
-window.addEventListener("hashchange",function(){route(location.hash.slice(1))});
+window.addEventListener("hashchange",function(){vai(location.hash.slice(1)||"home")});
+function vai(h){daStoria=true;try{return route(h)}finally{daStoria=false}}
 
 function renderHome(){
   var C=$("#ctxcards");C.textContent="";
@@ -2450,6 +2457,8 @@ function ha(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.cal
 /* I limiti veri li controlla l'app alla consegna. Qui un testo troppo lungo si accorcia alla fine di una parola e si vede: non sparisce mai in silenzio. */
 function testo(x,max){
   if(typeof x!=="string"||!x.trim())return null;
+  /* lettere unite dei PDF e grassetti finti dei social tornano lettere normali */
+  x=x.replace(/[\ufb00-\ufb06\uff01-\uff5e]|[\u{1d400}-\u{1d7ff}]/gu,function(c){return c.normalize("NFKC")});
   var l=Array.from(x.trim());if(l.length<=max)return l.join("");
   return l.slice(0,max).join("").replace(/\s+\S*$/,"")+"…"}
 function niente(l){return l.every(function(x){return /^(no|niente|nulla|nessun[oa]?|[-–—\/]+)( (di )?(particolare|speciale)| in particolare| oggetto| requisito| capacità)?[\s.!;:]*$/i.test(x)||/^nessun[oa]? (esperienza|competenza|capacità|abilità|preparazione|requisito)( (necessari[oa]|richiest[oa]|particolare|precedente|specific[oa]|pregress[oa]|di base))*[\s.!;:]*$/i.test(x)})}
@@ -2493,11 +2502,16 @@ function applicaCorso(r){
       if(Object.keys(w).length){D.tag[c.id]=w;ok=true}}
     if(cosa&&!Array.isArray(r.etichette))D.tag[c.id]={}; /* abstract approvato senza etichette: non restano quelle di esempio */
     if(ok)c.fonteA="maestro"}
-var ORIG=JSON.stringify([D.corsi,D.tag]),toccato=false;
-["wheel","touchstart","keydown","mousedown"].forEach(function(e){window.addEventListener(e,function(){toccato=true},{passive:true})});
+var ORIG=JSON.stringify([D.corsi,D.tag]);
+["wheel","touchstart","keydown","mousedown"].forEach(function(e){window.addEventListener(e,function(){mira=null},{passive:true,capture:true})});
 /* i testi nuovi cambiano l'altezza delle schede: chi sta leggendo deve restare sulla stessa */
+var aspetta=false;
 function ridisegna(){
-  var qr=!toccato&&location.hash.indexOf("#corso-")===0?mig(location.hash.slice(7).toUpperCase()):null,fermo=null,y=0;
+  /* chi sta scrivendo nella bozza non deve perdere il campo: si ridisegna quando ne esce */
+  var campo=document.activeElement;
+  if(campo&&$("#livsec").contains(campo)&&/^(TEXTAREA|INPUT)$/.test(campo.tagName)&&!/^(radio|checkbox)$/.test(campo.type)){
+    if(!aspetta){aspetta=true;campo.addEventListener("blur",function(){aspetta=false;setTimeout(ridisegna,400)},{once:true})}return}
+  var qr=mira&&!$("#v-catalogo").hidden?mira:null,fermo=null,y=0;
   if(!qr&&!$("#v-catalogo").hidden)$("#grid").querySelectorAll(".card").forEach(function(k){var b=k.getBoundingClientRect();if(!fermo&&b.bottom>120){fermo=k.id;y=b.top}});
   renderAll();renderPaths();renderHome();
   var k=qr&&ha(by,qr)?document.getElementById("c-"+qr):fermo&&document.getElementById(fermo);if(!k)return;
@@ -2520,11 +2534,12 @@ function sincronizza(){
       avviso(false);return true})
     .catch(function(){clearTimeout(tm);avviso(true);return false})}
 function riprova(n){sincronizza().then(function(ok){if(!ok&&n<5)setTimeout(function(){riprova(n+1)},[5,15,30,60,120][n]*1000)})}
-$("#senza-maestri-b").addEventListener("click",function(){sincronizza()});
+$("#senza-maestri-b").addEventListener("click",function(){var b=this,t=b.textContent;if(b.disabled)return;b.disabled=true;b.textContent="Sto riprovando...";
+  sincronizza().then(function(ok){setTimeout(function(){b.disabled=false;b.textContent=t;if(!ok)alert2("Ancora niente: la rete o l'app dei Maestri non rispondono. Riproviamo da soli fra poco.")},ok?0:600)})});
 $("#filtri").open=window.innerWidth>=700;
 var copia=leggiCopia();if(copia){letti=copia.quando;applicaMaestri(copia.rows)}
 riprova(0);
-route(location.hash.slice(1));
+vai(location.hash.slice(1));
 })();
 </script>
 </body>

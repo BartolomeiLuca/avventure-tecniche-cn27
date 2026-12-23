@@ -198,7 +198,7 @@ function foglioLegami(g){
   ].forEach(function(p){g.linea(x,y,x+w,y,.3,LIN);y+=2.8;g.scrivi(p[0],x+1,y+6.2,800,20);
     var yy=g.testo(p[1],x+13,y,w-13,11.5,{f:800,i:1.3});yy=g.testo(p[2],x+13,yy+.4,w-13,T,{i:I});y=g.testo(p[3],x+13,yy+.8,w-13,T,{f:700,i:I})+3});
   g.linea(x,y,x+w,y,.3,LIN);
-  y=g.testo("Trovare un collegamento non basta: la pattuglia deve saperlo spiegare. Nel riquadro «Il nostro filo» del passaporto scrive una frase completa, per esempio: «Abbiamo scelto questi corsi perché vogliamo tornare in Reparto capaci di raccontare quello che viviamo». Se la pattuglia preferisce un corso che non si collega agli altri, può sceglierlo lo stesso.",x,y+3,w,T,{i:I});
+  y=g.testo("Trovare un collegamento non basta: la pattuglia deve saperlo spiegare. Nel riquadro «Il nostro filo» del passaporto scrive una frase completa, per esempio: «Abbiamo scelto questi corsi perché vogliamo tornare in Reparto capaci di raccontare quello che viviamo». Il filo deve tenere anche con le seconde e le terze scelte, perché la pattuglia non sa ancora quali tre corsi farà. Se la pattuglia preferisce un corso che non si collega agli altri, può sceglierlo lo stesso.",x,y+3,w,T,{i:I});
   y=titCR(g,"Che cosa deve controllare il Capo Reparto prima dell’iscrizione",x,y+6,w);
   y=puntiCR(g,[[["«Per partecipare dovete».",700],["Questa parte della carta dice che cosa deve saper fare ogni ragazzo, per esempio nuotare per 50 metri. Controllate che valga per tutti i ragazzi della pattuglia. Se anche uno solo non può, la pattuglia sceglie un altro corso. Quando iscrivete la pattuglia, siete voi a confermarlo.",500]],
     [["«Cosa mettere nello zaino».",700],["Questa parte della carta dice quali oggetti la pattuglia deve portare da casa. Senza quegli oggetti la pattuglia non può partecipare al corso. Se la pattuglia non li ha, potete aiutarla a trovarli o a farseli prestare.",500]],
@@ -206,7 +206,7 @@ function foglioLegami(g){
   y=titCR(g,"Se avete meno di 90 minuti",x,y+4,w);
   y=g.testo("Qualche giorno prima, mandate ai ragazzi il link at27.it e chiedete a ognuno di scegliere a casa i tre corsi che gli piacciono e quello che non vorrebbe fare. In Reparto cominciate dal secondo momento dell’attività.",x,y,w,T,{i:I});
   y=titCR(g,"Dopo l’attività",x,y+4,w);
-  y=g.testo("Raccogliete i passaporti e riportate le scelte di ogni pattuglia nel modulo di iscrizione.",x,y,w,T,{i:I});
+  y=g.testo("Il Capo Pattuglia ha una settimana per ricopiare il passaporto nell’App CN27. Se non può usare l’app, fatelo insieme. Voi non dovete ricopiare niente: aprite l’app, controllate le scelte e le inviate. Se qualcosa non va, rimandatele alla pattuglia, che le corregge. I post-it rossi non vanno nell’app. Conservate i passaporti di carta: vi servono per il controllo e al ritorno dal campo.",x,y,w,T,{i:I});
   return y}
 
 window.creaKit=function(D){

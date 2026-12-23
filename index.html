@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Catalogo consultabile dei 24 corsi delle Avventure Tecniche del Campo Nazionale CNGEI 2027, divisi nei tre contesti Crocevia, Avamposto ed Erranti. Si filtra per contesto, area PEG e tipo di specialità, si leggono le schede, si compone una bozza di preferenze da portare al Capo Reparto. Non è uno strumento di iscrizione. Stile: scheda tecnica con colori delle aree PEG.">
+<meta name="claude:search" content="Catalogo consultabile dei 24 corsi delle Avventure Tecniche del Campo Nazionale CNGEI 2027, divisi nei tre contesti Crocevia, Avamposto ed Erranti. Si filtra per contesto, area PEG e tipo di specialità, si leggono le schede, si compone una bozza di preferenze che il Capo Pattuglia copia nell'App CN27. Non è uno strumento di iscrizione. Stile: scheda tecnica con colori delle aree PEG.">
 <style>
 /* caratteri nel nostro sito: la pagina si legge subito anche se arrivano tardi */
 @font-face{font-family:"Montserrat";font-weight:400;font-display:swap;src:url(font/montserrat-400.woff2) format("woff2")}
@@ -81,7 +81,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
   <div class="top-in">
     <p class="kicker">Campo Nazionale 2027 · Branca E</p>
     <h1>Catalogo delle Avventure Tecniche</h1>
-    <p class="lede">24 corsi in tre contesti. Si consulta in pattuglia, si decide nel Consiglio di Pattuglia e la scelta si comunica al proprio Capo Reparto, che indica le preferenze.</p>
+    <p class="lede">24 corsi in tre contesti. Li guardate insieme e decidete in Consiglio di Pattuglia. Poi il Capo Pattuglia scrive le scelte nell'App CN27.</p>
     <div class="tabs" role="tablist" id="tabs">
       <button class="tab" role="tab" id="t-home" aria-selected="true" data-v="home">Home</button>
       <button class="tab" role="tab" id="t-catalogo" aria-selected="false" data-v="catalogo">Catalogo</button>
@@ -126,16 +126,16 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 <div class="hero">
   <h2>Tre giorni, tre contesti, tre corsi da scegliere insieme.</h2>
   <div class="actions" style="margin:0 0 14px"><button class="btn pri" id="go-cat" type="button">Sfoglia i 24 corsi</button><button class="btn" id="go-perc" type="button">Vedi i 14 percorsi</button><button class="btn" id="go-mis2" type="button">Giocate l'Impresa</button></div>
-  <p>Al Campo Nazionale ogni pattuglia vive tre Avventure Tecniche: una al Crocevia, una all'Avamposto e una con gli Erranti. Qui trovate i 24 corsi, cosa si impara e come i corsi si legano tra loro. Se ne parla in Consiglio di Pattuglia, poi la scelta va al Capo Reparto.</p>
+  <p>Al Campo Nazionale ogni pattuglia vive tre Avventure Tecniche: una al Crocevia, una all'Avamposto e una con gli Erranti. Qui trovate i 24 corsi, cosa si impara e come i corsi si legano tra loro. Se ne parla in Consiglio di Pattuglia. Poi il Capo Pattuglia copia le scelte nell'App CN27.</p>
 </div>
 <div class="ctxcards" id="ctxcards"></div>
 <ol class="how">
   <li><b>Guardate i corsi</b>Ogni scheda dice che cosa si fa, quale prova di Progressione Orizzontale conta e cosa si porta a casa.</li>
   <li><b>Seguite i collegamenti</b>Ogni corso suggerisce con quali altri si lega bene, con una domanda per il vostro Consiglio di Pattuglia.</li>
-  <li><b>Preparate la bozza</b>Tre corsi per contesto, in ordine di preferenza. Poi la portate al vostro Capo Reparto.</li>
+  <li><b>Preparate la bozza</b>Tre corsi per contesto, in ordine di preferenza. Poi il Capo Pattuglia li copia nell'App CN27.</li>
 </ol>
 <div class="kit"><div><h3>Per i Capi Reparto: il kit da stampare</h3><p>Due fogli per voi, con l'attività di 90 minuti e i modi per collegare i corsi, le 24 carte dei corsi e i passaporti di pattuglia. Nove pagine A4, solo fronte. Di passaporti ce ne sono due per foglio: con quattro pattuglie stampate l'ultima pagina due volte.</p><p class="hint">Il PDF si crea adesso, con i testi del catalogo di oggi. Scaricatelo poco prima di stampare.</p><p id="kit-msg" role="status" aria-live="polite"></p></div><button class="btn pri" id="kit-btn" type="button">Scarica il kit (PDF)</button></div>
-<p class="sitefoot">Campo Nazionale CNGEI 2027, Branca Esploratori. Questa pagina è uno strumento di consultazione: non iscrive nessuna pattuglia. Le preferenze le indica il Capo Reparto.</p>
+<p class="sitefoot">Campo Nazionale CNGEI 2027, Branca Esploratori. Questa pagina serve a conoscere i corsi: qui non ci si iscrive. Le scelte si scrivono nell'App CN27. Il Capo Reparto le controlla e le invia.</p>
 </section>
 
 <section id="v-catalogo" hidden>
@@ -317,13 +317,13 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
 .msg{font-size:14px;color:var(--muted)}
 </style>
-<p class="intro">Qui il Consiglio di Pattuglia mette in ordine le sue idee. È una bozza di lavoro, non un'iscrizione: resta salvata solo su questo dispositivo e dopo il CdP la portate al Capo Reparto, che indica le preferenze della pattuglia.</p>
-<ol class="bsteps"><li>Scegliete tre corsi per contesto, in ordine: il primo è il preferito.</li><li>Completate la scheda di ogni corso: livello ed eventuali capacità.</li><li>Copiate il riepilogo e portatelo al Capo Reparto.</li></ol>
+<p class="intro">Qui il Consiglio di Pattuglia mette in ordine le sue idee. La bozza resta solo su questo telefono o computer. Quando avete deciso, il Capo Pattuglia la copia nell'App CN27.</p>
+<ol class="bsteps"><li>Scegliete tre corsi per contesto, in ordine: il primo è il preferito.</li><li>Completate la scheda di ogni corso: livello ed eventuali capacità.</li><li>Copiate il riepilogo: vi serve per scrivere le scelte nell'App CN27.</li></ol>
 <h2 class="bh"><span>1</span>Le vostre scelte</h2>
 <div class="slots" id="slots"></div>
 <div id="livsec" hidden></div>
-<h2 class="bh"><span id="nstep3">3</span>Riepilogo per il Capo Reparto</h2>
-<p class="bsub">Si copia e si porta al Capo Reparto.</p>
+<h2 class="bh"><span id="nstep3">3</span>Riepilogo per l'App CN27</h2>
+<p class="bsub">Il Capo Pattuglia scrive queste scelte nell'App CN27. Se non può usare l'app, lo fa insieme al Capo Reparto.</p>
 <div class="summary">
   <div class="actions" style="margin:0 0 10px">
     <button class="btn pri" id="copia">Copia il riepilogo</button>
@@ -362,8 +362,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
       <li>La scelta è del Consiglio di Pattuglia, e vanno coperti gli interessi di tutte le annate. Il Consiglio di Reparto serve a condividere le scelte delle pattuglie.</li>
       <li>Alcuni corsi richiedono capacità precise (per esempio saper nuotare): le trovate in «Per partecipare dovete», sulla scheda e nella bozza, dove il Consiglio di Pattuglia conferma di averle. Se la scheda non ne indica, il Maestro non le ha ancora definite.</li>
       <li>Per qualche corso serve un oggetto (per esempio una macchina fotografica): lo trovate in «Cosa mettere nello zaino», che elenca solo ciò che è specifico di quel corso. Senza quell'oggetto la pattuglia non può partecipare: se non l'avete, parlatene con il vostro Capo Reparto prima di scegliere. I telefoni sono ammessi, se servono per l'attività. Borraccia e cappellino non sono nell'elenco perché si portano sempre.</li>
-      <li>Per ogni corso si indica anche il livello della pattuglia, da 1 a 3, aiutandosi con tre domande in scala. Per i corsi Erranti potete dire anche che cosa vi servirebbe davvero al campo, per esempio accendere il fuoco quando piove. Il Capo Reparto li riporta quando la procedura ufficiale lo prevede.</li>
-      <li>Questa app serve a conoscere i corsi e a preparare la scelta. Dopo il CdP la scelta si comunica al Capo Reparto, che indica la preferenza nella procedura ufficiale.</li>
+      <li>Per ogni corso si indica anche il livello della pattuglia, da 1 a 3, aiutandosi con tre domande in scala. Per i corsi Erranti potete dire anche che cosa vi servirebbe davvero al campo, per esempio accendere il fuoco quando piove. Anche questo si scrive nell'App CN27.</li>
+      <li>Questa pagina serve a conoscere i corsi e a preparare la scelta. Dopo il Consiglio di Pattuglia il Capo Pattuglia copia le scelte nell'App CN27. Il Capo Reparto le controlla e le invia. Se qualcosa non va, le rimanda alla pattuglia.</li>
     </ul>
   </div>
   <div>
@@ -1958,7 +1958,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
   ],
   "regola": "Siate sinceri: un livello più basso non è peggio, il corso funziona meglio se parte da dove siete davvero. Decide il Consiglio di Pattuglia; se i pareri sono lontani, vale il livello della maggior parte della pattuglia.",
   "desiderataIntro": "Pensate al vostro ultimo campo: che cosa non ha funzionato? Scrivetelo con parole vostre, in una riga. I Capi Corso cercheranno di preparare la giornata partendo da lì. Se non vi viene in mente niente, lasciate in bianco.",
-  "reqIntro": "Vale per tutta la pattuglia, e il Capo Reparto lo conferma per tutti al momento dell'iscrizione. Se per qualcuno non è così, scegliete un altro corso.",
+  "reqIntro": "Vale per tutta la pattuglia, e il Capo Reparto lo conferma per tutti quando controlla le scelte. Se per qualcuno non è così, scegliete un altro corso.",
   "rimando": "Per questo corso la pattuglia indica il suo livello, da 1 a 3, e se vuole dice che cosa le servirebbe davvero. Si fa nella bozza, dove trovate anche le domande per decidere.",
   "rimandoSolo": "Per questo corso la pattuglia indica il suo livello, da 1 a 3. Si fa nella bozza, dove trovate anche le domande per decidere.",
   "come": "Rispondete alle tre domande in ordine, dalla più facile alla più difficile. Per ognuna dite «sì» solo se è vero per quasi tutta la pattuglia, non solo per i più bravi. Al primo «no» fermatevi: i «sì» che vengono dopo non contano. Poi contate i «sì»: nessuno o uno vuol dire livello 1, due livello 2, tre livello 3. È solo un aiuto: la scelta è vostra."
@@ -2367,7 +2367,7 @@ function renderBozza(){
   $("#cnt").textContent=n}
 
 function riepilogo(){
-  var L=["Bozza di pattuglia per le Avventure Tecniche · CN27","(non è un'iscrizione: le preferenze le indica il Capo Reparto)",""];
+  var L=["Bozza di pattuglia per le Avventure Tecniche · CN27","(non è un'iscrizione: le scelte si scrivono nell'App CN27)",""];
   CTX.forEach(function(k){L.push(k.toUpperCase());
     for(var i=0;i<3;i++){var id=state.bozza[k][i];L.push(" "+(i+1)+"ª preferenza: "+(id?by[id].n+" ("+by[id].s.join(", ")+")":"da decidere"));
       var cc=id?by[id]:null;

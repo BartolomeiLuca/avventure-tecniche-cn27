@@ -28,14 +28,14 @@ function corto(t,q){if(q>=1)return t;var n=Math.max(40,Math.floor(t.length*q));r
 /* segni che il carattere non ha: si scrivono a parole, perché un «almeno» che sparisce cambia il requisito */
 function segniAParole(t){
   function parola(p){return function(m,off){return (off?" ":"")+p+" "}}
-  return t.replace(/⩾/g,"≥").replace(/⩽/g,"≤")
+  return t.replace(/[⩾≧]/g,"≥").replace(/[⩽≦]/g,"≤")
     .replace(/(^|[^\d.,])([-−]?\d+(?:[.,]\d+)*)\s*≤\s*([^≤≥<>\d]+?)\s*≤\s*([-−]?\d+(?:[.,]\d+)*)/g,"$1$3 da $2 a $4")
     .replace(/\s*≥\s*/g,parola("almeno")).replace(/\s*≤\s*/g,parola("al massimo")).replace(/\s*≈\s*/g,parola("circa")).replace(/\s*≠\s*/g,parola("diverso da"))
     /* fra due numeri e un "per": 10 x 10 metri */
     .replace(/(\d)\s*[\u2716\u2715]\ufe0f?\s*(?=\d)/g,"$1\u00d7")
     /* un divieto disegnato, se sparisce, diventa il suo contrario; in fondo vale per cio che lo precede */
-    .replace(/([^\s,;:.])\s*(?:🚫|⛔|❌|🚷|🚳|🚭|📵|❎|✖|✗|✘)\ufe0f?(?=\s*(?:$|[,;.\n)]))/gu,"$1: NO")
-    .replace(/\s*(?:🚫|⛔|❌|🚷|🚳|🚭|📵|❎|✖|✗|✘)\ufe0f?\s*/gu,parola("NO:"))
+    .replace(/([^\s,;:.])\s*(?:🚫|⛔|🛑|❌|🚷|🚳|🚭|📵|❎|✖|✗|✘)\ufe0f?(?=\s*(?:$|[,;.\n)]))/gu,"$1: NO")
+    .replace(/\s*(?:🚫|⛔|🛑|❌|🚷|🚳|🚭|📵|❎|✖|✗|✘)\ufe0f?\s*/gu,parola("NO:"))
     .replace(/(\d)?([⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g,function(m,n,f){return (n?n+" ":"")+f.normalize("NFKD").replace("⁄","/")})
     .replace(/∞/g,"infinito").replace(/√/g,"radice di ").replace(/[−‐‑]/g,"-").replace(/[→⇒]/g,"»")}
 function senzaPunto(t){return t.replace(/[.\s]+$/,"")}
@@ -206,7 +206,7 @@ function foglioLegami(g){
   y=titCR(g,"Se avete meno di 90 minuti",x,y+4,w);
   y=g.testo("Qualche giorno prima, mandate ai ragazzi il link at27.it e chiedete a ognuno di scegliere a casa i tre corsi che gli piacciono e quello che non vorrebbe fare. In Reparto cominciate dal secondo momento dell’attività.",x,y,w,T,{i:I});
   y=titCR(g,"Dopo l’attività",x,y+4,w);
-  y=g.testo("Il Capo Pattuglia ha una settimana per ricopiare il passaporto nell’App CN27. Se non può usare l’app, fatelo insieme. Voi non dovete ricopiare niente: aprite l’app, controllate le scelte e le inviate. Se qualcosa non va, rimandatele alla pattuglia, che le corregge. I post-it rossi non vanno nell’app. Conservate i passaporti di carta: vi servono per il controllo e al ritorno dal campo.",x,y,w,T,{i:I});
+  y=g.testo("Il Capo Pattuglia ha una settimana per ricopiare il passaporto nell’App CN27. Se non può usare l’app, fatelo insieme. Voi non dovete ricopiare niente: aprite l’app, controllate le scelte e inviatele. Se qualcosa non va, rimandatele alla pattuglia, che le corregge. I post-it rossi non vanno nell’app. Conservate i passaporti di carta: vi servono per il controllo e al ritorno dal campo.",x,y,w,T,{i:I});
   return y}
 
 window.creaKit=function(D){

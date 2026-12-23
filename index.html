@@ -2442,7 +2442,8 @@ function kit(){
 $("#kit-btn").addEventListener("click",kit);
 function route(h){
   if(h==="impresa")h="missione"; /* il gioco si chiama Impresa; i vecchi link #missione funzionano ancora */
-  if(h==="kit"){show("home");try{history.replaceState(null,"","#kit")}catch(e){}$("#kit-btn").scrollIntoView({block:"center"});kit();return true}
+  if(h==="kit"){show("home");try{history.replaceState(null,"","#home")}catch(e){} /* cosi il tasto Indietro non lo scarica di nuovo */
+    $("#kit-btn").scrollIntoView({block:"center"});kit();return true}
   if(h.indexOf("corso-")===0){var id=mig(h.slice(6).toUpperCase());if(by[id]){goTo(id);return true}}
   if(["home","catalogo","percorsi","missione","bozza","info"].indexOf(h)>=0){show(h);return true}
   return false}

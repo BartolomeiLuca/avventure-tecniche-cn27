@@ -86,7 +86,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
       <button class="tab" role="tab" id="t-home" aria-selected="true" data-v="home">Home</button>
       <button class="tab" role="tab" id="t-catalogo" aria-selected="false" data-v="catalogo">Catalogo</button>
       <button class="tab" role="tab" id="t-percorsi" aria-selected="false" data-v="percorsi">Percorsi</button>
-      <button class="tab" role="tab" id="t-missione" aria-selected="false" data-v="missione">Missione</button>
+      <button class="tab" role="tab" id="t-missione" aria-selected="false" data-v="missione">Impresa</button>
       <button class="tab" role="tab" id="t-bozza" aria-selected="false" data-v="bozza">La nostra bozza <span class="n" id="cnt">0</span></button>
       <button class="tab" role="tab" id="t-info" aria-selected="false" data-v="info">Come funziona</button>
     </div>
@@ -95,7 +95,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 
 <main>
 <div class="notice" id="senza-maestri" role="status" hidden><p><strong>Attenzione.</strong> <span id="senza-maestri-t"></span> <button class="btn" id="senza-maestri-b" type="button">Riprovate</button></p></div>
-<div class="notice" id="demo-note"><details><summary><strong>Versione dimostrativa:</strong> testi di esempio e collegamenti da validare con i Maestri. <u>Dettagli</u></summary><p style="margin-top:8px">Elenco corsi, specialità e prove di Progressione Orizzontale arrivano dai documenti ufficiali. Le descrizioni di giornata, gli output e l'impegno fisico sono testi di esempio da sostituire con le schede dei Maestri delle Tecniche. Le frasi di presentazione sotto il nome dei corsi sono proposte da validare con i Maestri. Le schede con testi di esempio sono segnate. I collegamenti fra corsi, i percorsi e la Missione di Pattuglia sono proposte di lavoro da validare con i Maestri.</p></details></div>
+<div class="notice" id="demo-note"><details><summary><strong>Versione dimostrativa:</strong> testi di esempio e collegamenti da validare con i Maestri. <u>Dettagli</u></summary><p style="margin-top:8px">Elenco corsi, specialità e prove di Progressione Orizzontale arrivano dai documenti ufficiali. Le descrizioni di giornata, gli output e l'impegno fisico sono testi di esempio da sostituire con le schede dei Maestri delle Tecniche. Le frasi di presentazione sotto il nome dei corsi sono proposte da validare con i Maestri. Le schede con testi di esempio sono segnate. I collegamenti fra corsi, i percorsi e l'Impresa di Pattuglia sono proposte di lavoro da validare con i Maestri.</p></details></div>
 
 <section id="v-home">
 <style>
@@ -124,7 +124,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 </style>
 <div class="hero">
   <h2>Tre giorni, tre contesti, tre corsi da scegliere insieme.</h2>
-  <div class="actions" style="margin:0 0 14px"><button class="btn pri" id="go-cat" type="button">Sfoglia i 24 corsi</button><button class="btn" id="go-perc" type="button">Vedi i 14 percorsi</button><button class="btn" id="go-mis2" type="button">Giocate la Missione</button></div>
+  <div class="actions" style="margin:0 0 14px"><button class="btn pri" id="go-cat" type="button">Sfoglia i 24 corsi</button><button class="btn" id="go-perc" type="button">Vedi i 14 percorsi</button><button class="btn" id="go-mis2" type="button">Giocate l'Impresa</button></div>
   <p>Al Campo Nazionale ogni pattuglia vive tre Avventure Tecniche: una al Crocevia, una all'Avamposto e una con gli Erranti. Qui trovate i 24 corsi, cosa si impara e come i corsi si legano tra loro. Se ne parla in Consiglio di Pattuglia, poi la scelta va al Capo Reparto.</p>
 </div>
 <div class="ctxcards" id="ctxcards"></div>
@@ -220,7 +220,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .pq b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 </style>
 <p class="intro">Ogni pattuglia fa tre corsi in tre giorni diversi, uno per contesto. Questi percorsi mostrano come tre corsi possono tenersi insieme attraverso la stessa specialità, la stessa area PEG o lo stesso filo. Ogni corso compare in almeno un percorso. Sono proposte di lavoro da validare con i Maestri delle Tecniche, non itinerari obbligati: la combinazione dipende anche dai giorni assegnati dai Responsabili di Area. Se un corso è troppo richiesto, un percorso vi aiuta a trovare un'alternativa che abbia senso con gli altri due.</p>
-<div class="notice" style="margin-bottom:14px"><p><strong>Non sapete da dove partire?</strong> Giocate la Missione di Pattuglia: sei prove, un minuto l'una, e trovate i corsi più adatti a voi. <button class="btn pri" id="go-mis" type="button" style="margin-left:6px">Giocate la Missione</button></p></div>
+<div class="notice" style="margin-bottom:14px"><p><strong>Non sapete da dove partire?</strong> Giocate l'Impresa di Pattuglia: sei prove, un minuto l'una, e trovate i corsi più adatti a voi. <button class="btn pri" id="go-mis" type="button" style="margin-left:6px">Giocate l'Impresa</button></p></div>
 <div class="frow" id="p-filter" style="margin-bottom:12px"></div>
 <p class="count" id="p-count"></p>
 <div class="paths" id="paths"></div>
@@ -1683,7 +1683,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
   }
  },
  "missione": {
-  "nota": "MODIFICA QUI. Profili, domande e pesi della Missione di Pattuglia sono una proposta di lavoro nostra, da validare. Ogni risposta assegna punti alle etichette (w); con «tema» assegna due punti anche ai corsi elencati. Le etichette dei corsi sono nel blocco tag: sono di esempio finché non arrivano quelle scelte dal Maestro. fis = impegno fisico desiderato (1 basso, 2 medio, 3 alto).",
+  "nota": "MODIFICA QUI. Profili, domande e pesi dell'Impresa di Pattuglia sono una proposta di lavoro nostra, da validare. Ogni risposta assegna punti alle etichette (w); con «tema» assegna due punti anche ai corsi elencati. Le etichette dei corsi sono nel blocco tag: sono di esempio finché non arrivano quelle scelte dal Maestro. fis = impegno fisico desiderato (1 basso, 2 medio, 3 alto).",
   "profili": {
    "COS": "costruttori",
    "RAC": "voci del campo",
@@ -2268,7 +2268,7 @@ function renderMis(){
   var B=$("#mis-box");B.textContent="";var M=D.missione,n=M.domande.length;
   function pips(cur){var w=el("div","pips");w.setAttribute("role","img");w.setAttribute("aria-label","Prova "+(cur+1)+" di "+n);for(var i=0;i<n;i++)w.appendChild(el("span","pip"+(i<cur?" on":(i===cur?" cur":""))));return w}
   if(MIS.i<0){
-    B.appendChild(el("p","mis-k","Missione di Pattuglia"));
+    B.appendChild(el("p","mis-k","Impresa di Pattuglia"));
     B.appendChild(el("h2",null,"Sei prove per trovare i corsi che fanno per voi."));
     B.appendChild(el("p",null,"Rispondete insieme, tutti con lo stesso telefono. Se la pattuglia è divisa, scegliete fino a due risposte. Alla fine trovate tre corsi per contesto, in ordine di preferenza, da portare in Consiglio di Pattuglia."));
     B.appendChild(el("p","flag","È un gioco per far partire la discussione: non decide al posto vostro. Domande e punteggi sono una proposta di lavoro."));
@@ -2294,7 +2294,7 @@ function renderMis(){
     row.appendChild(back);row.appendChild(el("span","grow"));row.appendChild(nx);B.appendChild(row);
     B.appendChild(el("p","hint","Una o due risposte per prova."));return}
   var R=misResult();
-  B.appendChild(el("p","mis-k","Missione compiuta"));
+  B.appendChild(el("p","mis-k","Impresa compiuta"));
   B.appendChild(el("h2","res-title","Siete "+R.p1+" e "+R.p2+"."));
   B.appendChild(el("p",null,"Ecco tre corsi per contesto, in ordine di preferenza. Aprite le schede e discutetene in Consiglio di Pattuglia."));
   CTX.forEach(function(k){
@@ -2312,7 +2312,7 @@ function renderMis(){
   var row2=el("div","mis-row");
   var tb=el("button","btn pri","Porta le preferenze nella bozza");tb.type="button";
   tb.addEventListener("click",function(){if(!sicuri("Nella bozza ci sono già dei corsi. Se portate queste preferenze, prendono il loro posto. Continuate?"))return;CTX.forEach(function(k){state.bozza[k]=R.picks[k].map(function(c){return c.id})});save();renderAll();show("bozza");toast("Preferenze portate nella bozza.")});
-  var rf=el("button","btn","Rifate la missione");rf.type="button";rf.addEventListener("click",function(){MIS={i:0,ans:[]};renderMis();window.scrollTo(0,0)});
+  var rf=el("button","btn","Rifate l'impresa");rf.type="button";rf.addEventListener("click",function(){MIS={i:0,ans:[]};renderMis();window.scrollTo(0,0)});
   row2.appendChild(tb);row2.appendChild(rf);B.appendChild(row2)}
 
 /* bozza */
@@ -2399,7 +2399,7 @@ function show(v){
   ["home","catalogo","percorsi","missione","bozza","info"].forEach(function(k){$("#v-"+k).hidden=k!==v;$("#t-"+k).setAttribute("aria-selected",k===v?"true":"false")});
   $("#top").classList.toggle("dentro",v!=="home");
   $("#demo-note").hidden=(v==="bozza"||v==="info"||v==="missione");window.scrollTo(0,0);
-  try{history.replaceState(null,"","#"+v)}catch(e){}}
+  try{history.replaceState(null,"","#"+(v==="missione"?"impresa":v))}catch(e){}}
 $("#tabs").addEventListener("click",function(ev){var b=ev.target.closest(".tab");if(b)show(b.dataset.v)});
 window.addEventListener("hashchange",function(){route(location.hash.slice(1))});
 
@@ -2434,6 +2434,7 @@ function kit(){
   .then(function(){kitInCorso=false;b.disabled=false})}
 $("#kit-btn").addEventListener("click",kit);
 function route(h){
+  if(h==="impresa")h="missione"; /* il gioco si chiama Impresa; i vecchi link #missione funzionano ancora */
   if(h==="kit"){show("home");try{history.replaceState(null,"","#kit")}catch(e){}$("#kit-btn").scrollIntoView({block:"center"});kit();return true}
   if(h.indexOf("corso-")===0){var id=mig(h.slice(6).toUpperCase());if(by[id]){goTo(id);return true}}
   if(["home","catalogo","percorsi","missione","bozza","info"].indexOf(h)>=0){show(h);return true}

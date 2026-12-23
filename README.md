@@ -16,8 +16,8 @@ Tutti i dati stanno nel blocco `<script type="application/json" id="dati">` in `
 - `spec`: tipo (verde o gialla) e area PEG di ogni specialità.
 - `legami`: i collegamenti tra corsi di contesti diversi, con etichetta, motivo e domanda per il CdP. Sono proposte da validare con i Maestri.
 - `percorsi`: i 14 percorsi suggeriti (nome, filo, tre id di corsi, una domanda per il CdP). Ogni corso deve comparire in almeno un percorso e ogni percorso ha un corso per contesto.
-- `tag`: le etichette (acqua, fuoco, costruire, cura, racconto, natura, squadra, fatica, impegno, scoperta) con cui ogni corso entra nella Missione di Pattuglia.
-- `missione`: profili, domande e risposte della Missione di Pattuglia. Ogni risposta assegna punti alle etichette; `fis` indica l'impegno fisico desiderato (1 basso, 2 medio, 3 alto). Domande e punteggi sono una proposta di lavoro da validare.
+- `tag`: le etichette (acqua, fuoco, costruire, cura, racconto, natura, squadra, fatica, impegno, scoperta) con cui ogni corso entra nell'Impresa di Pattuglia.
+- `missione`: profili, domande e risposte dell'Impresa di Pattuglia. Ogni risposta assegna punti alle etichette; `fis` indica l'impegno fisico desiderato (1 basso, 2 medio, 3 alto). Domande e punteggi sono una proposta di lavoro da validare.
 
 Quando i contenuti sono definitivi, togliere il riquadro "Versione dimostrativa" (elemento con id `demo-note`).
 
@@ -29,7 +29,7 @@ Quando i contenuti sono definitivi, togliere il riquadro "Versione dimostrativa"
 
 GitHub Pages: Settings, Pages, Source "Deploy from a branch", branch `main`, cartella `/ (root)`.
 
-Link diretti: `#home`, `#catalogo`, `#percorsi`, `#missione`, `#bozza`, `#info` e `#corso-AV4` per aprire una scheda (id dei corsi, gli stessi della guida dei Maestri: ER1-ER8 Erranti, AV1-AV8 Avamposto, CR1-CR8 Crocevia; i vecchi E/A/C1-8 vengono ancora riconosciuti).
+Link diretti: `#home`, `#catalogo`, `#percorsi`, `#impresa` (anche `#missione`), `#bozza`, `#info` e `#corso-AV4` per aprire una scheda (id dei corsi, gli stessi della guida dei Maestri: ER1-ER8 Erranti, AV1-AV8 Avamposto, CR1-CR8 Crocevia; i vecchi E/A/C1-8 vengono ancora riconosciuti).
 
 
 ## Collegamento con at27.it (Maestri)
@@ -38,7 +38,7 @@ Il catalogo legge, all'apertura, la funzione `catalogo_pubblico()` del progetto 
 
 **Sempre, per tutti i 24 corsi:** `principale`, cioè la specialità principale (`corsi.specialita[1]`, decisa dai Responsabili AT). Se nel database cambia, il catalogo la segue e toglie la prova locale, che apparteneva alla vecchia principale.
 
-**Solo per i corsi con scheda `approvata`:** `specialita_collegate` (max 2, solo tra le `specialita_suggerite` del corso, mai la principale), `domande_livello` (3 testi, 8-220 caratteri), `cosa`, `output`, `fisico` (Basso/Medio/Alto), `capacita` (righe; «Nessuna» = nessun requisito), `portate` (righe; «Niente» = nessun oggetto, nel catalogo diventa `porta`), `etichette` (max 3, in ordine: la prima pesa 2, le altre 1 nelle etichette della Missione), `prova_n` (1-3) e `prova` (testo esatto del PO, preso da `prove_po` per la principale; la prova libera 4 non passa).
+**Solo per i corsi con scheda `approvata`:** `specialita_collegate` (max 2, solo tra le `specialita_suggerite` del corso, mai la principale), `domande_livello` (3 testi, 8-220 caratteri), `cosa`, `output`, `fisico` (Basso/Medio/Alto), `capacita` (righe; «Nessuna» = nessun requisito), `portate` (righe; «Niente» = nessun oggetto, nel catalogo diventa `porta`), `etichette` (max 3, in ordine: la prima pesa 2, le altre 1 nelle etichette dell'Impresa), `prova_n` (1-3) e `prova` (testo esatto del PO, preso da `prove_po` per la principale; la prova libera 4 non passa).
 
 - Chiavi nella scheda (`schede.dati`): `specialita_collegate`, `domande_livello`, `cosa`, `output`, `fisico`, `capacita`, `etichette`, `prova_n`.
 - La principale è unica fonte nel database. Un corso con `principale_candidate` valorizzato (oggi CR2 e CR5) è «da confermare con il Maestro»: sceglie una volta tra le candidate (`corso_scegli_principale`), poi si blocca. Altrimenti la cambiano solo i Responsabili (`corso_imposta_principale`). Quando cambia, nella scheda si azzerano `prova_n`, `prova`, `po_*` e la nuova principale esce dalle secondarie.
@@ -46,5 +46,5 @@ Il catalogo legge, all'apertura, la funzione `catalogo_pubblico()` del progetto 
 - Le domande dei Maestri sostituiscono le nostre solo nei corsi che hanno `livello:true`; la scala è attiva su tutti i corsi.
 - Regola di unicità: non deve essere unica la specialità, ma la coppia (specialità principale, prova) tra corsi di contesti diversi, perché una pattuglia fa un corso per contesto. at27.it avvisa i Responsabili, non blocca.
 - Le prove locali (`pn`) sono i testi esatti del PO. Finché il Maestro non sceglie, la scelta è una proposta e il catalogo lo dice.
-- Legami tra corsi: scritti a mano (peso 3) > stessa specialità principale o collegata di una scheda (2,1-2,3, la prima collegata pesa più della seconda) > etichette della Missione (2,15) > specialità collegata in comune ma non principale (1,5) > stessa area. I legami scritti a mano restano un livello editoriale: li scriviamo noi, i Maestri no.
+- Legami tra corsi: scritti a mano (peso 3) > stessa specialità principale o collegata di una scheda (2,1-2,3, la prima collegata pesa più della seconda) > etichette dell'Impresa (2,15) > specialità collegata in comune ma non principale (1,5) > stessa area. I legami scritti a mano restano un livello editoriale: li scriviamo noi, i Maestri no.
 - La chiave nel file è quella pubblicabile (`sb_publishable_...`): è pensata per stare nel browser e non apre altro che questa funzione.

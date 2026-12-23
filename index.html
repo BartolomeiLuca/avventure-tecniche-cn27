@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catalogo Avventure Tecniche</title>
+<meta name="description" content="24 corsi in tre contesti per le pattuglie del Campo Nazionale CNGEI 2027: guardateli, collegateli tra loro e preparate le vostre preferenze.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://at27.it/">
+<meta property="og:title" content="Catalogo delle Avventure Tecniche · CN27">
+<meta property="og:description" content="24 corsi in tre contesti per le pattuglie del Campo Nazionale CNGEI 2027: guardateli, collegateli tra loro e preparate le vostre preferenze.">
+<meta property="og:image" content="https://at27.it/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Catalogo consultabile dei 24 corsi delle Avventure Tecniche del Campo Nazionale CNGEI 2027, divisi nei tre contesti Crocevia, Avamposto ed Erranti. Si filtra per contesto, area PEG e tipo di specialità, si leggono le schede, si compone una bozza di preferenze da portare al Capo Reparto. Non è uno strumento di iscrizione. Stile: scheda tecnica con colori delle aree PEG.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,11 +59,22 @@ h1{font-family:var(--font-d);font-weight:800;font-size:clamp(24px,6.5vw,36px);li
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .tab .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-size:12px;line-height:20px;text-align:center}
 main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+@media (max-width:699px){
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;overflow:visible;margin:0 -8px;padding:0}
+  .tab{padding:8px 2px;font-size:14px;white-space:normal;line-height:1.2}
+  .top.dentro .top-in{padding-top:10px}.top.dentro h1{font-size:18px;margin:0 0 4px}
+}
+.top.dentro .kicker,.top.dentro .lede{display:none}
+.filtri{margin-bottom:16px}.filtri>summary{cursor:pointer;font-weight:600;min-height:40px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:0 16px;margin:10px 0}
+.filtri>summary::after{content:"▾"}.filtri[open]>summary::after{content:"▴"}
+.filtri .filters{margin:0}
+.etic{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.etic li{border:1.5px solid currentColor;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600}
 .notice summary{cursor:pointer}
 .notice{border-left:4px solid var(--accent);background:var(--surface);padding:10px 14px;margin:0 0 18px;border-radius:0 8px 8px 0;max-width:80ch}
 .notice p{margin:0}
 </style>
-<header class="top">
+<header class="top" id="top">
   <div class="top-in">
     <p class="kicker">Campo Nazionale 2027 · Branca E</p>
     <h1>Catalogo delle Avventure Tecniche</h1>
@@ -108,7 +129,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
   <li><b>Seguite i collegamenti</b>Ogni corso suggerisce con quali altri si lega bene, con una domanda per il vostro Consiglio di Pattuglia.</li>
   <li><b>Preparate la bozza</b>Tre corsi per contesto, in ordine di preferenza. Poi la portate al vostro Capo Reparto.</li>
 </ol>
-<div class="kit"><div><h3>Per i Capi Reparto: il kit da stampare</h3><p>Il foglio con l'attività di 90 minuti, le 24 carte dei corsi e i passaporti di pattuglia. Otto pagine A4, solo fronte. Di passaporti ce ne sono due per foglio: con quattro pattuglie stampate l'ultima pagina due volte.</p><p class="hint">Il PDF si crea adesso, con i testi del catalogo di oggi. Scaricatelo poco prima di stampare.</p><p id="kit-msg" role="status" aria-live="polite"></p></div><button class="btn pri" id="kit-btn" type="button">Scarica il kit (PDF)</button></div>
+<div class="kit"><div><h3>Per i Capi Reparto: il kit da stampare</h3><p>Due fogli per voi, con l'attività di 90 minuti e i modi per collegare i corsi, le 24 carte dei corsi e i passaporti di pattuglia. Nove pagine A4, solo fronte. Di passaporti ce ne sono due per foglio: con quattro pattuglie stampate l'ultima pagina due volte.</p><p class="hint">Il PDF si crea adesso, con i testi del catalogo di oggi. Scaricatelo poco prima di stampare.</p><p id="kit-msg" role="status" aria-live="polite"></p></div><button class="btn pri" id="kit-btn" type="button">Scarica il kit (PDF)</button></div>
 <p class="sitefoot">Campo Nazionale CNGEI 2027, Branca Esploratori. Questa pagina è uno strumento di consultazione: non iscrive nessuna pattuglia. Le preferenze le indica il Capo Reparto.</p>
 </section>
 
@@ -168,12 +189,12 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .btn,.chip,.tab{min-height:40px}
 .empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
 </style>
-<div class="filters">
-  <input class="search" id="q" type="search" placeholder="Cerca un corso o una specialità" aria-label="Cerca un corso o una specialità">
+<input class="search" id="q" type="search" placeholder="Cerca un corso o una specialità" aria-label="Cerca un corso o una specialità">
+<details class="filtri" id="filtri"><summary id="filtri-t">Filtri</summary><div class="filters">
   <div class="frow" id="f-ctx"><span class="flabel">Contesto</span></div>
   <div class="frow" id="f-area"><span class="flabel">Area PEG</span></div>
   <div class="frow" id="f-tipo"><span class="flabel">Specialità</span></div>
-</div>
+</div></details>
 <p class="count" id="count" aria-live="polite"></p>
 <div class="grid" id="grid"></div>
 </section>
@@ -194,7 +215,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 .pq{margin:0;border-left:3px solid var(--accent);padding:2px 0 2px 10px;font-size:14px}
 .pq b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 </style>
-<p class="intro">Ogni pattuglia fa tre corsi in tre giorni diversi, uno per contesto. Questi percorsi mostrano come tre corsi possono tenersi insieme attraverso la stessa specialità, la stessa area PEG o lo stesso filo. Ogni corso compare in almeno un percorso. Sono proposte di lavoro da validare con i Maestri delle Tecniche, non itinerari obbligati: la combinazione dipende anche dai giorni assegnati dai Responsabili di Area. I corsi sono a numero chiuso: se uno è troppo richiesto, i percorsi suggeriti servono come alternativa, e le scelte successive, coerenti con la prima, hanno più probabilità di diventare una buona assegnazione.</p>
+<p class="intro">Ogni pattuglia fa tre corsi in tre giorni diversi, uno per contesto. Questi percorsi mostrano come tre corsi possono tenersi insieme attraverso la stessa specialità, la stessa area PEG o lo stesso filo. Ogni corso compare in almeno un percorso. Sono proposte di lavoro da validare con i Maestri delle Tecniche, non itinerari obbligati: la combinazione dipende anche dai giorni assegnati dai Responsabili di Area. Se un corso è troppo richiesto, un percorso vi aiuta a trovare un'alternativa che abbia senso con gli altri due.</p>
 <div class="notice" style="margin-bottom:14px"><p><strong>Non sapete da dove partire?</strong> Giocate la Missione di Pattuglia: sei prove, un minuto l'una, e trovate i corsi più adatti a voi. <button class="btn pri" id="go-mis" type="button" style="margin-left:6px">Giocate la Missione</button></p></div>
 <div class="frow" id="p-filter" style="margin-bottom:12px"></div>
 <p class="count" id="p-count"></p>
@@ -337,7 +358,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
       <li>L'accesso ai corsi è a numero chiuso: i giorni e le istanze li assegnano i Responsabili di Area. Cercheremo di accontentare le scelte di tutte le pattuglie: se un corso piace a molti, apriremo più gruppi per farci stare più gente. Se non fosse possibile, guarderemo anche le altre vostre preferenze. L'ordine o la data di invio non danno nessuna priorità.</li>
       <li>La scelta è del Consiglio di Pattuglia, e vanno coperti gli interessi di tutte le annate. Il Consiglio di Reparto serve a condividere le scelte delle pattuglie.</li>
       <li>Alcuni corsi richiedono capacità precise (per esempio saper nuotare): le trovate in «Per partecipare dovete», sulla scheda e nella bozza, dove il Consiglio di Pattuglia conferma di averle. Se la scheda non ne indica, il Maestro non le ha ancora definite.</li>
-      <li>Per qualche corso serve un oggetto (per esempio una macchina fotografica): lo trovate in «Cosa mettere nello zaino», che elenca solo ciò che è specifico di quel corso. Borraccia e cappellino valgono sempre. Senza, la pattuglia non può partecipare: se non l'avete, parlatene con il vostro Capo Reparto prima di scegliere. I telefoni sono ammessi, se servono per l'attività.</li>
+      <li>Per qualche corso serve un oggetto (per esempio una macchina fotografica): lo trovate in «Cosa mettere nello zaino», che elenca solo ciò che è specifico di quel corso. Senza quell'oggetto la pattuglia non può partecipare: se non l'avete, parlatene con il vostro Capo Reparto prima di scegliere. I telefoni sono ammessi, se servono per l'attività. Borraccia e cappellino non sono nell'elenco perché si portano sempre.</li>
       <li>Per ogni corso si indica anche il livello della pattuglia, da 1 a 3, aiutandosi con tre domande in scala. Per gli Erranti si possono segnalare anche fino a due temi di cui avete bisogno. Il Capo Reparto li riporta quando la procedura ufficiale lo prevede.</li>
       <li>Questa app serve a conoscere i corsi e a preparare la scelta. Dopo il CdP la scelta si comunica al Capo Reparto, che indica la preferenza nella procedura ufficiale.</li>
     </ul>
@@ -769,7 +790,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    ],
    "prova": "Utilizzare almeno tre diverse piante officinali per confezionare preparati (infusi, unguenti, ecc.), specificandone le proprietà benefiche. Dimostrare di saper praticare almeno una delle discipline del benessere.",
    "cosa": "Un campo è lungo e stancante. Qui imparate a stare bene: piante, ritmi, piccole abitudini e un patto di pattuglia scritto da voi.",
-   "output": "Un patto di pattuglia sul benessere, scritto da loro.",
+   "output": "Un patto di pattuglia sul benessere, scritto da voi.",
    "fisico": "Basso",
    "demo": true,
    "livello": true,
@@ -973,7 +994,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    ],
    "prova": "Progettare e realizzare un oggetto utile per la vita di ptg/eqp e/o reparto o per un'attività di autofinanziamento.",
    "cosa": "Si lavora il metallo e si finisce con un oggetto vero, fatto dalle vostre mani: dalla scelta del materiale alla finitura, in sicurezza.",
-   "output": "Un oggetto per la pattuglia, realizzato dalle loro mani.",
+   "output": "Un oggetto per la pattuglia, fatto con le vostre mani.",
    "fisico": "Medio",
    "demo": true,
    "pn": 3,
@@ -1128,7 +1149,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    ],
    "prova": "Conoscere l'attrezzatura personale utile per compiere in sicurezza un percorso (a piedi, in bicicletta, in natante o con altri mezzi). Conoscere i pericoli e le difficoltà che si possono incontrare nella sua realizzazione.",
    "cosa": "Discesa di un fiume con una guida esperta. L'equipaggio è la vostra pattuglia: si rema insieme o non si va avanti.",
-   "output": "Una breve restituzione sul lavoro di equipaggio.",
+   "output": "I comandi e i ruoli dell'equipaggio, da insegnare al Reparto.",
    "fisico": "Alto",
    "demo": true,
    "req": [
@@ -1596,136 +1617,146 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
  "tag": {
   "ER1": {
    "RAC": 2,
-   "SQU": 1
+   "GUI": 1,
+   "SFI": 1
   },
   "ER2": {
    "CUR": 2,
-   "SQU": 1
+   "POC": 1,
+   "RAC": 1
   },
   "ER3": {
-   "FUO": 2,
-   "SFI": 1
+   "POC": 2,
+   "SFI": 1,
+   "CUR": 1
   },
   "ER4": {
-   "COS": 1,
-   "SQU": 2,
-   "NAT": 1
+   "COS": 2,
+   "CUR": 1,
+   "UTI": 1
   },
   "ER5": {
    "COS": 2,
-   "SQU": 1
+   "UTI": 1,
+   "SFI": 1
   },
   "ER6": {
    "CUR": 2,
-   "NAT": 1
+   "ESP": 1,
+   "GUI": 1
   },
   "ER7": {
-   "NAT": 2,
-   "SFI": 1,
-   "FUO": 1
+   "POC": 2,
+   "COS": 1,
+   "ESP": 1
   },
   "ER8": {
-   "CIV": 2,
-   "NAT": 1
+   "UTI": 2,
+   "ESP": 1,
+   "CUR": 1
   },
   "AV1": {
    "COS": 2,
    "SFI": 1,
-   "SQU": 1
+   "GUI": 1
   },
   "AV2": {
-   "CIV": 2,
-   "ESP": 1,
-   "RAC": 1
+   "UTI": 2,
+   "RAC": 1,
+   "GUI": 1
   },
   "AV3": {
    "RAC": 2,
-   "ESP": 1
+   "COS": 1,
+   "GUI": 1
   },
   "AV4": {
    "CUR": 2,
-   "SQU": 1
+   "POC": 1,
+   "SFI": 1
   },
   "AV5": {
-   "FUO": 2,
-   "COS": 1
+   "POC": 2,
+   "SFI": 1,
+   "ESP": 1
   },
   "AV6": {
    "CUR": 2,
-   "SQU": 1
+   "UTI": 1,
+   "RAC": 1
   },
   "AV7": {
    "COS": 2,
-   "RAC": 1
+   "UTI": 1,
+   "SFI": 1
   },
   "AV8": {
-   "SQU": 2,
-   "SFI": 1
+   "GUI": 2,
+   "SFI": 1,
+   "UTI": 1
   },
   "CR1": {
-   "NAT": 2,
-   "ESP": 2,
-   "SFI": 1
-  },
-  "CR2": {
    "ESP": 2,
    "RAC": 1,
-   "CIV": 1
+   "POC": 1
+  },
+  "CR2": {
+   "RAC": 2,
+   "GUI": 1,
+   "ESP": 1
   },
   "CR3": {
-   "ACQ": 2,
+   "SFI": 2,
    "ESP": 1,
-   "SQU": 1
+   "RAC": 1
   },
   "CR4": {
-   "ACQ": 2,
-   "SFI": 1,
-   "SQU": 1
+   "SFI": 2,
+   "CUR": 1,
+   "GUI": 1
   },
   "CR5": {
    "ESP": 2,
-   "SFI": 2
+   "SFI": 1,
+   "POC": 1
   },
   "CR6": {
-   "ACQ": 2,
    "SFI": 2,
-   "SQU": 1
+   "GUI": 1,
+   "ESP": 1
   },
   "CR7": {
-   "CIV": 2,
+   "UTI": 2,
    "CUR": 1,
-   "SQU": 1
+   "RAC": 1
   },
   "CR8": {
    "COS": 2,
-   "ACQ": 1
+   "POC": 1,
+   "UTI": 1
   }
  },
  "missione": {
-  "nota": "MODIFICA QUI. Profili, domande e pesi della Missione di Pattuglia sono una proposta di lavoro nostra, da validare. Ogni risposta assegna punti alle etichette; ogni corso ha le sue etichette nel blocco tag. fis = impegno fisico desiderato (1 basso, 2 medio, 3 alto).",
+  "nota": "MODIFICA QUI. Profili, domande e pesi della Missione di Pattuglia sono una proposta di lavoro nostra, da validare. Ogni risposta assegna punti alle etichette (w); con «tema» assegna due punti anche ai corsi elencati. Le etichette dei corsi sono nel blocco tag: sono di esempio finché non arrivano quelle scelte dal Maestro. fis = impegno fisico desiderato (1 basso, 2 medio, 3 alto).",
   "profili": {
-   "ACQ": "gente d'acqua",
-   "FUO": "custodi del fuoco",
    "COS": "costruttori",
-   "CUR": "gente di cura",
    "RAC": "voci del campo",
-   "NAT": "esploratori di bosco",
-   "SQU": "squadra vera",
+   "CUR": "gente di cura",
+   "ESP": "cercatori",
    "SFI": "cuori forti",
-   "CIV": "cittadini del campo",
-   "ESP": "cercatori"
+   "POC": "gente che si arrangia",
+   "GUI": "guide di squadra",
+   "UTI": "cittadini del campo"
   },
   "perche": {
-   "ACQ": "acqua",
-   "FUO": "fuoco",
-   "COS": "costruire",
-   "CUR": "cura",
-   "RAC": "racconto",
-   "NAT": "natura",
-   "SQU": "squadra",
-   "SFI": "fatica",
-   "CIV": "impegno per gli altri",
-   "ESP": "scoperta"
+   "COS": "Costruire",
+   "RAC": "Raccontare",
+   "CUR": "Prendersi cura",
+   "ESP": "Esplorare",
+   "SFI": "Mettersi alla prova",
+   "POC": "Cavarsela con poco",
+   "GUI": "Guidare gli altri",
+   "UTI": "Fare qualcosa di utile"
   },
   "domande": [
    {
@@ -1755,7 +1786,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
      {
       "t": "Qualcosa di utile lasciato a chi viene dopo.",
       "w": {
-       "CIV": 2,
+       "UTI": 2,
        "CUR": 1
       }
      }
@@ -1768,29 +1799,36 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
      {
       "t": "Rinforza le tende e sistema il campo.",
       "w": {
-       "COS": 1,
-       "SQU": 2
+       "COS": 2,
+       "CUR": 1
       }
      },
      {
       "t": "Accende il fuoco e cucina per tutti.",
       "w": {
-       "FUO": 2,
+       "POC": 2,
        "CUR": 1
-      }
+      },
+      "tema": "fuoco e cucina",
+      "corsi": [
+       "ER2",
+       "ER3",
+       "AV5",
+       "AV6"
+      ]
      },
      {
       "t": "Inventa un gioco per tenere alto il morale.",
       "w": {
-       "RAC": 1,
-       "SQU": 2
+       "GUI": 2,
+       "RAC": 1
       }
      },
      {
       "t": "Si assicura che nessuno stia male.",
       "w": {
        "CUR": 2,
-       "SQU": 1
+       "UTI": 1
       }
      }
     ]
@@ -1802,30 +1840,46 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
      {
       "t": "Sull'acqua: fiume, lago o mare.",
       "w": {
-       "ACQ": 3
-      }
+       "SFI": 1,
+       "ESP": 1
+      },
+      "tema": "acqua",
+      "corsi": [
+       "CR3",
+       "CR4",
+       "CR6",
+       "CR8"
+      ]
      },
      {
       "t": "Nel bosco o in una grotta.",
       "w": {
-       "NAT": 2,
-       "ESP": 1,
-       "SFI": 1
-      }
+       "ESP": 2,
+       "POC": 1
+      },
+      "tema": "natura",
+      "corsi": [
+       "CR1",
+       "CR5",
+       "ER7"
+      ]
      },
      {
       "t": "In un borgo, ad ascoltare cosa racconta.",
       "w": {
-       "ESP": 2,
-       "RAC": 1,
-       "CIV": 1
-      }
+       "RAC": 2,
+       "ESP": 1
+      },
+      "tema": "storie del posto",
+      "corsi": [
+       "CR2"
+      ]
      },
      {
       "t": "Nel nostro campo, a costruire.",
       "w": {
        "COS": 2,
-       "SQU": 1
+       "UTI": 1
       }
      }
     ]
@@ -1837,7 +1891,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
      {
       "t": "Fare squadra.",
       "w": {
-       "SQU": 2
+       "GUI": 2
       }
      },
      {
@@ -1849,7 +1903,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
      {
       "t": "Inventare idee nuove.",
       "w": {
-       "RAC": 2
+       "RAC": 1,
+       "COS": 1
       }
      },
      {
@@ -1867,15 +1922,20 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
      {
       "t": "Lo spreco e l'inquinamento.",
       "w": {
-       "CIV": 2,
-       "NAT": 1
-      }
+       "UTI": 2,
+       "POC": 1
+      },
+      "tema": "ambiente",
+      "corsi": [
+       "ER8",
+       "AV2"
+      ]
      },
      {
       "t": "Chi resta solo e indietro.",
       "w": {
        "CUR": 2,
-       "CIV": 1
+       "GUI": 1
       }
      },
      {
@@ -1887,8 +1947,8 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
      {
       "t": "Chi dice «tanto non cambia niente».",
       "w": {
-       "CIV": 2,
-       "RAC": 1
+       "UTI": 2,
+       "GUI": 1
       }
      }
     ]
@@ -1899,7 +1959,9 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
     "r": [
      {
       "t": "Tanta: più è dura, meglio è.",
-      "w": {},
+      "w": {
+       "SFI": 1
+      },
       "fis": 3
      },
      {
@@ -1920,7 +1982,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
      {
       "t": "Dipende da chi c'è: decidiamo insieme.",
       "w": {
-       "SQU": 1
+       "GUI": 1
       },
       "fis": 2
      }
@@ -2035,11 +2097,14 @@ function match(c){
 function inBozza(id){var c=by[id];return state.bozza[c.ctx].indexOf(id)>=0}
 
 function nomiAree(c){return areeCorso(c).map(function(a){return D.aree[a].n})}
+function etichette(c){return Object.keys(D.tag[c.id]||{}).map(function(t){return D.missione.perche[t]}).filter(Boolean)}
+function elencoEtichette(c){var u=el("ul","etic");u.setAttribute("aria-label","Etichette del corso");u.style.color=kcol(c.ctx,"-x");etichette(c).forEach(function(t){u.appendChild(el("li",null,t))});return u}
 var CUR={};(D.legami||[]).forEach(function(x){CUR[x.a+"|"+x.b]=x;CUR[x.b+"|"+x.a]=x});
 function legame(a,b){
   var cu=CUR[a.id+"|"+b.id];if(cu)return {k:"cur",tipo:cu.t,t:cu.t+". "+cu.p,q:cu.q};
-  var ta=D.tag[a.id],tb=D.tag[b.id],tc=Object.keys(ta||{}).filter(function(t){return tb&&tb[t]&&Math.min(ta[t],tb[t])===2});
-  if(tc.length&&a.ctx!==b.ctx)return {k:"tag",t:"in tutti e due si parla di "+tc.map(function(t){return D.missione.perche[t]}).join(" e ")};
+  var ta=D.tag[a.id],tb=D.tag[b.id],tc=Object.keys(ta||{}).filter(function(t){return tb&&tb[t]});
+  /* un'etichetta sola in comune e' frequente: si segnala se e' la prima per tutti e due, oppure se sono almeno due */
+  if(a.ctx!==b.ctx&&(tc.length>1||tc.some(function(t){return Math.min(ta[t],tb[t])===2})))return {k:"tag",t:(tc.length>1?"etichette in comune: ":"etichetta in comune: ")+tc.map(function(t){return "«"+D.missione.perche[t]+"»"}).join(", ")};
   var sh=a.s.filter(function(x){return b.s.indexOf(x)>=0});
   if(sh.length){var pa=b.s.indexOf(a.s[0]),pb=a.s.indexOf(b.s[0]),pp=Math.min(pa<0?9:pa,pb<0?9:pb);
     if(pp<9)return {k:"spec",sc:2.3-0.1*Math.min(pp,2),t:"stessa specialità: "+sh.join(", ")};
@@ -2133,6 +2198,7 @@ function card(c){
   b.appendChild(hd);
   var ts=el("div","testa"),tw=el("div");ts.appendChild(segnoCorso(c.id,"g"));tw.appendChild(el("h3",null,c.n));if(nomeCorso(c))tw.appendChild(el("span","uff",nomeCorso(c)));ts.appendChild(tw);b.appendChild(ts);
   var sp=el("div","specs");c.s.forEach(function(s,i){sp.appendChild(specChip(s,i===0))});b.appendChild(sp);
+  if(etichette(c).length)b.appendChild(elencoEtichette(c));
   b.appendChild(el("p","short",c.cosa));
   if(reqText(c).length)b.appendChild(el("p","reqline","Per partecipare dovete: "+reqText(c).map(function(t){t=t.replace(/[.\s]+$/,"");return t.charAt(0).toLowerCase()+t.slice(1)}).join("; ")+"."));
   if(c.porta&&c.porta.length)b.appendChild(el("p","reqline","Cosa mettere nello zaino: "+portaText(c)));
@@ -2148,7 +2214,7 @@ function card(c){
   if(c.livello)det.appendChild(rimando(c));
   det.appendChild(collegamenti(c));
   if(c.prova&&!c.fonteP)det.appendChild(el("p","flag","Prova di PO scelta: proposta, da confermare con il Maestro."));
-  if(c.demo)det.appendChild(el("p","flag","Descrizione e output: testo di esempio."));
+  if(c.demo)det.appendChild(el("p","flag","Descrizione, output ed etichette: testo di esempio. Quelli veri li scrive il Maestro."));
   if(c.req&&!c.fonteR)det.appendChild(el("p","flag","Per partecipare dovete: proposta, da confermare con il Maestro."));
   if(c.porta&&c.porta.length&&!c.fontePo)det.appendChild(el("p","flag","Cosa mettere nello zaino: proposta, da confermare con il Maestro."));
   if(D.contesti[c.ctx].specProposta&&!c.fonteS&&c.s.length>1)det.appendChild(el("p","flag","Specialità collegate: proposta, da confermare."));
@@ -2173,7 +2239,8 @@ function goTo(id){resetFilters();show("catalogo");renderGrid();openCard(id,true)
 
 function renderGrid(){
   var g=$("#grid");g.textContent="";
-  var l=D.corsi.filter(match);
+  var l=D.corsi.filter(match),attivi=[state.ctx,state.area,state.tipo].filter(Boolean).length;
+  $("#filtri-t").textContent="Filtri"+(attivi?" ("+attivi+")":"");
   $("#count").textContent=l.length+(l.length===1?" corso":" corsi")+" su "+D.corsi.length;
   if(!l.length){g.appendChild(el("div","empty","Nessun corso con questi filtri. Togli un filtro o cambia la ricerca."));return}
   l.forEach(function(c){g.appendChild(card(c))})}
@@ -2227,16 +2294,17 @@ $("#go-mis").addEventListener("click",function(){show("missione")});
 /* missione */
 var MIS={i:-1,ans:[]};
 function misScore(){
-  var M=D.missione,tot={},fis=[];
+  var M=D.missione,tot={},fis=[],bonus={},temi={};
   MIS.ans.forEach(function(sel,qi){sel.forEach(function(ri){var r=M.domande[qi].r[ri];
-    Object.keys(r.w||{}).forEach(function(t){tot[t]=(tot[t]||0)+r.w[t]});if(r.fis)fis.push(r.fis)})});
+    Object.keys(r.w||{}).forEach(function(t){tot[t]=(tot[t]||0)+r.w[t]});if(r.fis)fis.push(r.fis);
+    (r.corsi||[]).forEach(function(id){bonus[id]=(bonus[id]||0)+2;(temi[id]=temi[id]||[]).push(r.tema)})})});
   var fv={"Basso":1,"Medio":2,"Alto":3},sc={},why={};
   D.corsi.forEach(function(c){
     var w=D.tag[c.id]||{},sum=0,s=0,parts=[];
     Object.keys(w).forEach(function(t){sum+=w[t];var x=(tot[t]||0)*w[t];s+=x;parts.push([t,x])});
-    var n=Math.sqrt(sum||1),v=s/n;
+    var n=Math.sqrt(sum||1),v=s/n+(bonus[c.id]||0);
     if(fis.length){var avg=fis.reduce(function(a,b){return a+b},0)/fis.length;v+=1.5-Math.abs(avg-(fv[c.fisico]||2))}
-    sc[c.id]=v;parts.sort(function(a,b){return b[1]-a[1]});why[c.id]=parts.filter(function(p){return p[1]>0}).slice(0,2).map(function(p){return M.perche[p[0]]})});
+    sc[c.id]=v;parts.sort(function(a,b){return b[1]-a[1]});why[c.id]=(temi[c.id]||[]).concat(parts.filter(function(p){return p[1]>0}).map(function(p){return "«"+M.perche[p[0]]+"»"})).slice(0,2)});
   return {tot:tot,sc:sc,why:why}}
 function misResult(){
   var M=D.missione,R=misScore();
@@ -2384,6 +2452,7 @@ function renderInfo(){
 /* navigazione */
 function show(v){
   ["home","catalogo","percorsi","missione","bozza","info"].forEach(function(k){$("#v-"+k).hidden=k!==v;$("#t-"+k).setAttribute("aria-selected",k===v?"true":"false")});
+  $("#top").classList.toggle("dentro",v!=="home");
   $("#demo-note").hidden=(v==="bozza"||v==="info"||v==="missione");window.scrollTo(0,0);
   try{history.replaceState(null,"","#"+v)}catch(e){}}
 $("#tabs").addEventListener("click",function(ev){var b=ev.target.closest(".tab");if(b)show(b.dataset.v)});
@@ -2430,7 +2499,7 @@ buildHome();
    dai Maestri arrivano anche secondarie, tre domande del livello, cosa, output, prova del PO, impegno fisico, requisiti ed etichette.
    Se la lettura non riesce, restano i testi di questa pagina. */
 var SYNC={url:"https://at27.cngei.it/catalogo-pubblico"};
-var TAGMAP={"acqua":"ACQ","fuoco":"FUO","costruire":"COS","cura":"CUR","racconto":"RAC","natura":"NAT","squadra":"SQU","fatica":"SFI","impegno per gli altri":"CIV","scoperta":"ESP"};
+var TAGMAP={};Object.keys(D.missione.perche).forEach(function(k){TAGMAP[D.missione.perche[k]]=k});
 function testo(x,max){return typeof x==="string"&&x.trim().length>0&&x.length<=max?x.trim():null}
 function applicaMaestri(rows){
   var cambiato=false;
@@ -2460,6 +2529,7 @@ function applicaMaestri(rows){
     if(Array.isArray(r.etichette)){
       var w={};r.etichette.slice(0,3).forEach(function(e,i){var k=TAGMAP[e];if(k&&w[k]===undefined)w[k]=i===0?2:1});
       if(Object.keys(w).length){D.tag[c.id]=w;ok=true}}
+    if(cosa&&!Array.isArray(r.etichette))D.tag[c.id]={}; /* abstract approvato senza etichette: non restano quelle di esempio */
     if(ok){c.fonteA="maestro";cambiato=true}});
   if(cambiato){renderAll();renderPaths();renderHome()}
   return cambiato}
@@ -2469,6 +2539,7 @@ function sincronizza(){
   return fetch(SYNC.url,{signal:ac?ac.signal:undefined})
     .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(rows){clearTimeout(tm);applicaMaestri(rows);return true})
     .catch(function(){clearTimeout(tm);return false})}
+$("#filtri").open=window.innerWidth>=700;
 sincronizza();
 route(location.hash.slice(1));
 })();

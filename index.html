@@ -91,6 +91,7 @@ main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
 </header>
 
 <main>
+<div class="notice" id="senza-maestri" role="status" hidden><p><strong>Attenzione.</strong> <span id="senza-maestri-t"></span> <button class="btn" id="senza-maestri-b" type="button">Riprovate</button></p></div>
 <div class="notice" id="demo-note"><details><summary><strong>Versione dimostrativa:</strong> testi di esempio e collegamenti da validare con i Maestri. <u>Dettagli</u></summary><p style="margin-top:8px">Elenco corsi, specialità e prove di Progressione Orizzontale arrivano dai documenti ufficiali. Le descrizioni di giornata, gli output e l'impegno fisico sono testi di esempio da sostituire con le schede dei Maestri delle Tecniche. Le frasi di presentazione sotto il nome dei corsi sono proposte da validare con i Maestri. Le schede con testi di esempio sono segnate. I collegamenti fra corsi, i percorsi e la Missione di Pattuglia sono proposte di lavoro da validare con i Maestri.</p></details></div>
 
 <section id="v-home">
@@ -2048,7 +2049,7 @@ function kcol(k,t){return "var(--k-"+KCOL[k]+(t||"")+")"}
 var opened={};
 var state={ctx:null,area:null,tipo:null,q:"",bozza:{Crocevia:[],Avamposto:[],Erranti:[]}};
 function mig(i){return /^[ECA][1-8]$/.test(i)?({E:"ER",A:"AV",C:"CR"}[i[0]]+i[1]):i}
-try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);CTX.forEach(function(k){if(Array.isArray(p[k]))state.bozza[k]=p[k].map(mig).filter(function(i){return by[i]&&by[i].ctx===k}).slice(0,3)})}}catch(e){}
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);CTX.forEach(function(k){if(Array.isArray(p[k]))state.bozza[k]=p[k].map(mig).filter(function(i,n,a){return typeof i==="string"&&Object.prototype.hasOwnProperty.call(by,i)&&by[i].ctx===k&&a.indexOf(i)===n}).slice(0,3)})}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state.bozza))}catch(e){}}
 function total(){return CTX.reduce(function(n,k){return n+state.bozza[k].length},0)}
 
@@ -2135,9 +2136,10 @@ function collegamenti(c){
   return box}
 
 var KEYL="cn27_at_livello_v1";
-var liv={};try{var rl=localStorage.getItem(KEYL);if(rl){var l0=JSON.parse(rl)||{};Object.keys(l0).forEach(function(k){liv[mig(k)]=l0[k]})}}catch(e){}
+var liv={};try{var rl=localStorage.getItem(KEYL);if(rl){var l0=JSON.parse(rl)||{};Object.keys(l0).forEach(function(k){var v=l0[k];if(!by[mig(k)]||!v||typeof v!=="object")return;
+  liv[mig(k)]={l:[1,2,3].indexOf(v.l)>=0?v.l:0,t:Array.isArray(v.t)?v.t:[],x:typeof v.x==="string"?v.x:"",c:!!v.c}})}}catch(e){}
 /* i temi scelti si salvano con le loro parole: le bozze vecchie avevano il numero della riga */
-Object.keys(liv).forEach(function(id){var c=by[id];liv[id].t=(liv[id].t||[]).map(function(x){return typeof x==="number"?c&&c.temi&&c.temi[x]:x}).filter(Boolean)});
+Object.keys(liv).forEach(function(id){var c=by[id];liv[id].t=(liv[id].t||[]).map(function(x){return typeof x==="number"?c&&c.temi&&c.temi[x]:x}).filter(function(x){return typeof x==="string"&&x}).slice(0,2)});
 function saveLiv(){try{localStorage.setItem(KEYL,JSON.stringify(liv))}catch(e){}}
 function livOf(id){if(!liv[id])liv[id]={l:0,t:[],x:""};return liv[id]}
 var chips={};
@@ -2181,7 +2183,8 @@ function desiderata(c){
   box.appendChild(el("p",null,D.livello.desiderataIntro));
   if(c.fonteT!=="maestro")box.appendChild(el("p","flag","Temi di esempio: quelli veri li scrive il Maestro."));
   var g=el("div","temi");
-  c.temi.forEach(function(t,i){
+  /* un tema scelto prima che il Maestro scrivesse i suoi resta visibile, così si può togliere */
+  c.temi.concat(st.t.filter(function(x){return c.temi.indexOf(x)<0})).forEach(function(t){
     var lb=el("label","tema"),cb=el("input");cb.type="checkbox";cb.checked=st.t.indexOf(t)>=0;
     cb.addEventListener("change",function(){var a=livOf(c.id).t,k=a.indexOf(t);
       if(cb.checked){if(a.length>=2){cb.checked=false;toast("Al massimo due temi.");return}a.push(t)}else if(k>=0)a.splice(k,1);
@@ -2430,7 +2433,7 @@ function riepilogo(){
       if(cc&&cc.livello){var st=liv[id]||{l:0,t:[],x:""};
         L.push("    Livello della pattuglia: "+(st.l?st.l+" su 3 ("+D.livello.scala[st.l-1].t+")":"da indicare"));
         var ds=st.t.slice();if(st.x)ds.push("altro: "+st.x);
-        if(ds.length)L.push("    Desiderata: "+ds.join("; "))}}
+        if(ds.length)L.push("    Ci servirebbe: "+ds.join("; "))}}
     L.push("")});
   L.push("Pattuglia: ____________   Reparto: ____________   Data del CdP: ____________");
   return L.join("\n")}
@@ -2500,54 +2503,90 @@ buildHome();
 
 /* Collegamento con l'app dei Maestri (at27.cngei.it). Dal database arriva sempre la specialità principale (decisa dai Responsabili); dai corsi approvati
    dai Maestri arrivano anche secondarie, tre domande del livello, cosa, output, prova del PO, impegno fisico, requisiti ed etichette.
-   Se la lettura non riesce, restano i testi di questa pagina. */
+   Se la lettura non riesce, si usa la copia dell'ultima riuscita. Se non c'è nemmeno quella restano gli esempi e un avviso lo dice. */
 var SYNC={url:"https://at27.cngei.it/catalogo-pubblico"};
 var TAGMAP={};Object.keys(D.missione.perche).forEach(function(k){TAGMAP[D.missione.perche[k]]=k});
-function testo(x,max){return typeof x==="string"&&x.trim().length>0&&x.length<=max?x.trim():null}
+function ha(o,k){return typeof k==="string"&&Object.prototype.hasOwnProperty.call(o,k)}
+/* I limiti veri li controlla l'app alla consegna. Qui un testo troppo lungo si accorcia alla fine di una parola e si vede: non sparisce mai in silenzio. */
+function testo(x,max){
+  if(typeof x!=="string"||!x.trim())return null;
+  var l=Array.from(x.trim());if(l.length<=max)return l.join("");
+  return l.slice(0,max).join("").replace(/\s+\S*$/,"")+"…"}
+function niente(l){return l.every(function(x){return /^(no|niente|nulla|nessun[oa]?|[-–—\/]+)( (di )?(particolare|speciale)| in particolare| oggetto| requisito| capacità)?[\s.!;:]*$/i.test(x)})}
 function applicaMaestri(rows){
-  var cambiato=false;
-  (rows||[]).forEach(function(r){var c=by[mig(String(r.corso||""))];if(!c)return;
-    if(typeof r.principale==="string"&&D.spec[r.principale]&&r.principale!==c.s[0]){
+  var cambiato=false,prima=JSON.stringify([D.corsi,D.tag]);
+  /* si riparte sempre dai testi della pagina: due letture di fila non si mescolano */
+  var o=JSON.parse(ORIG);
+  D.corsi.forEach(function(c,i){Object.keys(c).forEach(function(k){delete c[k]});Object.keys(o[0][i]).forEach(function(k){c[k]=o[0][i][k]})});
+  Object.keys(D.tag).forEach(function(k){delete D.tag[k]});Object.keys(o[1]).forEach(function(k){D.tag[k]=o[1][k]});
+  rows.forEach(function(r){try{applicaCorso(r)}catch(e){}});
+  cambiato=JSON.stringify([D.corsi,D.tag])!==prima;
+  if(cambiato)ridisegna();
+  return cambiato}
+function applicaCorso(r){
+    if(!r||typeof r!=="object")return;
+    var id=mig(typeof r.corso==="string"?r.corso:""),c=ha(by,id)?by[id]:null,cambiato=false;if(!c)return;
+    if(ha(D.spec,r.principale)&&r.principale!==c.s[0]){
       c.s=[r.principale].concat(c.s.filter(function(x){return x!==r.principale}).slice(0,2));
       c.prova=null;c.pn=null;cambiato=true}
     if(Array.isArray(r.specialita_collegate)){
-      var coll=r.specialita_collegate.filter(function(x,i,a){return D.spec[x]&&x!==c.s[0]&&a.indexOf(x)===i}).slice(0,2);
+      var coll=r.specialita_collegate.filter(function(x,i,a){return ha(D.spec,x)&&x!==c.s[0]&&a.indexOf(x)===i}).slice(0,2);
       if(coll.length){c.s=[c.s[0]].concat(coll);c.fonteS="maestro";cambiato=true}}
-    if(c.livello&&Array.isArray(r.domande_livello)&&r.domande_livello.length===3&&r.domande_livello.every(function(q){return typeof q==="string"&&q.length>=8&&q.length<=220})){
+    if(c.livello&&Array.isArray(r.domande_livello)&&r.domande_livello.length===3&&r.domande_livello.every(function(q){return typeof q==="string"&&q.trim().length>=8})){
       c.q=r.domande_livello.slice();c.fonteQ="maestro";cambiato=true}
-    var cosa=testo(r.cosa,1500),out=testo(r.output,1500),ok=false;
-    var tit=testo(r.titolo,80);if(tit&&tit!==c.n){if(!c.n0)c.n0=c.n;c.n=tit;ok=true}
+    var cosa=testo(r.cosa,2000),out=testo(r.output,2000),ok=false;
+    var tit=testo(r.titolo,120);if(tit&&tit!==c.n){if(!c.n0)c.n0=c.n;c.n=tit;ok=true}
     if(cosa){c.cosa=cosa;ok=true}
     if(out){c.output=out;ok=true}
     if(cosa&&out)c.demo=false;
     if(r.fisico==="Basso"||r.fisico==="Medio"||r.fisico==="Alto"){c.fisico=r.fisico;ok=true}
     if(Array.isArray(r.capacita)){
-      var cap=r.capacita.map(function(x){return testo(x,140)}).filter(Boolean).slice(0,6);
-      if(cap.length){c.req=cap.length===1&&/^(nessuna|niente|nulla)\.?$/i.test(cap[0])?null:cap;c.fonteR="maestro";ok=true}}
+      var cap=r.capacita.map(function(x){return testo(x,400)}).filter(Boolean);
+      if(cap.length){c.req=niente(cap)?null:cap;c.fonteR="maestro";ok=true}}
     if(Array.isArray(r.portate)){
-      var po=r.portate.map(function(x){return testo(x,80)}).filter(Boolean).slice(0,6);
-      if(po.length){c.porta=po.length===1&&/^(nessuno|nessuna|niente|nulla)\.?$/i.test(po[0])?null:po;c.fontePo="maestro";ok=true}}
+      var po=r.portate.map(function(x){return testo(x,160)}).filter(Boolean);
+      if(po.length){c.porta=niente(po)?null:po;c.fontePo="maestro";ok=true}}
     if(typeof r.prova==="string"&&r.prova.length>=15&&[1,2,3].indexOf(r.prova_n)>=0&&r.principale===c.s[0]){
       c.prova=r.prova;c.pn=r.prova_n;c.fonteP="maestro";ok=true}
     if(Array.isArray(r.etichette)){
-      var w={};r.etichette.slice(0,3).forEach(function(e,i){var k=TAGMAP[e];if(k&&w[k]===undefined)w[k]=i===0?2:1});
+      var w={};r.etichette.slice(0,3).forEach(function(e,i){var k=ha(TAGMAP,e)?TAGMAP[e]:null;if(k&&w[k]===undefined)w[k]=i===0?2:1});
       if(Object.keys(w).length){D.tag[c.id]=w;ok=true}}
     if(cosa&&!Array.isArray(r.etichette))D.tag[c.id]={}; /* abstract approvato senza etichette: non restano quelle di esempio */
     if(c.temi&&Array.isArray(r.bisogni)){
-      var bi=r.bisogni.map(function(x){return testo(x,60)}).filter(function(x,i,a){return x&&a.indexOf(x)===i}).slice(0,5);
-      if(bi.length>=3){c.temi=bi;c.fonteT="maestro";ok=true;
-        if(liv[c.id])liv[c.id].t=(liv[c.id].t||[]).filter(function(x){return bi.indexOf(x)>=0})}}
-    if(ok){c.fonteA="maestro";cambiato=true}});
-  if(cambiato){renderAll();renderPaths();renderHome()}
-  return cambiato}
+      var bi=r.bisogni.map(function(x){return testo(x,90)}).filter(function(x,i,a){return x&&a.indexOf(x)===i}).slice(0,5);
+      if(bi.length>=3){c.temi=bi;c.fonteT="maestro";ok=true}}
+    if(ok)c.fonteA="maestro"}
+var ORIG=JSON.stringify([D.corsi,D.tag]),toccato=false;
+["wheel","touchstart","keydown","mousedown"].forEach(function(e){window.addEventListener(e,function(){toccato=true},{passive:true})});
+/* i testi nuovi cambiano l'altezza delle schede: chi sta leggendo deve restare sulla stessa */
+function ridisegna(){
+  var qr=!toccato&&location.hash.indexOf("#corso-")===0?mig(location.hash.slice(7).toUpperCase()):null,fermo=null,y=0;
+  if(!qr&&!$("#v-catalogo").hidden)$("#grid").querySelectorAll(".card").forEach(function(k){var b=k.getBoundingClientRect();if(!fermo&&b.bottom>120){fermo=k.id;y=b.top}});
+  renderAll();renderPaths();renderHome();
+  var k=qr&&ha(by,qr)?document.getElementById("c-"+qr):fermo&&document.getElementById(fermo);if(!k)return;
+  if(qr){k.scrollIntoView({block:"start",behavior:"instant"});k.classList.add("flash")}
+  else window.scrollBy({top:k.getBoundingClientRect().top-y,behavior:"instant"})}
+/* Copia dell'ultima lettura riuscita: se l'app dei Maestri non risponde, si mostrano quei testi e lo si dice. */
+var COPIA="at-cn27-maestri-v1",letti=null;
+function leggiCopia(){try{var x=JSON.parse(localStorage.getItem(COPIA));return x&&Array.isArray(x.rows)&&typeof x.quando==="number"?x:null}catch(e){return null}}
+function valida(rows){return Array.isArray(rows)&&rows.filter(function(r){return r&&typeof r==="object"&&ha(by,r.corso)}).length>=D.corsi.length/2}
+function avviso(giu){
+  var a=$("#senza-maestri");a.hidden=!giu;if(!giu)return;
+  $("#senza-maestri-t").textContent=letti?"Non riusciamo a leggere gli ultimi testi dei Maestri. Quelli che vedete sono del "+new Date(letti).toLocaleDateString("it-IT",{day:"numeric",month:"long"})+".":"Non riusciamo a leggere i testi dei Maestri. Quelli che vedete adesso sono esempi: non scegliete i corsi finché questo avviso non sparisce."}
 function sincronizza(){
   if(!window.fetch)return Promise.resolve(false);
-  var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},6000);
+  var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},10000);
   return fetch(SYNC.url,{signal:ac?ac.signal:undefined})
-    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(rows){clearTimeout(tm);applicaMaestri(rows);return true})
-    .catch(function(){clearTimeout(tm);return false})}
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+    .then(function(rows){clearTimeout(tm);if(!valida(rows))throw new Error("risposta non valida");
+      applicaMaestri(rows);letti=Date.now();try{localStorage.setItem(COPIA,JSON.stringify({quando:letti,rows:rows}))}catch(e){}
+      avviso(false);return true})
+    .catch(function(){clearTimeout(tm);avviso(true);return false})}
+function riprova(n){sincronizza().then(function(ok){if(!ok&&n<5)setTimeout(function(){riprova(n+1)},[5,15,30,60,120][n]*1000)})}
+$("#senza-maestri-b").addEventListener("click",function(){sincronizza()});
 $("#filtri").open=window.innerWidth>=700;
-sincronizza();
+var copia=leggiCopia();if(copia){letti=copia.quando;applicaMaestri(copia.rows)}
+riprova(0);
 route(location.hash.slice(1));
 })();
 </script>

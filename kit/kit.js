@@ -119,26 +119,30 @@ function passaporto(g,y0){
   g.segno("passaporto",x-1.3,y,9);g.scrivi("Passaporto",x+9,y+6.8,800,15);
   var a=x+9+g.larg("Passaporto",800,15)+5,l=(x+w-a-5)/2;
   ["Pattuglia","Reparto"].forEach(function(t,i){var xx=a+i*(l+5);g.scrivi(t,xx,y+5.6,700,8,GRI);g.linea(xx,y+7.4,xx+l,y+7.4,.3)});
-  y+=12;var cw=(w-6)/3,ch=92;
+  y+=12;var cw=(w-6)/3,ch=83;
   CTX.forEach(function(c,i){
-    var cx=x+i*(cw+3),yy=y+10,n;g.scatola(c,cx,y,cw,ch,1,9.5,11);
+    var cx=x+i*(cw+3),yy=y+8.6,n;g.scatola(c,cx,y,cw,ch,1,9.5,11);
     for(n=1;n<=3;n++){
       g.scrivi(n+"ª",cx+3.4,yy+8.6,700,10);g.linea(cx+9.6,yy+8.8,cx+cw-3.4,yy+8.8,.3);
       g.scrivi("Livello",cx+9.6,yy+13.5,700,7.5);
       [1,2,3].forEach(function(v,j){var zx=cx+22+j*6.2,zy=yy+10.2;g.forma(rett(zx,zy,4.8,4.8,2.4),INK);g.forma(rett(zx+.3,zy+.3,4.2,4.2,2.1),"#ffffff");g.scrivi(String(v),zx+2.4-g.larg(String(v),500,7.5)/2,zy+3.35,500,7.5)});
-      yy+=15.6}
-    yy=g.testo("Cosa porteremo nel nostro Reparto tra un mese grazie a questi corsi?",cx+3.4,yy+2.4,cw-6.8,8.3,{f:700,i:1.25});
-    for(n=1;n<=3;n++)g.linea(cx+3.4,yy+n*6.1,cx+cw-3.4,yy+n*6.1,.25,LIN)});
+      /* solo Erranti: i Capi Corso partono da quello che serve alla pattuglia */
+      if(c==="Erranti"){g.scrivi("Ci servirebbe",cx+9.6,yy+18.9,700,7.5);g.linea(cx+29.6,yy+19.1,cx+cw-3.4,yy+19.1,.25,LIN);g.linea(cx+9.6,yy+23.9,cx+cw-3.4,yy+23.9,.25,LIN)}
+      yy+=23.2}});
   y+=ch+2.2;
   y=g.testo([["Il livello:",700],["rispondete alle tre domande della carta. Dite sì solo se vale per quasi tutta la pattuglia e al primo no fermatevi.",500],["0 o 1 sì: livello 1. 2 sì: livello 2. 3 sì: livello 3.",700]],x,y,w,8);
   y=g.testo([["Per partecipare dovete:",700],["vale per ciascuno di voi. Se anche uno solo non può, scegliete un altro corso.",500]],x,y,w,8);
-  y+=1.6;var hh=y0+143-y;g.forma(rett(x,y,w,hh,2),INK);g.forma(rett(x+.5,y+.5,w-1,hh-1,1.5),"#ffffff");
-  g.testo("Il nostro filo: perché questi corsi, insieme?",x+3,y+1.8,w-6,8.5,{f:700})}
+  y=g.testo([["Ci servirebbe, solo per i corsi Erranti:",700],["pensate al vostro ultimo campo. Che cosa non ha funzionato? Per esempio: «accendere il fuoco quando piove». Se non vi viene in mente niente, lasciate in bianco.",500]],x,y,w,8);
+  /* due domande sull'insieme dei corsi: una volta sola, non per ogni contesto */
+  y+=1.6;var hh=y0+143.5-y,mw=(w-3)/2;
+  ["Il nostro filo: perché questi corsi, insieme?","Cosa porteremo nel nostro Reparto tra un mese grazie a questi corsi?"].forEach(function(t,i){
+    var bx=x+i*(mw+3);g.forma(rett(bx,y,mw,hh,2),INK);g.forma(rett(bx+.5,y+.5,mw-1,hh-1,1.5),"#ffffff");
+    g.testo(t,bx+3,y+1.8,mw-6,8.3,{f:700,i:1.25})})}
 
 var PASSI=[
   ["20′","Ognuno sceglie da solo.","Ogni ragazzo legge tutte le carte in silenzio. Su ognuno dei 3 post-it verdi scrive un corso che gli piacerebbe fare. Sul post-it rosso scrive il corso che non vorrebbe fare e spiega il motivo in una riga.","Quando si comincia a parlare, fate iniziare i più giovani e lasciate per ultimi i più grandi."],
   ["20′","La pattuglia confronta le scelte.","Ogni pattuglia mette i propri post-it su un tavolo e li legge insieme. Cerca i corsi che piacciono a molti e quelli su cui non c’è accordo, poi ne discute.","La pattuglia non decide contando i voti. Chi ha scritto un corso sul post-it rosso racconta che cosa lo preoccupa."],
-  ["30′","La pattuglia compila il passaporto.","Per ogni contesto la pattuglia sceglie tre corsi e li mette in ordine di preferenza. Per ogni corso risponde alle tre domande scritte sulla carta e segna il proprio livello. Poi cerca che cosa unisce i corsi scelti, come spiegato nella pagina seguente. Lo scrive nel riquadro «Il nostro filo».","Se la pattuglia non sa spiegare perché ha scelto quei corsi, aiutatela con le domande qui sotto."],
+  ["30′","La pattuglia compila il passaporto.","Per ogni contesto la pattuglia sceglie tre corsi e li mette in ordine di preferenza. Per ogni corso risponde alle tre domande scritte sulla carta e segna il proprio livello. Per i corsi Erranti può scrivere anche che cosa le servirebbe davvero: chiedetele che cosa non ha funzionato all’ultimo campo. Poi cerca che cosa unisce i corsi scelti, come spiegato nella pagina seguente. Lo scrive nel riquadro «Il nostro filo».","Se la pattuglia non sa spiegare perché ha scelto quei corsi, aiutatela con le domande qui sotto."],
   ["20′","Le pattuglie si raccontano le scelte.","Ogni pattuglia ha 2 minuti per presentare al Reparto i corsi scelti e spiegare che cosa li unisce.","Segnatevi i corsi scelti da più pattuglie: per quei corsi le seconde e le terze preferenze saranno importanti."]];
 var X0=14,WCR=182,TCR=10,ICR=1.33;
 function titCR(g,t,xx,yy,ww){return g.testo(t,xx,yy,ww,12.5,{f:800,i:1.3})+1.2}

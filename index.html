@@ -359,7 +359,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
       <li>La scelta è del Consiglio di Pattuglia, e vanno coperti gli interessi di tutte le annate. Il Consiglio di Reparto serve a condividere le scelte delle pattuglie.</li>
       <li>Alcuni corsi richiedono capacità precise (per esempio saper nuotare): le trovate in «Per partecipare dovete», sulla scheda e nella bozza, dove il Consiglio di Pattuglia conferma di averle. Se la scheda non ne indica, il Maestro non le ha ancora definite.</li>
       <li>Per qualche corso serve un oggetto (per esempio una macchina fotografica): lo trovate in «Cosa mettere nello zaino», che elenca solo ciò che è specifico di quel corso. Senza quell'oggetto la pattuglia non può partecipare: se non l'avete, parlatene con il vostro Capo Reparto prima di scegliere. I telefoni sono ammessi, se servono per l'attività. Borraccia e cappellino non sono nell'elenco perché si portano sempre.</li>
-      <li>Per ogni corso si indica anche il livello della pattuglia, da 1 a 3, aiutandosi con tre domande in scala. Per gli Erranti si possono segnalare anche fino a due temi di cui avete bisogno. Il Capo Reparto li riporta quando la procedura ufficiale lo prevede.</li>
+      <li>Per ogni corso si indica anche il livello della pattuglia, da 1 a 3, aiutandosi con tre domande in scala. Per i corsi Erranti potete dire anche che cosa vi servirebbe davvero al campo, per esempio accendere il fuoco quando piove. Il Capo Reparto li riporta quando la procedura ufficiale lo prevede.</li>
       <li>Questa app serve a conoscere i corsi e a preparare la scelta. Dopo il CdP la scelta si comunica al Capo Reparto, che indica la preferenza nella procedura ufficiale.</li>
     </ul>
   </div>
@@ -2010,9 +2010,9 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
    }
   ],
   "regola": "Siate sinceri: un livello più basso non è peggio, il corso funziona meglio se parte da dove siete davvero. Decide il Consiglio di Pattuglia; se i pareri sono lontani, vale il livello della maggior parte della pattuglia.",
-  "desiderataIntro": "Se in pattuglia avete già in mente qualcosa che al campo vi serve davvero, scegliete fino a due temi. Aiutano i Capi Corso a preparare la giornata su misura, per quanto possibile.",
+  "desiderataIntro": "Pensate al vostro ultimo campo: che cosa non ha funzionato? Scegliete fino a due temi, oppure scrivetelo con parole vostre. I Capi Corso cercheranno di preparare la giornata partendo da lì. Se non vi viene in mente niente, lasciate in bianco.",
   "reqIntro": "Vale per tutta la pattuglia, e il Capo Reparto lo conferma per tutti al momento dell'iscrizione. Se per qualcuno non è così, scegliete un altro corso.",
-  "rimando": "Per questo corso la pattuglia indica il suo livello, da 1 a 3, e se vuole due temi di cui ha bisogno. Si fa nella bozza, dove trovate anche le domande per decidere.",
+  "rimando": "Per questo corso la pattuglia indica il suo livello, da 1 a 3, e se vuole dice che cosa le servirebbe davvero. Si fa nella bozza, dove trovate anche le domande per decidere.",
   "rimandoSolo": "Per questo corso la pattuglia indica il suo livello, da 1 a 3. Si fa nella bozza, dove trovate anche le domande per decidere.",
   "come": "Rispondete alle tre domande in ordine, dalla più facile alla più difficile. Per ognuna dite «sì» solo se è vero per quasi tutta la pattuglia, non solo per i più bravi. Al primo «no» fermatevi: i «sì» che vengono dopo non contano. Poi contate i «sì»: nessuno o uno vuol dire livello 1, due livello 2, tre livello 3. È solo un aiuto: la scelta è vostra."
  }
@@ -2136,6 +2136,8 @@ function collegamenti(c){
 
 var KEYL="cn27_at_livello_v1";
 var liv={};try{var rl=localStorage.getItem(KEYL);if(rl){var l0=JSON.parse(rl)||{};Object.keys(l0).forEach(function(k){liv[mig(k)]=l0[k]})}}catch(e){}
+/* i temi scelti si salvano con le loro parole: le bozze vecchie avevano il numero della riga */
+Object.keys(liv).forEach(function(id){var c=by[id];liv[id].t=(liv[id].t||[]).map(function(x){return typeof x==="number"?c&&c.temi&&c.temi[x]:x}).filter(Boolean)});
 function saveLiv(){try{localStorage.setItem(KEYL,JSON.stringify(liv))}catch(e){}}
 function livOf(id){if(!liv[id])liv[id]={l:0,t:[],x:""};return liv[id]}
 var chips={};
@@ -2172,16 +2174,17 @@ function portate(c){
   box.appendChild(el("p","hint","Senza, la pattuglia non può partecipare. Se non l'avete, parlatene con il vostro Capo Reparto."));
   return box}
 function rimando(c){
-  var b=el("div","liv");b.appendChild(el("h4",null,c.temi?"Livello e desiderata":"Livello della pattuglia"));b.appendChild(el("p",null,c.temi?D.livello.rimando:D.livello.rimandoSolo));
+  var b=el("div","liv");b.appendChild(el("h4",null,c.temi?"Livello e che cosa vi serve":"Livello della pattuglia"));b.appendChild(el("p",null,c.temi?D.livello.rimando:D.livello.rimandoSolo));
   var g=el("button","btn","Vai alla bozza");g.type="button";g.addEventListener("click",function(){show("bozza")});b.appendChild(g);return b}
 function desiderata(c){
   var box=el("div","liv"),st=livOf(c.id);
   box.appendChild(el("p",null,D.livello.desiderataIntro));
+  if(c.fonteT!=="maestro")box.appendChild(el("p","flag","Temi di esempio: quelli veri li scrive il Maestro."));
   var g=el("div","temi");
   c.temi.forEach(function(t,i){
-    var lb=el("label","tema"),cb=el("input");cb.type="checkbox";cb.checked=st.t.indexOf(i)>=0;
-    cb.addEventListener("change",function(){var a=livOf(c.id).t,k=a.indexOf(i);
-      if(cb.checked){if(a.length>=2){cb.checked=false;toast("Al massimo due temi.");return}a.push(i)}else if(k>=0)a.splice(k,1);
+    var lb=el("label","tema"),cb=el("input");cb.type="checkbox";cb.checked=st.t.indexOf(t)>=0;
+    cb.addEventListener("change",function(){var a=livOf(c.id).t,k=a.indexOf(t);
+      if(cb.checked){if(a.length>=2){cb.checked=false;toast("Al massimo due temi.");return}a.push(t)}else if(k>=0)a.splice(k,1);
       saveLiv();refresh()});
     lb.appendChild(cb);lb.appendChild(document.createTextNode(t));g.appendChild(lb)});
   box.appendChild(g);
@@ -2426,7 +2429,7 @@ function riepilogo(){
       if(cc&&cc.porta&&cc.porta.length)L.push("    Cosa mettere nello zaino: "+portaText(cc));
       if(cc&&cc.livello){var st=liv[id]||{l:0,t:[],x:""};
         L.push("    Livello della pattuglia: "+(st.l?st.l+" su 3 ("+D.livello.scala[st.l-1].t+")":"da indicare"));
-        var ds=st.t.map(function(j){return cc.temi[j]});if(st.x)ds.push("altro: "+st.x);
+        var ds=st.t.slice();if(st.x)ds.push("altro: "+st.x);
         if(ds.length)L.push("    Desiderata: "+ds.join("; "))}}
     L.push("")});
   L.push("Pattuglia: ____________   Reparto: ____________   Data del CdP: ____________");
@@ -2530,6 +2533,10 @@ function applicaMaestri(rows){
       var w={};r.etichette.slice(0,3).forEach(function(e,i){var k=TAGMAP[e];if(k&&w[k]===undefined)w[k]=i===0?2:1});
       if(Object.keys(w).length){D.tag[c.id]=w;ok=true}}
     if(cosa&&!Array.isArray(r.etichette))D.tag[c.id]={}; /* abstract approvato senza etichette: non restano quelle di esempio */
+    if(c.temi&&Array.isArray(r.bisogni)){
+      var bi=r.bisogni.map(function(x){return testo(x,60)}).filter(function(x,i,a){return x&&a.indexOf(x)===i}).slice(0,5);
+      if(bi.length>=3){c.temi=bi;c.fonteT="maestro";ok=true;
+        if(liv[c.id])liv[c.id].t=(liv[c.id].t||[]).filter(function(x){return bi.indexOf(x)>=0})}}
     if(ok){c.fonteA="maestro";cambiato=true}});
   if(cambiato){renderAll();renderPaths();renderHome()}
   return cambiato}

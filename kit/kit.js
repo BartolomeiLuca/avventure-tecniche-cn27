@@ -22,6 +22,10 @@ function prepara(){
 
 function hex(h){return PDFLib.rgb(parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255)}
 function minuscola(t){return t.charAt(0).toLowerCase()+t.slice(1)}
+/* la parte iniziale di un testo, fino alla fine di una parola */
+function corto(t,q){if(q>=1)return t;var n=Math.max(40,Math.floor(t.length*q));return t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"").replace(/[\s.,;:]+$/,"")+"…"}
+/* segni che il carattere non ha: si scrivono a parole, perché un «almeno» che sparisce cambia il requisito */
+function segniAParole(t){return t.replace(/≥\s*/g,"almeno ").replace(/≤\s*/g,"al massimo ").replace(/≈\s*/g,"circa ").replace(/≠\s*/g,"diverso da ").replace(/[−‐‑]/g,"-").replace(/[→⇒]/g,"»")}
 function senzaPunto(t){return t.replace(/[.\s]+$/,"")}
 /* rettangolo con raggi: alto-sinistra, alto-destra, basso-destra, basso-sinistra */
 function rett(x,y,w,h,r){
@@ -44,7 +48,7 @@ Foglio.prototype={
     pezzi.forEach(function(z){z[0].split(/\s+/).forEach(function(par){
       if(!par)return;var l=self.larg(par,z[1],c),s=spazio(z[1]);
       while(l>w&&par.length>4){ /* parola piu larga della colonna */
-        var n=par.length;while(n>1&&self.larg(par.slice(0,n),z[1],c)>w)n--;
+        var n=Math.min(par.length,80);while(n>1&&self.larg(par.slice(0,n),z[1],c)>w)n--;
         if(righe[righe.length-1].length)righe.push([]);righe[righe.length-1].push([par.slice(0,n),z[1],0]);righe.push([]);lr=0;par=par.slice(n);l=self.larg(par,z[1],c)}
       if(lr&&lr+s+l>w){righe.push([]);lr=0}
       righe[righe.length-1].push([par,z[1],lr?lr+s:0]);lr=(lr?lr+s:0)+l})});
@@ -95,9 +99,9 @@ function carta(g,D,c,x0){
       g.forma(rett(ex,yy,l,eh,eh/2),COL[c.ctx]);g.forma(rett(ex+.35,yy+.35,l-.7,eh-.7,eh/2-.35),"#ffffff");
       g.scrivi(t,ex+2,yy+eh/2+7.6*.35*PT,700,7.6);ex+=l+1.2});
     if(et.length)yy+=eh+1.8;
-    yy=g.testo(c.cosa||"",ix,yy,iw,P,{i:1.27});
-    if(c.output)blocco("Cosa vi portate a casa:",c.output);
-    var req=(c.req||[]).filter(function(r){return !/^(nessun|nient|nulla)/i.test(r)});
+    yy=g.testo(corto(c.cosa||"",q),ix,yy,iw,P,{i:1.27});
+    if(c.output)blocco("Cosa vi portate a casa:",corto(c.output,q));
+    var req=c.req||[]; /* i «Niente» li ha già tolti il catalogo: qui non si toglie nessun requisito */
     if(req.length)blocco("Per partecipare dovete:",req.map(function(r){return minuscola(senzaPunto(r)).replace("muoversi","muovervi")}).join("; "));
     if(c.porta&&c.porta.length)blocco("Cosa mettere nello zaino:",c.porta.map(senzaPunto).join("; "));
     if(c.q&&c.q.length){filetto();yy=g.testo("Scoprite il vostro livello",ix,yy,iw,P,{f:700,i:1.27});
@@ -112,7 +116,13 @@ function carta(g,D,c,x0){
     if(coll.length){yy=g.testo("Specialità collegate",ix,yy+1.5*k,iw,7.5*k,{f:700,col:GRI})+1.2*k;
       var mezzo=(iw-2)/2,m=0;coll.forEach(function(s,n){m=Math.max(m,spec(s,s,ix+n*(mezzo+2),mezzo,6,7.5*k,500))});yy+=m}
     return yy}
-  var k=1;g.muto=true;while(corpo(k)>limite&&k>.7)k-=.01;g.muto=false;corpo(k);return k}
+  /* prima si rimpicciolisce. Se non basta si accorciano la descrizione e il risultato, mai i requisiti:
+     finiscono con «…» e il resto si legge sul sito. Solo alla fine si scende ancora di corpo. */
+  var k=1,q=1;g.muto=true;
+  while(corpo(k)>limite&&k>.7)k-=.01;
+  while(corpo(k)>limite&&q>.05)q-=.05;
+  while(corpo(k)>limite&&k>.45)k-=.01;
+  g.muto=false;corpo(k);return k}
 
 function passaporto(g,y0){
   var x=7,w=196,y=y0+6;
@@ -193,7 +203,7 @@ window.creaKit=function(D){
       doc.registerFontkit(fontkit);
       return Promise.all(R.ttf.map(function(b){return doc.embedFont(b,{subset:false})})).then(function(f){
         var F={};[500,700,800].forEach(function(p,i){var ok={};f[i].getCharacterSet().forEach(function(c){ok[c]=1});
-          F[p]={font:f[i],pulisci:function(t){return Array.from(String(t).normalize("NFC").replace(/[\s\u200b]+/g," ")).filter(function(c){return ok[c.codePointAt(0)]}).join("")}}});
+          F[p]={font:f[i],pulisci:function(t){return Array.from(segniAParole(String(t).normalize("NFC")).replace(/[\s\u200b]+/g," ")).filter(function(c){return ok[c.codePointAt(0)]}).join("")}}});
         var adesso=new Date(),info={scala:{}};
         doc.setTitle("Kit Reparto, Avventure Tecniche CN27");doc.setLanguage("it-IT");doc.setCreationDate(adesso);
         D=Object.assign({},D,{__segni:R.S});

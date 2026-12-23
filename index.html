@@ -15,10 +15,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Catalogo consultabile dei 24 corsi delle Avventure Tecniche del Campo Nazionale CNGEI 2027, divisi nei tre contesti Crocevia, Avamposto ed Erranti. Si filtra per contesto, area PEG e tipo di specialità, si leggono le schede, si compone una bozza di preferenze da portare al Capo Reparto. Non è uno strumento di iscrizione. Stile: scheda tecnica con colori delle aree PEG.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
+/* caratteri nel nostro sito: la pagina si legge subito anche se arrivano tardi */
+@font-face{font-family:"Montserrat";font-weight:400;font-display:swap;src:url(font/montserrat-400.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:500;font-display:swap;src:url(font/montserrat-500.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:600;font-display:swap;src:url(font/montserrat-600.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:700;font-display:swap;src:url(font/montserrat-700.woff2) format("woff2")}
+@font-face{font-family:"Montserrat";font-weight:800;font-display:swap;src:url(font/montserrat-800.woff2) format("woff2")}
 /* Piano: carta fredda + inchiostro; i quattro colori delle aree PEG sono gli unici colori vivi. Layout: barra stretta in alto, griglia di schede, pannello laterale su desktop. */
 :root{
   --bg:#f3f4f1; --surface:#ffffff; --ink:#1b2427; --muted:#5b676b; --line:#d9ddd8; --accent:#154f56; --accent-ink:#ffffff;
@@ -2200,6 +2203,9 @@ function toggle(id){
 function alert2(m){var n=$("#demo-note");n.querySelector("p").innerHTML="";n.querySelector("p").appendChild(el("strong",null,"Attenzione. "));n.querySelector("p").appendChild(document.createTextNode(m));n.scrollIntoView({block:"nearest"});setTimeout(resetNote,5000)}
 var noteHTML=$("#demo-note").innerHTML;function resetNote(){$("#demo-note").innerHTML=noteHTML}
 
+/* prima di cancellare una bozza con dentro qualcosa si chiede */
+function sicuri(m){return !CTX.some(function(k){return state.bozza[k].length})||window.confirm(m)}
+
 /* percorsi */
 var pf={area:null};
 function fisLabel(p){var v={"Basso":1,"Medio":2,"Alto":3},t=0;p.c.forEach(function(id){t+=v[by[id].fisico]||2});var m=t/p.c.length;return m<1.67?"basso":m<2.34?"medio":"alto"}
@@ -2226,7 +2232,7 @@ function renderPaths(){
     d.appendChild(ad);
     d.appendChild(el("p","hint","Tocca "+ar.length+(ar.length===1?" area PEG":" aree PEG")+" · impegno fisico "+fisLabel(p)));
     if(p.q){var q=el("p","pq");q.appendChild(el("b",null,"Per il CdP"));q.appendChild(document.createTextNode(p.q));d.appendChild(q)}
-    var b=el("button","btn");b.type="button";b.textContent="Parti da questo percorso";b.addEventListener("click",function(){
+    var b=el("button","btn");b.type="button";b.textContent="Parti da questo percorso";b.addEventListener("click",function(){if(!sicuri("Nella bozza ci sono già dei corsi. Se partite da questo percorso, i suoi tre corsi prendono il loro posto. Continuate?"))return;
       CTX.forEach(function(k){state.bozza[k]=[]});p.c.forEach(function(id){state.bozza[by[id].ctx].push(id)});save();renderAll();show("bozza")});
     d.appendChild(b);P.appendChild(d)})}
 $("#go-mis").addEventListener("click",function(){show("missione")});
@@ -2375,7 +2381,7 @@ $("#copia").addEventListener("click",function(){
   var t=$("#riepilogo").value;
   function fallback(){var ta=$("#riepilogo");ta.focus();ta.select();toast("Selezionato: copialo con il tuo comando di copia.")}
   try{navigator.clipboard.writeText(t).then(function(){toast("Copiato.")},fallback)}catch(e){fallback()}});
-$("#svuota").addEventListener("click",function(){CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();save();renderAll();toast("Bozza svuotata.")});
+$("#svuota").addEventListener("click",function(){if(!sicuri("Svuotate la bozza? I corsi scelti e i livelli si cancellano e non si possono recuperare."))return;CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();save();renderAll();toast("Bozza svuotata.")});
 
 /* info */
 function renderInfo(){

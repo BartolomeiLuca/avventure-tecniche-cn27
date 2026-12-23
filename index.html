@@ -2204,7 +2204,7 @@ function alert2(m){var n=$("#demo-note");n.querySelector("p").innerHTML="";n.que
 var noteHTML=$("#demo-note").innerHTML;function resetNote(){$("#demo-note").innerHTML=noteHTML}
 
 /* prima di cancellare una bozza con dentro qualcosa si chiede */
-function sicuri(m){return !CTX.some(function(k){return state.bozza[k].length})||window.confirm(m)}
+function sicuri(m,anche){return !(CTX.some(function(k){return state.bozza[k].length})||anche&&Object.keys(liv).some(function(id){return liv[id].l||liv[id].x}))||window.confirm(m)}
 
 /* percorsi */
 var pf={area:null};
@@ -2311,7 +2311,7 @@ function renderMis(){
   var ul=el("ul","qlist");R.Q.forEach(function(t){ul.appendChild(el("li",null,t))});B.appendChild(ul);
   var row2=el("div","mis-row");
   var tb=el("button","btn pri","Porta le preferenze nella bozza");tb.type="button";
-  tb.addEventListener("click",function(){CTX.forEach(function(k){state.bozza[k]=R.picks[k].map(function(c){return c.id})});save();renderAll();show("bozza");toast("Preferenze portate nella bozza.")});
+  tb.addEventListener("click",function(){if(!sicuri("Nella bozza ci sono già dei corsi. Se portate queste preferenze, prendono il loro posto. Continuate?"))return;CTX.forEach(function(k){state.bozza[k]=R.picks[k].map(function(c){return c.id})});save();renderAll();show("bozza");toast("Preferenze portate nella bozza.")});
   var rf=el("button","btn","Rifate la missione");rf.type="button";rf.addEventListener("click",function(){MIS={i:0,ans:[]};renderMis();window.scrollTo(0,0)});
   row2.appendChild(tb);row2.appendChild(rf);B.appendChild(row2)}
 
@@ -2381,7 +2381,7 @@ $("#copia").addEventListener("click",function(){
   var t=$("#riepilogo").value;
   function fallback(){var ta=$("#riepilogo");ta.focus();ta.select();toast("Selezionato: copialo con il tuo comando di copia.")}
   try{navigator.clipboard.writeText(t).then(function(){toast("Copiato.")},fallback)}catch(e){fallback()}});
-$("#svuota").addEventListener("click",function(){if(!sicuri("Svuotate la bozza? I corsi scelti e i livelli si cancellano e non si possono recuperare."))return;CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();save();renderAll();toast("Bozza svuotata.")});
+$("#svuota").addEventListener("click",function(){if(!sicuri("Svuotate la bozza? I corsi scelti e i livelli si cancellano e non si possono recuperare.",true))return;CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();save();renderAll();toast("Bozza svuotata.")});
 
 /* info */
 function renderInfo(){
@@ -2451,7 +2451,7 @@ function testo(x,max){
   if(typeof x!=="string"||!x.trim())return null;
   var l=Array.from(x.trim());if(l.length<=max)return l.join("");
   return l.slice(0,max).join("").replace(/\s+\S*$/,"")+"…"}
-function niente(l){return l.every(function(x){return /^(no|niente|nulla|nessun[oa]?|[-–—\/]+)( (di )?(particolare|speciale)| in particolare| oggetto| requisito| capacità)?[\s.!;:]*$/i.test(x)})}
+function niente(l){return l.every(function(x){return /^(no|niente|nulla|nessun[oa]?|[-–—\/]+)( (di )?(particolare|speciale)| in particolare| oggetto| requisito| capacità)?[\s.!;:]*$/i.test(x)||/^nessun[oa]? (esperienza|competenza|capacità|abilità|preparazione|requisito)( (necessari[oa]|richiest[oa]|particolare|precedente|specific[oa]|pregress[oa]|di base))*[\s.!;:]*$/i.test(x)})}
 function applicaMaestri(rows){
   var cambiato=false,prima=JSON.stringify([D.corsi,D.tag]);
   /* si riparte sempre dai testi della pagina: due letture di fila non si mescolano */

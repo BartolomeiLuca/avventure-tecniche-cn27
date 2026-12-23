@@ -21,11 +21,20 @@ function prepara(){
   return pronto}
 
 function hex(h){return PDFLib.rgb(parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255)}
-function minuscola(t){return t.charAt(0).toLowerCase()+t.slice(1)}
+/* «DPI» e simili restano come sono */
+function minuscola(t){return /^\S[A-ZÀ-Ý0-9]/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1)}
 /* la parte iniziale di un testo, fino alla fine di una parola */
 function corto(t,q){if(q>=1)return t;var n=Math.max(40,Math.floor(t.length*q));return t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,"").replace(/[\s.,;:]+$/,"")+"…"}
 /* segni che il carattere non ha: si scrivono a parole, perché un «almeno» che sparisce cambia il requisito */
-function segniAParole(t){return t.replace(/≥\s*/g,"almeno ").replace(/≤\s*/g,"al massimo ").replace(/≈\s*/g,"circa ").replace(/≠\s*/g,"diverso da ").replace(/[−‐‑]/g,"-").replace(/[→⇒]/g,"»")}
+function segniAParole(t){
+  function parola(p){return function(m,off){return (off?" ":"")+p+" "}}
+  return t.replace(/⩾/g,"≥").replace(/⩽/g,"≤")
+    .replace(/(\d+)\s*≤\s*([^≤≥<>\d]+?)\s*≤\s*(\d+)/g,"$2 da $1 a $3")
+    .replace(/\s*≥\s*/g,parola("almeno")).replace(/\s*≤\s*/g,parola("al massimo")).replace(/\s*≈\s*/g,parola("circa")).replace(/\s*≠\s*/g,parola("diverso da"))
+    /* un divieto disegnato, se sparisce, diventa il suo contrario */
+    .replace(/\s*(?:🚫|⛔|❌|🚷|🚳|🚭|📵|❎|✖|✗|✘)\ufe0f?\s*/gu,parola("NO:"))
+    .replace(/(\d)?([⅓⅔⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞])/g,function(m,n,f){return (n?n+" ":"")+f.normalize("NFKD").replace("⁄","/")})
+    .replace(/∞/g,"infinito").replace(/√/g,"radice di ").replace(/[−‐‑]/g,"-").replace(/[→⇒]/g,"»")}
 function senzaPunto(t){return t.replace(/[.\s]+$/,"")}
 /* rettangolo con raggi: alto-sinistra, alto-destra, basso-destra, basso-sinistra */
 function rett(x,y,w,h,r){
@@ -206,7 +215,8 @@ window.creaKit=function(D){
           F[p]={font:f[i],pulisci:function(t){return Array.from(segniAParole(String(t).normalize("NFC")).replace(/[\s\u200b]+/g," ")).filter(function(c){return ok[c.codePointAt(0)]}).join("")}}});
         var adesso=new Date(),info={scala:{}};
         doc.setTitle("Kit Reparto, Avventure Tecniche CN27");doc.setLanguage("it-IT");doc.setCreationDate(adesso);
-        D=Object.assign({},D,{__segni:R.S});
+        /* sui testi interi, prima di dividerli in parole */
+        D=Object.assign({},D,{__segni:R.S,corsi:D.corsi.map(function(c){return JSON.parse(JSON.stringify(c),function(k,v){return typeof v==="string"&&k!=="id"?segniAParole(v):v})})});
         info.cr=foglioCR(new Foglio(doc,F,R.S,210,297));info.legami=foglioLegami(new Foglio(doc,F,R.S,210,297));
         for(var i=0;i<D.corsi.length;i+=4){var g=new Foglio(doc,F,R.S,297,210);
           D.corsi.slice(i,i+4).forEach(function(c,j){if(j)g.linea(j*74.25,0,j*74.25,210,.2,LIN,true);info.scala[c.id]=Math.round(carta(g,D,c,j*74.25)*100)/100})}

@@ -199,8 +199,8 @@ function foglioLegami(g){
     var yy=g.testo(p[1],x+13,y,w-13,11.5,{f:800,i:1.3});yy=g.testo(p[2],x+13,yy+.4,w-13,T,{i:I});y=g.testo(p[3],x+13,yy+.8,w-13,T,{f:700,i:I})+3});
   g.linea(x,y,x+w,y,.3,LIN);
   y=g.testo("Trovare un collegamento non basta: la pattuglia deve saperlo spiegare. Nel riquadro «Il nostro filo» del passaporto scrive una frase completa, per esempio: «Abbiamo scelto questi corsi perché vogliamo tornare in Reparto capaci di raccontare quello che viviamo». Il filo deve tenere anche con le seconde e le terze scelte, perché la pattuglia non sa ancora quali tre corsi farà. Se la pattuglia preferisce un corso che non si collega agli altri, può sceglierlo lo stesso.",x,y+3,w,T,{i:I});
-  y=titCR(g,"Che cosa deve controllare il Capo Reparto prima dell’iscrizione",x,y+6,w);
-  y=puntiCR(g,[[["«Per partecipare dovete».",700],["Questa parte della carta dice che cosa deve saper fare ogni ragazzo, per esempio nuotare per 50 metri. Controllate che valga per tutti i ragazzi della pattuglia. Se anche uno solo non può, la pattuglia sceglie un altro corso. Quando iscrivete la pattuglia, siete voi a confermarlo.",500]],
+  y=titCR(g,"Che cosa deve controllare il Capo Reparto prima di inviare le scelte",x,y+6,w);
+  y=puntiCR(g,[[["«Per partecipare dovete».",700],["Questa parte della carta dice che cosa deve saper fare ogni ragazzo, per esempio nuotare per 50 metri. Controllate che valga per tutti i ragazzi della pattuglia. Se anche uno solo non può, la pattuglia sceglie un altro corso. Quando inviate le scelte, siete voi a confermarlo.",500]],
     [["«Cosa mettere nello zaino».",700],["Questa parte della carta dice quali oggetti la pattuglia deve portare da casa. Senza quegli oggetti la pattuglia non può partecipare al corso. Se la pattuglia non li ha, potete aiutarla a trovarli o a farseli prestare.",500]],
     "Se una di queste due parti non compare sulla carta, per quel corso non dovete controllarla."],x,y,w);
   y=titCR(g,"Se avete meno di 90 minuti",x,y+4,w);

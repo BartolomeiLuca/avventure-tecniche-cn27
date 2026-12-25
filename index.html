@@ -336,7 +336,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
   <label for="b-filo">Il nostro filo: perché questi corsi, insieme?</label>
   <p class="hint" id="b-filo-h">Scrivete una frase intera. Per esempio: «Vogliamo tornare in Reparto capaci di raccontare quello che viviamo». Deve andare bene anche se farete le seconde o le terze scelte.</p>
   <textarea id="b-filo" maxlength="300" aria-describedby="b-filo-h"></textarea>
-  <label for="b-mese">Cosa porteremo nel nostro Reparto tra un mese grazie a questi corsi?</label>
+  <label for="b-mese">Cosa porteremo nel nostro Reparto grazie a questi corsi?</label>
   <p class="hint" id="b-mese-h">Pensate a una cosa che gli altri potranno vedere, usare o imparare da voi.</p>
   <textarea id="b-mese" maxlength="300" aria-describedby="b-mese-h"></textarea>
 </div>
@@ -2401,7 +2401,7 @@ function riepilogo(){
         L.push("    Livello della pattuglia: "+(st.l?st.l+" su 3 ("+D.livello.scala[st.l-1].t+")":"da indicare"));
         if(st.x&&st.x.trim())L.push("    Ci servirebbe: "+st.x.trim())}}
     L.push("")});
-  [["filo","Il nostro filo: perché questi corsi, insieme?"],["mese","Cosa porteremo nel nostro Reparto tra un mese grazie a questi corsi?"]].forEach(function(q){
+  [["filo","Il nostro filo: perché questi corsi, insieme?"],["mese","Cosa porteremo nel nostro Reparto grazie a questi corsi?"]].forEach(function(q){
     L.push(q[1]);L.push("    "+(FILO[q[0]].replace(/\s+/g," ").trim()||"da scrivere"));L.push("")});
   L.push("Pattuglia: ____________   Reparto: ____________   Data del CdP: ____________");
   return L.join("\n")}

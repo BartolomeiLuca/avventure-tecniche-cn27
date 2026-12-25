@@ -157,7 +157,7 @@ function passaporto(g,y0){
   y=g.testo([["Ci servirebbe, solo per i corsi Erranti:",700],["pensate al vostro ultimo campo. Che cosa non ha funzionato? Per esempio: «accendere il fuoco quando piove». Se non vi viene in mente niente, lasciate in bianco.",500]],x,y,w,8);
   /* due domande sull'insieme dei corsi: una volta sola, non per ogni contesto */
   y+=1.6;var hh=y0+143.5-y,mw=(w-3)/2;
-  ["Il nostro filo: perché questi corsi, insieme?","Cosa porteremo nel nostro Reparto tra un mese grazie a questi corsi?"].forEach(function(t,i){
+  ["Il nostro filo: perché questi corsi, insieme?","Cosa porteremo nel nostro Reparto grazie a questi corsi?"].forEach(function(t,i){
     var bx=x+i*(mw+3);g.forma(rett(bx,y,mw,hh,2),INK);g.forma(rett(bx+.5,y+.5,mw-1,hh-1,1.5),"#ffffff");
     g.testo(t,bx+3,y+1.8,mw-6,8.3,{f:700,i:1.25})})}
 

@@ -316,13 +316,31 @@ label.lvl{cursor:pointer}
 textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;resize:vertical;color:var(--ink)}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
 .msg{font-size:14px;color:var(--muted)}
+.due label{display:block;font-weight:700}.due p{margin:4px 0 8px}
+.due textarea{min-height:84px;font:inherit;margin-bottom:16px}.due textarea:last-child{margin-bottom:0}
 </style>
 <p class="intro">Qui il Consiglio di Pattuglia mette in ordine le sue idee. La bozza resta solo su questo telefono o computer. Quando avete deciso, il Capo Pattuglia la copia nell'App CN27.</p>
-<ol class="bsteps"><li>Scegliete tre corsi per contesto, in ordine: il primo è il preferito.</li><li>Completate la scheda di ogni corso: livello ed eventuali capacità.</li><li>Copiate il riepilogo: vi serve per scrivere le scelte nell'App CN27.</li></ol>
+<ol class="bsteps"><li>Scegliete tre corsi per contesto, in ordine: il primo è il preferito.</li><li>Completate la scheda di ogni corso: livello ed eventuali capacità.</li><li>Scrivete che cosa unisce i vostri corsi e che cosa porterete in Reparto.</li><li>Copiate il riepilogo: vi serve per scrivere le scelte nell'App CN27.</li></ol>
 <h2 class="bh"><span>1</span>Le vostre scelte</h2>
 <div class="slots" id="slots"></div>
 <div id="livsec" hidden></div>
-<h2 class="bh"><span id="nstep3">3</span>Riepilogo per l'App CN27</h2>
+<h2 class="bh"><span id="nstepf">3</span>Che cosa unisce i vostri corsi</h2>
+<p class="bsub">Sono le stesse due domande del passaporto di carta. Non scrivete nomi di persone.</p>
+<details class="fold">
+  <summary>Uno sguardo d'insieme: i colori e i legami tra i corsi</summary>
+  <div class="areas" id="bozza-aree"></div>
+  <p class="hint" id="bozza-nota"></p>
+  <ul class="pairs" id="bozza-leg"></ul>
+</details>
+<div class="summary due">
+  <label for="b-filo">Il nostro filo: perché questi corsi, insieme?</label>
+  <p class="hint" id="b-filo-h">Scrivete una frase intera. Per esempio: «Vogliamo tornare in Reparto capaci di raccontare quello che viviamo». Deve andare bene anche se farete le seconde o le terze scelte.</p>
+  <textarea id="b-filo" maxlength="300" aria-describedby="b-filo-h"></textarea>
+  <label for="b-mese">Cosa porteremo nel nostro Reparto tra un mese grazie a questi corsi?</label>
+  <p class="hint" id="b-mese-h">Pensate a una cosa che gli altri potranno vedere, usare o imparare da voi.</p>
+  <textarea id="b-mese" maxlength="300" aria-describedby="b-mese-h"></textarea>
+</div>
+<h2 class="bh"><span id="nstep3">4</span>Riepilogo per l'App CN27</h2>
 <p class="bsub">Il Capo Pattuglia scrive queste scelte nell'App CN27. Se non può usare l'app, lo fa insieme al Capo Reparto.</p>
 <div class="summary">
   <div class="actions" style="margin:0 0 10px">
@@ -333,12 +351,6 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
   <details class="fold" style="margin:0"><summary>Vedi il riepilogo</summary>
   <textarea id="riepilogo" readonly aria-label="Riepilogo della bozza"></textarea></details>
 </div>
-<details class="fold">
-  <summary>Uno sguardo d'insieme: i colori e i legami tra i corsi</summary>
-  <div class="areas" id="bozza-aree"></div>
-  <p class="hint" id="bozza-nota"></p>
-  <ul class="pairs" id="bozza-leg"></ul>
-</details>
 </section>
 
 <section id="v-info" hidden>
@@ -363,6 +375,7 @@ textarea{width:100%;min-height:210px;padding:10px;border:1px solid var(--line);b
       <li>Per alcuni corsi bisogna saper fare una cosa, per esempio nuotare. La trovate in «Per partecipare dovete». Deve valere per tutti voi. Se sulla scheda questa voce non c'è, il Maestro non l'ha ancora scritta oppure non serve niente di particolare.</li>
       <li>Per qualche corso serve un oggetto, per esempio una macchina fotografica. Lo trovate in «Cosa mettere nello zaino». Senza quell'oggetto la pattuglia non può partecipare: se non l'avete, parlatene con il vostro Capo Reparto prima di scegliere. Il telefono si può portare solo se serve per l'attività. Borraccia e cappellino non sono scritti, perché si portano sempre.</li>
       <li>Per ogni corso dite quanto siete già bravi, da 1 a 3. Vi aiutano tre domande. Per i corsi Erranti potete dire anche che cosa vi servirebbe davvero imparare, per esempio accendere il fuoco quando piove.</li>
+      <li>Alla fine scrivete il vostro filo, cioè che cosa unisce i corsi che avete scelto. Poi scrivete che cosa porterete nel vostro Reparto. Si fa nella bozza.</li>
       <li>Questa pagina serve a conoscere i corsi e a preparare la scelta. Dopo il Consiglio di Pattuglia il Capo Pattuglia copia le scelte nell'App CN27. Il Capo Reparto le controlla e le invia. Se qualcosa non va, le rimanda alla pattuglia.</li>
     </ul>
   </div>
@@ -2094,6 +2107,11 @@ var liv={};try{var rl=localStorage.getItem(KEYL);if(rl){var l0=JSON.parse(rl)||{
 Object.keys(liv).forEach(function(id){var a=liv[id];a.x=a.t.filter(function(x){return typeof x==="string"&&x}).concat(a.x||[]).join("; ").slice(0,120);delete a.t});
 /* solo negli Erranti la pattuglia può dire che cosa le servirebbe: i Capi Corso partono da lì */
 function erranti(c){return c.ctx==="Erranti"}
+/* le due domande del passaporto: stanno nella pagina fissa, quindi un aggiornamento dei corsi non le tocca */
+var KEYF="cn27_at_filo_v1",FILO={filo:"",mese:""};
+try{var rf=JSON.parse(localStorage.getItem(KEYF)||"{}")||{};["filo","mese"].forEach(function(k){if(typeof rf[k]==="string")FILO[k]=rf[k].slice(0,300)})}catch(e){}
+function saveFilo(){try{localStorage.setItem(KEYF,JSON.stringify(FILO))}catch(e){}}
+["filo","mese"].forEach(function(k){var t=$("#b-"+k);t.value=FILO[k];t.addEventListener("input",function(){FILO[k]=t.value;saveFilo();refresh()})});
 function saveLiv(){try{localStorage.setItem(KEYL,JSON.stringify(liv))}catch(e){}}
 function livOf(id){if(!liv[id])liv[id]={l:0,x:""};return liv[id]}
 var chips={};
@@ -2213,7 +2231,7 @@ function toggle(id){
 var bassoT;function alert2(m){var n=$("#basso");n.textContent=m;n.hidden=false;clearTimeout(bassoT);bassoT=setTimeout(function(){n.hidden=true},7000)}
 
 /* prima di cancellare una bozza con dentro qualcosa si chiede */
-function sicuri(m,anche){return !(CTX.some(function(k){return state.bozza[k].length})||anche&&Object.keys(liv).some(function(id){return liv[id].l||liv[id].x}))||window.confirm(m)}
+function sicuri(m,anche){return !(CTX.some(function(k){return state.bozza[k].length})||anche&&(FILO.filo.trim()||FILO.mese.trim()||Object.keys(liv).some(function(id){return liv[id].l||liv[id].x})))||window.confirm(m)}
 
 /* percorsi */
 var pf={area:null};
@@ -2345,7 +2363,7 @@ function renderBozza(){
     S.appendChild(col)});
   var LS=$("#livsec"),ap={};LS.querySelectorAll("details.cc").forEach(function(d){var o=d.querySelector("details.opt");ap[d.dataset.id]=[d.open,!!o&&o.open]});LS.textContent="";var fl=[];chips={};
   CTX.forEach(function(k){state.bozza[k].forEach(function(id){if(by[id].livello||(by[id].req&&by[id].req.length))fl.push(by[id])})});
-  LS.hidden=!fl.length;$("#nstep3").textContent=fl.length?"3":"2";
+  LS.hidden=!fl.length;$("#nstepf").textContent=fl.length?"3":"2";$("#nstep3").textContent=fl.length?"4":"3";
   if(fl.length){var h2=el("h2","bh");h2.innerHTML="<span>2</span>Completate i corsi";LS.appendChild(h2);
     LS.appendChild(el("p","bsub","Una scheda per ogni corso scelto. Aprite quella da completare."));
     var hw=el("div","howto");hw.appendChild(el("b",null,"Come si sceglie il livello"));hw.appendChild(el("p",null,"Quanto siete già bravi, da 1 a 3? Non è un voto: serve ai Capi Corso per partire dal punto giusto."));hw.appendChild(el("p",null,D.livello.come));hw.appendChild(el("p","hint",D.livello.regola));LS.appendChild(hw);
@@ -2383,6 +2401,8 @@ function riepilogo(){
         L.push("    Livello della pattuglia: "+(st.l?st.l+" su 3 ("+D.livello.scala[st.l-1].t+")":"da indicare"));
         if(st.x&&st.x.trim())L.push("    Ci servirebbe: "+st.x.trim())}}
     L.push("")});
+  [["filo","Il nostro filo: perché questi corsi, insieme?"],["mese","Cosa porteremo nel nostro Reparto tra un mese grazie a questi corsi?"]].forEach(function(q){
+    L.push(q[1]);L.push("    "+(FILO[q[0]].replace(/\s+/g," ").trim()||"da scrivere"));L.push("")});
   L.push("Pattuglia: ____________   Reparto: ____________   Data del CdP: ____________");
   return L.join("\n")}
 
@@ -2390,7 +2410,7 @@ $("#copia").addEventListener("click",function(){
   var t=$("#riepilogo").value;
   function fallback(){var ta=$("#riepilogo");ta.focus();ta.select();toast("Selezionato: copialo con il tuo comando di copia.")}
   try{navigator.clipboard.writeText(t).then(function(){toast("Copiato.")},fallback)}catch(e){fallback()}});
-$("#svuota").addEventListener("click",function(){if(!sicuri("Svuotate la bozza? I corsi scelti e i livelli si cancellano e non si possono recuperare.",true))return;CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();save();renderAll();toast("Bozza svuotata.")});
+$("#svuota").addEventListener("click",function(){if(!sicuri("Svuotate la bozza? I corsi scelti, i livelli e le vostre risposte si cancellano e non si possono recuperare.",true))return;CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();["filo","mese"].forEach(function(k){FILO[k]="";$("#b-"+k).value=""});saveFilo();save();renderAll();toast("Bozza svuotata.")});
 
 /* info */
 function renderInfo(){

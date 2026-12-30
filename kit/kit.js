@@ -206,7 +206,7 @@ function foglioLegami(g){
   y=titCR(g,"Se avete meno di 90 minuti",x,y+4,w);
   y=g.testo("Qualche giorno prima, mandate ai ragazzi il link at27.it e chiedete a ognuno di scegliere a casa i tre corsi che gli piacciono e quello che non vorrebbe fare. In Reparto cominciate dal secondo momento dell’attività.",x,y,w,T,{i:I});
   y=titCR(g,"Dopo l’attività",x,y+4,w);
-  y=g.testo("Parlate delle scelte con ogni ptg/eqp. Poi una persona della ptg/eqp, non per forza il Capo Ptg/Eqp, ha una settimana per fare l’iscrizione su app.cngei.it (se non è ancora aperta, la settimana parte dall’apertura). Voi ricevete un avviso: controllate le scelte e confermate. Se qualcosa non va, non confermate e parlatene insieme. Poi vi arriva una mail di riepilogo. Le scelte sono preferenze: il posto non è garantito. I post-it rossi non si scrivono sul sito. Conservate i passaporti di carta.",x,y,w,T,{i:I});
+  y=g.testo("Parlate delle scelte con ogni ptg/eqp. Poi una persona della ptg/eqp, non per forza il Capo Ptg/Eqp, fa l’iscrizione su app.cngei.it, entro il giorno in cui si chiude. Voi ricevete un avviso: controllate le scelte e confermate. Se qualcosa non va, non confermate e parlatene insieme. Poi vi arriva una mail di riepilogo. Le scelte sono preferenze: il posto non è garantito. I post-it rossi non si scrivono sul sito. Conservate i passaporti di carta.",x,y,w,T,{i:I});
   return y}
 
 window.creaKit=function(D){

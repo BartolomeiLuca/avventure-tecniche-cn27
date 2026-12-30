@@ -333,7 +333,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 <nav class="top" id="top" aria-label="Pagine del catalogo">
     <div class="tabs" role="tablist" id="tabs">
       <button class="tab" role="tab" id="t-home" aria-selected="true" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
-      <button class="tab" role="tab" id="t-catalogo" aria-selected="false" data-v="catalogo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 7l-1 11M20 7l1 11"/></svg>Carte</button>
+      <button class="tab" role="tab" id="t-catalogo" aria-selected="false" data-v="catalogo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2"/><path d="M4 7l-1 11M20 7l1 11"/></svg>Corsi</button>
       <button class="tab" role="tab" id="t-percorsi" aria-selected="false" data-v="percorsi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg>Percorsi</button>
       <button class="tab" role="tab" id="t-missione" aria-selected="false" data-v="missione"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1-.5-2-1-3 3 1 5 3.5 5 6.5A7 6 0 0 1 5 15c0-5 6-6 7-12z"/></svg>Impresa</button>
       <button class="tab" role="tab" id="t-bozza" aria-selected="false" data-v="bozza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Passaporto <span class="n" id="cnt">0</span></button>
@@ -353,13 +353,13 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 <h2><svg class="titolo" viewBox="0 0 350 82" role="img" aria-label="Osate"><text class="osate" x="0" y="75" textLength="350" lengthAdjust="spacingAndGlyphs">OSATE</text></svg></h2>
 </div>
 <div class="fascia"><svg class="titolo" viewBox="0 0 350 30" role="img" aria-label="Coraggiosamente"><text class="motto" x="0" y="26" textLength="350" lengthAdjust="spacingAndGlyphs">CORAGGIOSAMENTE</text></svg></div>
-<p class="sub">Nove carte per la vostra pattuglia/equipaggio.</p>
+<p class="sub">Tre giorni, tre corsi.<br>Quali saranno i vostri?</p>
 </div>
 <div class="porte" id="ctxcards"></div>
 <div class="basso-home">
 <button class="gioco" id="go-mis2" type="button">Non sapete scegliere? Giocate!</button>
 <div class="passa" id="passa-home"></div>
-<p class="sotto"><button class="more2" id="go-cat" type="button">Guardate tutte le 24 carte</button><button class="more2" id="go-perc" type="button">Guardate i 14 percorsi</button></p>
+<p class="sotto"><button class="more2" id="go-cat" type="button">Guardate tutti i 24 corsi</button><button class="more2" id="go-perc" type="button">Guardate i 14 percorsi</button></p>
 <p class="cr">Quando avete scelto, raccontatelo al vostro Capo Reparto.</p>
 <div class="kit" id="kit-box" hidden><div><h3>Per i Capi Reparto: il kit da stampare</h3><p>Due fogli per voi, con l'attività di 90 minuti e i modi per collegare i corsi, le 24 carte dei corsi e i passaporti di pattuglia/equipaggio. Nove pagine A4, solo fronte. Di passaporti ce ne sono due per foglio: con quattro pattuglie/equipaggi stampate l'ultima pagina due volte.</p><p class="hint">Il PDF si crea adesso, con i testi del catalogo di oggi. Scaricatelo poco prima di stampare.</p><p id="kit-msg" role="status" aria-live="polite"></p></div><button class="btn pri" id="kit-btn" type="button">Scarica il kit (PDF)</button></div>
 <p class="sitefoot">Campo Nazionale CNGEI 2027. Qui guardate i corsi e ne parlate tra voi e con il Capo Reparto. Quando avete scelto, uno di voi va su <a href="https://app.cngei.it">app.cngei.it</a> e vi iscrive. Il Capo Reparto controlla e approva. Quali corsi farete lo saprete più avanti.</p>
@@ -367,7 +367,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 </section>
 
 <section id="v-catalogo" hidden>
-<h2 class="tv">Le carte</h2>
+<h2 class="tv">I corsi</h2>
 <input class="search" id="q" type="search" placeholder="Cercate un corso o una specialità" aria-label="Cercate un corso o una specialità">
 <details class="filtri" id="filtri"><summary id="filtri-t">Filtri</summary><div class="filters">
   <div class="frow" id="f-ctx"><span class="flabel">Contesto</span></div>
@@ -380,7 +380,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 
 <section id="v-percorsi" hidden>
 <h2 class="tv">Percorsi</h2>
-<p class="intro">Al campo farete tre corsi in tre giorni, uno per contesto. Un percorso è un gruppo di tre carte che stanno bene insieme. Sono idee, non ordini: potete seguirle, cambiarle o fare di testa vostra. Se un corso piace a troppi, qui trovate che cosa scegliere al suo posto.</p>
+<p class="intro">Al campo farete tre corsi in tre giorni, uno per contesto. Un percorso è un gruppo di tre corsi che stanno bene insieme. Sono idee, non ordini: potete seguirle, cambiarle o fare di testa vostra. Se un corso piace a troppi, qui trovate che cosa scegliere al suo posto.</p>
 <div class="notice" style="margin-bottom:14px"><p><strong>Non sapete da dove partire?</strong> Giocate l'Impresa di Ptg/Eqp: sei domande, un minuto l'una. Alla fine trovate i corsi più adatti a voi. <button class="btn pri" id="go-mis" type="button" style="margin-left:6px">Giocate l'Impresa</button></p></div>
 <div class="frow" id="p-filter" style="margin-bottom:12px"></div>
 <p class="count" id="p-count"></p>
@@ -395,11 +395,11 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 <section id="v-bozza" hidden>
 <h2 class="tv">Passaporto</h2>
 <p class="intro">Qui il Consiglio di Ptg/Eqp mette in ordine le sue idee. Quello che scrivete resta su questo telefono o computer, finché non lo condividete voi.</p>
-<ol class="bsteps"><li>Scegliete tre carte per contesto. La prima è quella che volete di più.</li><li>Completate ogni carta.</li><li>Scrivete che cosa le unisce.</li><li>Mettete al sicuro il passaporto: mandate il link nella chat della pattuglia/equipaggio.</li><li>Quando vi iscrivete, copiate il riepilogo.</li></ol>
+<ol class="bsteps"><li>Scegliete tre corsi per contesto. Il primo è quello che volete di più.</li><li>Completate ogni corso.</li><li>Scrivete che cosa li unisce.</li><li>Mettete al sicuro il passaporto: mandate il link nella chat della pattuglia/equipaggio.</li><li>Quando vi iscrivete, copiate il riepilogo.</li></ol>
 <div class="passa" id="passa-bozza"></div>
 <div class="portalo">
   <h3>Portatelo con voi</h3>
-  <p>Il link riapre il passaporto su un altro telefono. Dentro ci sono le vostre carte e le vostre frasi: mandatelo solo alla vostra pattuglia/equipaggio e al Capo Reparto. Nelle frasi non scrivete nomi di persone.</p>
+  <p>Il link riapre il passaporto su un altro telefono. Dentro ci sono i vostri corsi e le vostre frasi: mandatelo solo alla vostra pattuglia/equipaggio e al Capo Reparto. Nelle frasi non scrivete nomi di persone.</p>
   <div class="actions"><button class="btn pri" id="manda" type="button">Mandate il passaporto</button><button class="btn" id="qr-b" type="button" aria-expanded="false">Mostrate il QR</button></div>
   <p class="msg" id="manda-msg" role="status"></p>
   <input class="txt-link" id="manda-link" readonly hidden aria-label="Link del passaporto">
@@ -417,7 +417,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
   <ul class="pairs" id="bozza-leg"></ul>
 </details>
 <div class="summary due">
-  <label for="b-filo">Perché proprio queste carte?</label>
+  <label for="b-filo">Perché proprio questi corsi?</label>
   <p class="hint" id="b-filo-h">Scrivete una frase intera, per esempio: «Vogliamo imparare a raccontare quello che viviamo». Deve andare bene anche se vi toccherà la seconda o la terza scelta.</p>
   <textarea id="b-filo" maxlength="300" aria-describedby="b-filo-h"></textarea>
   <label for="b-mese">Che cosa porteremo al nostro Reparto?</label>
@@ -458,7 +458,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
   </div>
   <div>
     <h2>Bisogna saper fare qualcosa?</h2>
-    <p>Per certi corsi sì, per esempio nuotare. Lo trovate sulla carta e deve valere per tutti voi.</p>
+    <p>Per certi corsi sì, per esempio nuotare. Lo trovate scritto nel corso e deve valere per tutti voi.</p>
   </div>
   <div>
     <h2>E lo zaino?</h2>
@@ -1574,7 +1574,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
     "AV2",
     "CR4"
    ],
-   "q": "Che cosa potete smettere di sprecare in Reparto?"
+   "q": "Se foste un fiume, che cosa chiedereste al vostro Reparto?"
   },
   {
    "n": "Scintille",
@@ -2175,7 +2175,7 @@ function legame(a,b){
   if(ar.length)return {k:"area",t:"stesso colore: "+ar.map(function(x){return D.aree[x].col.toLowerCase()+" ("+D.aree[x].n+")"}).join(", ")};
   return null}
 function collegamenti(c){
-  var box=el("div","coll");box.appendChild(el("h4",null,"Carte che vanno d'accordo con questa"));
+  var box=el("div","coll");box.appendChild(el("h4",null,"Corsi che vanno d'accordo con questo"));
   var any=false;
   CTX.forEach(function(k){
     if(k===c.ctx)return;
@@ -2262,7 +2262,7 @@ function card(c){
     if(inBozza(c.id)){var ok=el("span","preso","\u2713");ok.setAttribute("aria-hidden","true");t.appendChild(ok);t.appendChild(el("span","sr",", nel passaporto"))}
     return t}
   var d=el("article","card aperta "+cl(c.ctx));d.id="c-"+c.id;
-  var su=el("button","indietro","\u2190 Tutte le carte");su.type="button";su.dataset.chiudi=c.id;d.appendChild(su);
+  var su=el("button","indietro","\u2190 Tutti i corsi");su.type="button";su.dataset.chiudi=c.id;d.appendChild(su);
   var hd=el("div","capo");hd.appendChild(esaCorso(c));hd.appendChild(el("h3",null,c.n));if(nomeCorso(c))hd.appendChild(el("span","uff",nomeCorso(c)));
   var dv=el("div","dove");dv.appendChild(segno("c_"+c.ctx,"p",24));dv.appendChild(document.createTextNode(c.ctx+" · "+D.contesti[c.ctx].dur));hd.appendChild(dv);
   var sp=el("div","specs");c.s.forEach(function(s,i){sp.appendChild(specChip(s,i===0))});hd.appendChild(sp);
@@ -2288,7 +2288,7 @@ function card(c){
   var ft=el("div","card-f");
   var ch=el("button","btn","Chiudi");ch.type="button";ch.dataset.chiudi=c.id;
   var btn=el("button","btn");btn.type="button";btn.dataset.id=c.id;
-  var on=inBozza(c.id);btn.textContent=on?"Rimettete a posto la carta":"Prendete questa carta";if(on)btn.classList.add("on");
+  var on=inBozza(c.id);btn.textContent=on?"Togliete questo corso":"Scegliete questo corso";if(on)btn.classList.add("on");
   btn.setAttribute("aria-pressed",on?"true":"false");
   ft.appendChild(btn);ft.appendChild(ch);d.appendChild(ft);return d}
 
@@ -2309,7 +2309,7 @@ function renderGrid(){
   var l=D.corsi.filter(match),attivi=[state.ctx,state.area,state.tipo].filter(Boolean).length;
   $("#filtri-t").textContent="Filtri"+(attivi?" ("+attivi+")":"");
   $("#count").textContent=l.length+(l.length===1?" corso":" corsi")+" su "+D.corsi.length;
-  if(!l.length){g.appendChild(el("div","empty","Qui non c'è nessuna carta. Togliete un filtro o cercate un'altra parola."));return}
+  if(!l.length){g.appendChild(el("div","empty","Qui non c'è nessun corso. Togliete un filtro o cercate un'altra parola."));return}
   CTX.forEach(function(k){
     var suoi=l.filter(function(c){return c.ctx===k});if(!suoi.length)return;
     var h=el("div","sez "+cl(k));h.appendChild(el("h3",null,k));h.appendChild(el("p",null,MOTTI[k]));g.appendChild(h);
@@ -2362,7 +2362,7 @@ function renderPaths(){
     d.appendChild(ad);
     d.appendChild(el("p","hint",ar.length+(ar.length===1?" colore":" colori")+" di specialità · fatica "+fatica({basso:"Basso",medio:"Medio",alto:"Alto"}[fisLabel(p)])));
     if(p.q){var q=el("p","pq");q.appendChild(el("b",null,"Chiedetevi"));q.appendChild(document.createTextNode(p.q));d.appendChild(q)}
-    var b=el("button","btn");b.type="button";b.textContent="Prendete queste tre carte";b.addEventListener("click",function(){if(!sicuri("Nel passaporto ci sono già dei corsi. Se partite da questo percorso, i suoi tre corsi prendono il loro posto. Continuate?"))return;
+    var b=el("button","btn");b.type="button";b.textContent="Scegliete questi tre corsi";b.addEventListener("click",function(){if(!sicuri("Nel passaporto ci sono già dei corsi. Se partite da questo percorso, i suoi tre corsi prendono il loro posto. Continuate?"))return;
       CTX.forEach(function(k){state.bozza[k]=[]});p.c.forEach(function(id){state.bozza[by[id].ctx].push(id)});save();renderAll();show("bozza")});
     d.appendChild(b);P.appendChild(d)})}
 $("#go-mis").addEventListener("click",function(){show("missione")});
@@ -2425,7 +2425,7 @@ function renderMis(){
   var R=misResult();
   B.appendChild(el("p","mis-k","Impresa compiuta"));
   B.appendChild(el("h2","res-title","Siete "+R.p1+" e "+R.p2+"."));
-  B.appendChild(el("p",null,"Ecco tre carte per ogni contesto. La prima è la più adatta a voi."));
+  B.appendChild(el("p",null,"Ecco tre corsi per ogni contesto. Il primo è il più adatto a voi."));
   CTX.forEach(function(k){
     var g=el("div","res-ctx");g.appendChild(el("h3",null,k));
     R.picks[k].forEach(function(c,i){
@@ -2503,7 +2503,7 @@ function riepilogo(){
         L.push("    Livello della pattuglia/equipaggio: "+(st.l?st.l+" su 3 ("+D.livello.scala[st.l-1].t+")":"da indicare"));
         if(st.x&&st.x.trim())L.push("    Ci servirebbe: "+st.x.trim())}}
     L.push("")});
-  [["filo","Perché proprio queste carte?"],["mese","Che cosa porteremo al nostro Reparto?"]].forEach(function(q){
+  [["filo","Perché proprio questi corsi?"],["mese","Che cosa porteremo al nostro Reparto?"]].forEach(function(q){
     L.push(q[1]);L.push("    "+(FILO[q[0]].replace(/\s+/g," ").trim()||"da scrivere"));L.push("")});
   L.push("Quanti siete: ____");
   L.push("Pattuglia/Equipaggio: ____________   Reparto: ____________   Data del CdP: ____________");
@@ -2513,7 +2513,7 @@ $("#copia").addEventListener("click",function(){
   var t=$("#riepilogo").value;
   function fallback(){var ta=$("#riepilogo");ta.focus();ta.select();toast("Selezionato: copialo con il tuo comando di copia.")}
   try{navigator.clipboard.writeText(t).then(function(){toast("Copiato.")},fallback)}catch(e){fallback()}});
-$("#svuota").addEventListener("click",function(){if(!sicuri("Svuotate il passaporto? Le carte e le risposte spariscono per sempre.",true))return;CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();["filo","mese"].forEach(function(k){FILO[k]="";$("#b-"+k).value=""});saveFilo();save();renderAll();toast("Passaporto svuotato.")});
+$("#svuota").addEventListener("click",function(){if(!sicuri("Svuotate il passaporto? I corsi e le risposte spariscono per sempre.",true))return;CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();["filo","mese"].forEach(function(k){FILO[k]="";$("#b-"+k).value=""});saveFilo();save();renderAll();toast("Passaporto svuotato.")});
 
 /* info */
 function renderInfo(){
@@ -2521,7 +2521,7 @@ function renderInfo(){
   CTX.forEach(function(k){var b=el("div","ctxbox");b.style.borderTop="6px solid "+kcol(k);var bt=el("b","ctxt");bt.style.display="flex";bt.appendChild(segnoCtx(k));bt.appendChild(document.createTextNode(k));b.appendChild(bt);b.appendChild(el("span",null,D.contesti[k].d));C.appendChild(b)});
   var L=$("#legend");L.textContent="";
   var r1=el("div","specs");Object.keys(D.aree).forEach(function(a){var s=el("span","sp");s.style.borderColor="var(--"+colClass(a)+")";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(nomeArea(a)));r1.appendChild(s)});
-  L.appendChild(el("p",null,"Il colore della carta dice il contesto: viola Erranti, arancio Avamposto, verde acqua Crocevia. L’esagono dice di che colore è la specialità:"));L.appendChild(r1);
+  L.appendChild(el("p",null,"Il colore dello sfondo dice il contesto: viola Erranti, arancio Avamposto, verde acqua Crocevia. L’esagono dice di che colore è la specialità:"));L.appendChild(r1);
   var r2=el("div","specs");var a=el("span","sp verde");a.appendChild(el("span","ring"));a.appendChild(document.createTextNode("Cerchietto verde: tecniche scout"));r2.appendChild(a);
   var b=el("span","sp gialla");b.appendChild(el("span","ring"));b.appendChild(document.createTextNode("Cerchietto giallo: interessi personali"));r2.appendChild(b);
   L.appendChild(el("p",null,"Il cerchietto dentro dice di che tipo è:"));L.appendChild(r2)}
@@ -2553,7 +2553,7 @@ function renderHome(){
 /* il passaporto: nove posti, tre per contesto */
 function passaporto(box){
   box.textContent="";
-  var te=el("div","testa-p");te.appendChild(el("h3",null,"Le vostre carte"));var n=el("div","conta",String(total()));n.appendChild(el("small",null,"/9"));n.setAttribute("aria-label",total()+" di 9");te.appendChild(n);box.appendChild(te);
+  var te=el("div","testa-p");te.appendChild(el("h3",null,"I vostri corsi"));var n=el("div","conta",String(total()));n.appendChild(el("small",null,"/9"));n.setAttribute("aria-label",total()+" di 9");te.appendChild(n);box.appendChild(te);
   CTX.forEach(function(k){
     box.appendChild(el("div","fila-n",k));var f=el("div","fila "+cl(k));
     for(var i=0;i<3;i++){var id=state.bozza[k][i],t=el("button","timbro"+(id?" pieno":""));t.type="button";
@@ -2623,21 +2623,21 @@ function copiaLink(u){
   function aMano(){var i=$("#manda-link");i.hidden=false;i.value=u;i.focus();i.select();dici("Copiate il link qui sotto e incollatelo nella chat.")}
   try{navigator.clipboard.writeText(u).then(function(){dici("Link copiato. Incollatelo nella chat.")},aMano)}catch(e){aMano()}}
 $("#manda").addEventListener("click",function(){
-  if(!pieno()){dici("Prima scegliete almeno una carta.");return}
+  if(!pieno()){dici("Prima scegliete almeno un corso.");return}
   var u=linkPassaporto(true);
   if(navigator.share)navigator.share({title:"Il nostro passaporto",text:"Il passaporto della nostra pattuglia/equipaggio",url:u}).then(function(){dici("")},function(e){if(!e||e.name!=="AbortError")copiaLink(u)});
   else copiaLink(u)});
 $("#qr-b").addEventListener("click",function(){
   var box=$("#qr-box"),b=this;
   if(!box.hidden){chiudiLink();return}
-  if(!pieno()){dici("Prima scegliete almeno una carta.");return}
+  if(!pieno()){dici("Prima scegliete almeno un corso.");return}
   (window.qrcode?Promise.resolve():new Promise(function(si,no){var sc=document.createElement("script");sc.src="kit/qrcode.js";sc.onload=si;sc.onerror=no;document.head.appendChild(sc)})).then(function(){
     /* un QR troppo fitto non si legge da uno schermo: in quel caso porta carte e livelli, le frasi viaggiano col link */
     var u=linkPassaporto(true),corto=u.length>600;if(corto)u=linkPassaporto(false);
     var q=window.qrcode(0,"M");q.addData(u);q.make();var n=q.getModuleCount(),d="";
     for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))d+="M"+(c+4)+" "+(r+4)+"h1v1h-1z";
     box.innerHTML='<svg viewBox="0 0 '+(n+8)+' '+(n+8)+'" role="img" aria-label="QR del passaporto" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path fill="#000" d="'+d+'"/></svg>';
-    box.appendChild(el("p",null,"Inquadratelo con la fotocamera dell'altro telefono."+(corto?" Il QR porta le carte e i livelli. Per le frasi usate il link.":"")));
+    box.appendChild(el("p",null,"Inquadratelo con la fotocamera dell'altro telefono."+(corto?" Il QR porta i corsi e i livelli. Per le frasi usate il link.":"")));
     box.hidden=false;b.setAttribute("aria-expanded","true");box.scrollIntoView({block:"center"})},function(){dici("Non riesco a preparare il QR. Usate il link.")})});
 function route(h){
   if(h.indexOf("p=")===0){arriva(h.slice(2));return true}

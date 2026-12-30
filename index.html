@@ -315,6 +315,10 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 #qr-box{margin-top:12px;text-align:center}
 #qr-box svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto 8px;border-radius:12px}
 
+/* sotto i 16 punti l'iPhone ingrandisce la pagina quando si tocca un campo */
+.search,.liv .txt,.txt-link,textarea,#riepilogo{font-size:16px}
+@media (max-width:359px){.search{padding:12px 14px}.search::placeholder{font-size:14px}}
+
 /* come funziona */
 .info{display:grid;gap:20px}
 .info>div{padding:18px}

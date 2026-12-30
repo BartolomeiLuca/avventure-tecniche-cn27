@@ -6,7 +6,11 @@
 "use strict";
 var K=72/25.4,PT=1/K; /* mm in punti, punti in mm */
 var INK="#1b2427",GRI="#4c585b",LIN="#8b9799";
-var COL={Erranti:"#8e4fb0",Avamposto:"#d65a0f",Crocevia:"#007c89"};
+var COL={Erranti:"#8a4aac",Avamposto:"#d65a0f",Crocevia:"#007c89"};
+var SCU={Erranti:"#552a6d",Avamposto:"#92390a",Crocevia:"#004c55"}; /* per i titoletti: si leggono anche in grigio */
+/* esagono dell'area PEG, come sul sito: pieno, una luce in alto a sinistra */
+var AREE={CA:["#283583","#4a59b0"],CO:["#3fa535","#6cc262"],CR:["#e9ae23","#edb937"],IC:["#cd1719","#e2494a"]};
+var NOTTE="#14404a",ORO="#ffd23f";
 var CTX=["Crocevia","Avamposto","Erranti"];
 var base=(document.currentScript&&document.currentScript.src||"kit/kit.js").replace(/kit\.js.*$/,"");
 var pronto=null;
@@ -75,50 +79,59 @@ Foglio.prototype={
     var q=qrcode(0,"M"),d="";q.addData(url);q.make();var n=q.getModuleCount();
     for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c)){var e=c;while(e+1<n&&q.isDark(r,e+1))e++;d+="M"+c+" "+r+"L"+(e+1)+" "+r+"L"+(e+1)+" "+(r+1)+"L"+c+" "+(r+1)+"Z";c=e}
     this.forma(d,"#000000",x,y,lato/n)},
+  /* esagono largo «l» con il bordo bianco e il pittogramma al centro */
+  esagono:function(area,n,x,y,l){
+    var c=AREE[area]||["#6c7f85","#93a3a8"],e="M50 0L100 28.9L100 86.6L50 115.5L0 86.6L0 28.9Z",k=l/100;
+    this.forma(e,"#ffffff",x,y,k);var i=l*.055;
+    this.forma(e,c[0],x+i,y+i*1.155,k*.89);
+    this.forma("M50 0L100 28.9L0 72L0 28.9Z",c[1],x+i,y+i*1.155,k*.89);
+    var s=l*.66;this.segno(n,x+(l-s)/2,y+(l*1.155-s)/2,s,"#ffffff")},
+  /* fascia scura con il titolo, per i fogli dei Capi Reparto e il passaporto */
+  fascia:function(t,x,y,w,h,c){this.forma(rett(x,y,w,h,3),NOTTE);this.forma(rett(x,y+h-1.6,w,1.6,[0,0,1.6,1.6]),ORO);this.scrivi(t.toUpperCase(),x+5,y+(h-1.6)/2+c*.35*PT,800,c,"#ffffff");return y+h},
   scatola:function(ctx,x,y,w,h,bordo,testa,corpo){ /* cornice del contesto con la fascia in alto */
     var col=COL[ctx],r=3.5;this.forma(rett(x,y,w,h,r),col);
     this.forma(rett(x+bordo,y+testa,w-2*bordo,h-testa-bordo,[0,0,r-bordo,r-bordo]),"#ffffff");
-    this.segno("c_"+ctx,x+3.6,y+testa/2-2.8,5.6,"#ffffff",24);
-    this.scrivi(ctx,x+11.4,y+testa/2+corpo*.35*PT,700,corpo,"#ffffff")}
+    var ty=Math.min(testa,9);this.segno("c_"+ctx,x+3.6,y+ty/2-2.6,5.2,"#ffffff",24);
+    this.scrivi(ctx.toUpperCase(),x+10.8,y+ty/2+corpo*.35*PT,800,corpo,"#ffffff")}
 };
 
 function carta(g,D,c,x0){
   var W=74.25,x=x0+4.5,y=5,w=W-9,h=200,ix=x+4.3,iw=w-8.6,fondo=y+h-3.9,piede=17,limite=fondo-piede-5;
-  g.scatola(c.ctx,x,y,w,h,1.1,10.1,11);
+  g.scatola(c.ctx,x,y,w,h,1.1,31,11);
   /* piede: fatica e codice */
   var py=fondo-piede,li={Basso:1,Medio:2,Alto:3}[c.fisico]||0,i;
   g.testo([["Fatica:",500],[{Basso:"poca",Medio:"media",Alto:"tanta"}[c.fisico]||"",700]],ix,py+1,34,8);
-  for(i=0;i<3;i++){g.forma(rett(ix+i*5.4,py+5.4,4.6,2,.5),INK);if(i>=li)g.forma(rett(ix+i*5.4+.3,py+5.7,4,1.4,.3),"#ffffff")}
+  for(i=0;i<3;i++){g.forma(rett(ix+i*5.4,py+5.4,4.6,2,.5),COL[c.ctx]);if(i>=li)g.forma(rett(ix+i*5.4+.3,py+5.7,4,1.4,.3),"#ffffff")}
   g.testo("Scheda completa",ix,py+8.6,34,8,{f:700});
   if(!c.fonteA)g.testo("Testo di esempio",ix,py+12.6,35,6.2,{col:GRI,i:1.2});
   g.qr("https://at27.it/#corso-"+c.id,ix+iw-piede,py,piede);
   /* corpo: si riduce solo se i testi non ci stanno */
   function corpo(k){
-    var yy=y+13.2,P=9.1*k,t=16.1;
-    g.segno(D.__segni.corsi[c.id],ix-.4,yy,14.5);
-    var tw=iw-t-.8,cn=15,righe=function(){g.muto2=g.muto;g.muto=true;var a=g.testo(c.n,0,0,tw,cn,{f:800,i:1.02});g.muto=g.muto2;return a};
-    while(cn>9&&(c.n.split(/\s+/).some(function(p){return g.larg(p,800,cn)>tw})||righe()>11.5))cn-=.5;
+    var yy=y+9.2,P=9.1*k,t=20.5;
+    g.esagono((D.spec[c.s[0]]||[])[1],D.__segni.corsi[c.id],ix-.6,yy-.4,17.4);
+    var tw=iw-t+1.6,cn=14.5,righe=function(){g.muto2=g.muto;g.muto=true;var a=g.testo(c.n,0,0,tw,cn,{f:800,i:1.02});g.muto=g.muto2;return a};
+    while(cn>8.5&&(c.n.split(/\s+/).some(function(p){return g.larg(p,800,cn)>tw})||righe()>14.5))cn-=.5;
     /* con un titolo del Maestro, accanto alla sigla resta il nome del corso nell'elenco ufficiale */
-    var uff=c.id+(c.n0&&c.n0.toLowerCase()!==c.n.toLowerCase()?" · "+c.n0:""),cu=uff===c.id?15:9.5;while(cu>6.5&&g.larg(uff,700,cu)>tw)cu-=.25;
-    var ht=righe()+cu*1.02*PT,ty=yy+Math.max(0,(14.5-ht)/2);
-    ty=g.testo(uff,ix+t+.6,ty,tw,cu,{f:cu<15?700:800,i:1.02});ty=g.testo(c.n,ix+t+.6,ty,tw,cn,{f:800,i:1.02});
-    yy=Math.max(yy+14.5,ty)+2;
-    function blocco(tit,txt){yy=g.testo(tit,ix,yy+1.6*k,iw,P,{f:700,i:1.27});yy=g.testo(txt,ix,yy,iw,P,{i:1.27})}
+    var uff=c.id+(c.n0&&c.n0.toLowerCase()!==c.n.toLowerCase()?" · "+c.n0:""),cu=8;while(cu>6&&g.larg(uff,700,cu)>tw)cu-=.25;
+    var ht=righe()+cu*1.2*PT,ty=yy+Math.max(0,(19.3-ht)/2);
+    ty=g.testo(c.n,ix+t-1.6,ty,tw,cn,{f:800,i:1.02,col:"#ffffff"});g.testo(uff,ix+t-1.6,ty+.5,tw,cu,{f:700,i:1.02,col:"#ffffff"});
+    yy=y+31+2.6;
+    function blocco(tit,txt){yy=g.testo(tit,ix,yy+1.6*k,iw,P,{f:800,i:1.27,col:SCU[c.ctx]});yy=g.testo(txt,ix,yy,iw,P,{i:1.27})}
     function filetto(){yy+=2.4*k;g.linea(ix,yy,ix+iw,yy,.4,COL[c.ctx]);yy+=1.9*k}
     /* etichette: servono a collegare i corsi fra loro, quindi stanno in alto e tutte alla stessa altezza */
     var et=Object.keys(D.tag[c.id]||{}).map(function(t){return D.missione.perche[t]}).filter(Boolean),ex=ix,eh=4.9;
     et.forEach(function(t){var l=g.larg(t,700,7.6)+4;if(ex>ix&&ex+l>ix+iw+.01){ex=ix;yy+=eh+1}
-      g.forma(rett(ex,yy,l,eh,eh/2),COL[c.ctx]);g.forma(rett(ex+.35,yy+.35,l-.7,eh-.7,eh/2-.35),"#ffffff");
-      g.scrivi(t,ex+2,yy+eh/2+7.6*.35*PT,700,7.6);ex+=l+1.2});
+      g.forma(rett(ex,yy,l,eh,eh/2),COL[c.ctx]);
+      g.scrivi(t,ex+2,yy+eh/2+7.6*.35*PT,700,7.6,"#ffffff");ex+=l+1.2});
     if(et.length)yy+=eh+1.8;
     yy=g.testo(corto(c.cosa||"",q),ix,yy,iw,P,{i:1.27});
     if(c.output)blocco("Che cosa vi portate a casa:",corto(c.output,q));
     var req=c.req||[]; /* i «Niente» li ha già tolti il catalogo: qui non si toglie nessun requisito */
     if(req.length)blocco("Per partecipare dovete:",req.map(function(r){return minuscola(senzaPunto(r)).replace("muoversi","muovervi")}).join("; "));
     if(c.porta&&c.porta.length)blocco("Nello zaino mettete:",c.porta.map(senzaPunto).join("; "));
-    if(c.q&&c.q.length){filetto();yy=g.testo("Scoprite il vostro livello",ix,yy,iw,P,{f:700,i:1.27});
+    if(c.q&&c.q.length){filetto();yy=g.testo("Scoprite il vostro livello",ix,yy,iw,P,{f:800,i:1.27,col:SCU[c.ctx]});
       c.q.forEach(function(d,n){yy+=.7*k;g.testo((n+1)+".",ix,yy,4,8.8*k,{f:800,i:1.25});yy=g.testo(d,ix+4,yy,iw-4,8.8*k,{i:1.25})})}
-    filetto();yy=g.testo("La prova di PO che vi vale",ix,yy,iw,P,{f:700,i:1.27})+1.2*k;
+    filetto();yy=g.testo("La prova di PO che vi vale",ix,yy,iw,P,{f:800,i:1.27,col:SCU[c.ctx]})+1.2*k;
     function spec(s,etich,sx,sw,lato,cc,f){
       var n=D.__segni.spec[s],off=n?lato+1.8:0;while(cc>5.5&&etich.split(/\s+/).some(function(p){return g.larg(p,f,cc)>sw-off}))cc-=.25;g.muto2=g.muto;g.muto=true;var a=g.testo(etich,0,0,sw-off,cc,{f:f,i:1.15});g.muto=g.muto2;
       var alt=Math.max(n?lato:0,a);if(n)g.segno(n,sx,yy+(alt-lato)/2,lato);g.testo(etich,sx+off,yy+(alt-a)/2,sw-off,cc,{f:f,i:1.15});return alt}
@@ -138,12 +151,12 @@ function carta(g,D,c,x0){
 
 function passaporto(g,y0){
   var x=7,w=196,y=y0+6;
-  g.segno("passaporto",x-1.3,y,9);g.scrivi("Passaporto",x+9,y+6.8,800,15);
-  var a=x+9+g.larg("Passaporto",800,15)+5,l=(x+w-a-5)/2;
+  g.fascia("Passaporto",x,y-1,52,10,13);
+  var a=x+57,l=(x+w-a-5)/2;
   ["Ptg/Eqp","Reparto"].forEach(function(t,i){var xx=a+i*(l+5);g.scrivi(t,xx,y+5.6,700,8,GRI);g.linea(xx,y+7.4,xx+l,y+7.4,.3)});
   y+=12;var cw=(w-6)/3,ch=83;
   CTX.forEach(function(c,i){
-    var cx=x+i*(cw+3),yy=y+8.6,n;g.scatola(c,cx,y,cw,ch,1,9.5,11);
+    var cx=x+i*(cw+3),yy=y+8.6,n;g.scatola(c,cx,y,cw,ch,1,9,12);
     for(n=1;n<=3;n++){
       g.scrivi(n+"ª",cx+3.4,yy+8.6,700,10);g.linea(cx+9.6,yy+8.8,cx+cw-3.4,yy+8.8,.3);
       g.scrivi("Livello",cx+9.6,yy+13.5,700,7.5);
@@ -167,11 +180,11 @@ var PASSI=[
   ["30′","La ptg/eqp compila il passaporto.","Per ogni contesto la ptg/eqp sceglie tre corsi e li mette in ordine di preferenza. Per ogni corso risponde alle tre domande scritte sulla carta e segna il proprio livello. Per i corsi Erranti può scrivere anche che cosa le servirebbe davvero: chiedetele che cosa non ha funzionato all’ultimo campo. Poi cerca che cosa unisce i corsi scelti, come spiegato nella pagina seguente. Lo scrive nel riquadro «Perché proprio questi corsi?».","Se la ptg/eqp non sa spiegare perché ha scelto quei corsi, aiutatela con le domande qui sotto."],
   ["20′","Le ptg/eqp si raccontano le scelte.","Ogni ptg/eqp ha 2 minuti per presentare al Reparto i corsi scelti e spiegare che cosa li unisce.","Segnatevi i corsi scelti da più ptg/eqp: per quei corsi le seconde e le terze preferenze saranno importanti."]];
 var X0=14,WCR=182,TCR=10,ICR=1.33;
-function titCR(g,t,xx,yy,ww){return g.testo(t,xx,yy,ww,12.5,{f:800,i:1.3})+1.2}
+function titCR(g,t,xx,yy,ww){return g.testo(t,xx,yy,ww,12.5,{f:800,i:1.3,col:"#006873"})+1.2}
 function puntiCR(g,l,xx,yy,ww){l.forEach(function(p){g.scrivi("•",xx+.6,yy+TCR*(ICR/2+.35)*PT,700,TCR);yy=g.testo(p,xx+4.5,yy,ww-4.5,TCR,{i:ICR})+1});return yy}
 function foglioCR(g){
   var x=X0,w=WCR,y=12,T=TCR,I=ICR;
-  y=g.testo("Per il Capo Reparto: l’attività",x,y,w,21,{f:800,i:1.1});
+  y=g.fascia("Per il Capo Reparto: l’attività",x,y-2,w,12.5,16);
   y=g.testo("L’attività dura 90 minuti. Ogni pattuglia/equipaggio (in breve ptg/eqp) sceglie i suoi corsi da sola, senza che decida un adulto, e alla fine sa spiegare perché.",x,y+2,w,T,{i:I});
   y=titCR(g,"Prima di cominciare: il lancio",x,y+5,w);
   y=g.testo("Prima di tirare fuori le carte, fate un lancio di 10 minuti: chi non sa di che cosa si parla sceglie a caso. Raccontate che al Campo Nazionale 2027 ci sono le Avventure Tecniche, tre giornate in cui si impara una tecnica facendola. Una è al Crocevia, fuori dal campo. Una è all’Avamposto, un’area attrezzata del campo. Una è con gli Erranti, i Capi Corso che vengono nel vostro sottocampo. Ogni ptg/eqp sceglie nove corsi, tre per contesto.",x,y,w,T,{i:I});
@@ -181,7 +194,7 @@ function foglioCR(g){
     "Un passaporto per ogni ptg/eqp. Ogni foglio ne ha due: se serve, ristampate l’ultima pagina.",
     "Tre post-it verdi e uno rosso per ogni ragazzo, le penne e un orologio."],x,y,w);
   y=titCR(g,"Come si svolge",x,y+4,w)+.6;
-  PASSI.forEach(function(p){g.linea(x,y,x+w,y,.3,LIN);y+=2.4;g.scrivi(p[0],x,y+4.9,800,15);
+  PASSI.forEach(function(p){g.linea(x,y,x+w,y,.3,LIN);y+=2.4;g.scrivi(p[0],x,y+4.9,800,15,"#ad4508");
     var yy=g.testo([[p[1],800],[p[2],500]],x+17,y,w-17,T,{i:I});y=g.testo(p[3],x+17,yy+.5,w-17,T,{f:700,i:I})+2.4});
   y=titCR(g,"Tre domande da fare a una ptg/eqp che si blocca",x,y+3,w);
   y=puntiCR(g,["Che cosa vi ha fatto scegliere questo corso?","Chi, nella ptg/eqp, non ha ancora detto la sua?","Se questo corso fosse già pieno, quale scegliereste al suo posto?"],x,y,w);
@@ -192,7 +205,7 @@ function foglioCR(g){
   return y}
 function foglioLegami(g){
   var x=X0,w=WCR,y=12,T=TCR,I=ICR;
-  y=g.testo("Per il Capo Reparto: come collegare i corsi",x,y,w,21,{f:800,i:1.1});
+  y=g.fascia("Per il Capo Reparto: come collegare i corsi",x,y-2,w,12.5,16);
   y=g.testo("Al campo ogni ptg/eqp farà tre corsi, uno per contesto. Tre corsi collegati fra loro lasciano di più di tre corsi scelti a caso, perché quello che si impara in uno serve anche negli altri. Sulle carte la ptg/eqp trova tre modi per collegarli.",x,y+2,w,T,{i:I});
   y+=5;
   [["1","Le etichette","Sotto il titolo di ogni carta ci sono tre etichette. Le ha scelte il Maestro che prepara il corso e dicono che cosa farà la ptg/eqp: per esempio «Costruire» o «Raccontare». La ptg/eqp cerca un’etichetta che si ripete in corsi di contesti diversi.","Esempio: la ptg/eqp trova «Raccontare» su una carta di Erranti, su una di Avamposto e su una di Crocevia. Questi tre corsi hanno qualcosa in comune: in tutti e tre si prepara una storia per qualcuno."],

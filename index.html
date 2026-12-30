@@ -116,27 +116,28 @@ section .notice{margin:0 0 16px}
 .porte{margin-top:0}
 .porta{position:relative;display:block;width:100%;text-align:left;border:0;margin-top:-22px;border-radius:26px 26px 0 0;padding:18px 20px 36px;color:#fff;background:linear-gradient(175deg,var(--l),var(--m) 48%,var(--d));box-shadow:0 -10px 20px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.55)}
 .porta .nome{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;font-size:clamp(30px,10vw,40px);letter-spacing:-1px;text-transform:uppercase;line-height:1.15;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.porta .freccia svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
 .porta .freccia{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(160deg,#fff,#d5dfe1);box-shadow:0 5px 0 rgba(0,0,0,.28),4px 12px 14px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--d);text-shadow:none}
 .porta .pics{display:flex;justify-content:space-between;margin-top:16px}
 .porta .pics .pitto{width:58px;height:58px;filter:drop-shadow(1px 3px 2px rgba(0,0,0,.4))}
 .basso-home{position:relative;margin-top:-22px;border-radius:26px 26px 0 0;background:#0d2a32;padding:26px 16px 10px;box-shadow:0 -10px 20px rgba(0,0,0,.4)}
 .gioco{display:block;width:100%;border:0;border-radius:999px;padding:14px 16px;margin:0 0 24px;font-weight:800;font-size:18px;text-transform:uppercase;color:var(--ink);background:linear-gradient(180deg,#ffe27a,#ffc933 60%,#e99f0c);box-shadow:0 6px 0 #a86f00,4px 12px 18px rgba(0,0,0,.4)}
-.sotto{display:flex;gap:22px;flex-wrap:wrap;margin:8px 0}
-.cr{font-weight:600;margin:0 0 14px}
-.sitefoot{margin:28px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);color:#bcd3d8;font-size:13px}
+.sotto{display:flex;gap:6px 22px;flex-wrap:wrap;justify-content:center;margin:0 0 6px}
+.dopo{font-weight:600;margin:0 0 14px;text-align:center}
+.sitefoot{text-align:center;text-wrap:balance;margin:22px auto 0;max-width:640px;padding-top:14px;border-top:1px solid rgba(255,255,255,.2);color:#bcd3d8;font-size:13px}
 .kit{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px;margin-bottom:16px}
 .kit>div{flex:1 1 280px}.kit h3{font-size:19px;margin-bottom:6px}.kit p{margin:0 0 6px}
 
 /* le vostre carte (passaporto) */
 .passa{margin:0 0 14px}
-.passa .testa-p{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
-.passa h3{font-size:clamp(28px,9vw,40px);line-height:1;text-transform:uppercase}
-.passa .conta{font-weight:800;color:#ffd75c;font-size:clamp(46px,15vw,70px);line-height:1;text-shadow:0 3px 0 #9a6a00;white-space:nowrap}
+.passa .testa-p{display:flex;justify-content:flex-start;align-items:baseline;gap:14px;margin-bottom:12px}
+.passa h3{font-size:clamp(21px,6.6vw,36px);line-height:1;text-transform:uppercase;white-space:nowrap}
+.passa .conta{font-weight:800;color:#ffd75c;font-size:clamp(32px,10vw,54px);line-height:1;text-shadow:0 3px 0 #9a6a00;white-space:nowrap;font-variant-numeric:lining-nums}
 .passa .conta small{font-size:.4em}
 .fila-n{font-size:19px;font-weight:800;margin:14px 0 10px;text-transform:uppercase}
 .fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3.5vw,16px)}
 .timbro{min-height:142px;border-radius:18px;border:0;padding:0;background:rgba(0,0,0,.30);box-shadow:inset 0 6px 12px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:30px;font-weight:800;color:var(--l);min-width:0}
-.timbro.pieno{color:#fff;border:4px solid #f4f7f8;background:linear-gradient(160deg,var(--l),var(--m) 48%,var(--d));box-shadow:0 4px 0 #8b9da1,4px 11px 14px rgba(0,0,0,.4);padding:8px 4px;transform:rotate(-2.5deg)}
+.timbro.pieno{color:#fff;border:4px solid #f4f7f8;background:linear-gradient(160deg,var(--l),var(--m) 48%,var(--d));box-shadow:0 4px 0 #8b9da1,4px 11px 14px rgba(0,0,0,.4);padding:18px 4px 8px;justify-content:flex-start;transform:rotate(-2.5deg)}
 .timbro.pieno:nth-child(2){transform:rotate(2.5deg)}
 .timbro .hex{--w:52px}
 .timbro span.nm{font-size:11.5px;line-height:1.15;text-align:center;hyphens:auto;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
@@ -223,10 +224,10 @@ section .notice{margin:0 0 16px}
 .path .filo{color:var(--muted);font-weight:500}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .steps li{display:flex;min-width:0}
-.minic{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:4px solid #fff;border-radius:18px;padding:10px 4px;color:#fff;background:linear-gradient(160deg,var(--l),var(--m) 48%,var(--d));box-shadow:0 4px 0 #8b9da1,3px 9px 12px rgba(0,0,0,.3)}
+.minic{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;border:4px solid #fff;border-radius:18px;padding:10px 1px;color:#fff;background:linear-gradient(160deg,var(--l),var(--m) 48%,var(--d));box-shadow:0 4px 0 #8b9da1,3px 9px 12px rgba(0,0,0,.3)}
 .minic .dove{font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
 .minic .hex{--w:54px}
-.minic b{font-size:12px;line-height:1.15;hyphens:auto;max-width:100%}
+.minic b{font-size:clamp(10px,2.8vw,11px);line-height:1.15;max-width:100%}
 .pq{font-size:14px;border-left:4px solid var(--accent);padding:2px 0 2px 10px}
 .pq b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .path .sp{border-width:2px;font-size:12px}
@@ -325,6 +326,68 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 .ctxbox b{font-size:18px;display:flex;gap:8px;align-items:center}
 .legend{display:grid;gap:10px}
 .testa{display:flex;gap:12px;align-items:center}
+.portalo .actions .btn{flex:1 1 220px}
+
+/* telefoni stretti: meno margini, perché i nomi restino interi */
+@media (max-width:359px){
+  .path{padding:14px 10px}.steps{gap:5px}.minic b{font-size:9.8px}
+  .fila{gap:8px}.timbro span.nm{font-size:10.2px}.timbro.pieno{padding:18px 2px 8px}
+}
+/* tablet: i tre contesti stanno affiancati */
+@media (min-width:700px){
+  main{max-width:860px}
+  section{padding:0 24px}
+  #v-home{padding:0}
+  .hero-in,.hero .fascia svg{max-width:460px}
+  .hero .fascia{margin-left:-40px;margin-right:-40px}
+  .hero .sub{max-width:none;font-size:20px}
+  .porte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:-22px}
+  .porta{margin-top:0;padding:18px 16px 50px}
+  .porta .nome{font-size:clamp(23px,3.1vw,34px)}
+  .porta .freccia{width:36px;height:36px}
+  .porta .freccia svg{width:18px;height:18px}
+  .porta .pics .pitto{width:44px;height:44px}
+  .basso-home{padding:28px 24px 10px}
+  .gioco{max-width:460px;margin-left:auto;margin-right:auto}
+  .gioco br{display:none}
+  .gruppi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .gruppi .fila{grid-template-columns:minmax(0,1fr);gap:12px}
+  .timbro{flex-direction:row;justify-content:flex-start;gap:10px;min-height:76px;padding:0 10px}
+  .timbro:not(.pieno){justify-content:center}
+  .timbro.pieno{padding:8px 10px;transform:none}
+  .timbro.pieno:nth-child(2){transform:none}
+  .timbro .hex{--w:44px}
+  .timbro span.nm{font-size:13px;text-align:left;hyphens:manual}
+  #v-catalogo{max-width:960px;margin:0 auto}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card.aperta{max-width:720px;width:100%;justify-self:center}
+  .paths{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .slots{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .slot{grid-template-columns:auto minmax(0,1fr);}
+  .slot .mini{grid-column:1/-1;justify-content:flex-end}
+  .info{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .info>div:nth-last-child(-n+2){grid-column:1/-1}
+  .ctxgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #v-missione{max-width:720px;margin:0 auto}
+}
+/* computer e tablet di traverso: il menu sale in alto */
+@media (min-width:900px){
+  main{max-width:1160px;padding:60px 0 48px}
+  .top{top:0;bottom:auto;padding-bottom:0;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 -1px 0 rgba(255,255,255,.2)}
+  .tabs{max-width:900px}
+  .tab{flex-direction:row;justify-content:center;gap:8px;min-height:60px;font-size:14px}
+  .tab .n{position:static;margin-left:-2px}
+  #basso{bottom:20px}
+  .hero{border-radius:0 0 34px 34px;padding-bottom:58px}
+  .porte{gap:16px;padding:0 24px}
+  .porta{border-radius:26px}
+  .porta .nome{font-size:clamp(28px,2.7vw,36px)}
+  .basso-home{margin-top:22px;border-radius:30px;box-shadow:none}
+}
+@media (min-width:1100px){
+  .slot{grid-template-columns:auto minmax(0,1fr) auto}
+  .slot .mini{grid-column:auto}
+}
 </style>
 </head>
 <body>
@@ -357,10 +420,9 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 </div>
 <div class="porte" id="ctxcards"></div>
 <div class="basso-home">
-<button class="gioco" id="go-mis2" type="button">Non sapete scegliere? Giocate!</button>
-<div class="passa" id="passa-home"></div>
+<button class="gioco" id="go-mis2" type="button">Non sapete scegliere? <br>Giocate!</button>
 <p class="sotto"><button class="more2" id="go-cat" type="button">Guardate tutti i 24 corsi</button><button class="more2" id="go-perc" type="button">Guardate i 14 percorsi</button></p>
-<p class="cr">Quando avete scelto, raccontatelo al vostro Capo Reparto.</p>
+<p class="dopo">Quando avete scelto, raccontatelo al vostro Capo Reparto.</p>
 <div class="kit" id="kit-box" hidden><div><h3>Per i Capi Reparto: il kit da stampare</h3><p>Due fogli per voi, con l'attività di 90 minuti e i modi per collegare i corsi, le 24 carte dei corsi e i passaporti di pattuglia/equipaggio. Nove pagine A4, solo fronte. Di passaporti ce ne sono due per foglio: con quattro pattuglie/equipaggi stampate l'ultima pagina due volte.</p><p class="hint">Il PDF si crea adesso, con i testi del catalogo di oggi. Scaricatelo poco prima di stampare.</p><p id="kit-msg" role="status" aria-live="polite"></p></div><button class="btn pri" id="kit-btn" type="button">Scarica il kit (PDF)</button></div>
 <p class="sitefoot">Campo Nazionale CNGEI 2027. Qui guardate i corsi e ne parlate tra voi e con il Capo Reparto. Quando avete scelto, uno di voi va su <a href="https://app.cngei.it">app.cngei.it</a> e vi iscrive. Il Capo Reparto controlla e approva. Quali corsi farete lo saprete più avanti.</p>
 </div>
@@ -2064,7 +2126,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
   ],
   "regola": "Siate sinceri: un livello basso non è una brutta cosa. Se non siete d'accordo, scegliete il più basso. Così nessuno resta indietro.",
   "desiderataIntro": "Che cosa è andato storto al vostro ultimo campo? Scrivetelo in una riga, senza nomi di persone. I Capi Corso proveranno a partire da lì. Potete anche lasciare vuoto.",
-  "reqIntro": "Questo deve valere per ognuno di voi. Se anche uno solo non lo sa fare, scegliete un'altra carta.",
+  "reqIntro": "Questo deve valere per ognuno di voi. Se anche uno solo non lo sa fare, scegliete un altro corso.",
   "rimando": "Per questo corso la pattuglia/equipaggio indica il suo livello, da 1 a 3. Se vuole, dice anche che cosa le servirebbe davvero imparare. Si fa nel passaporto, dove trovate le domande per decidere.",
   "rimandoSolo": "Per questo corso la pattuglia/equipaggio indica il suo livello, da 1 a 3. Si fa nel passaporto, dove trovate anche le domande per decidere.",
   "come": "Rispondete alle tre domande, dalla più facile alla più difficile. Dite «sì» solo se vale per quasi tutti, non solo per i più bravi. Al primo «no» fermatevi. Nessun «sì» o uno solo: livello 1. Due: livello 2. Tre: livello 3. Le domande vi aiutano, però decidete voi."
@@ -2546,7 +2608,7 @@ function renderHome(){
   var C=$("#ctxcards");C.textContent="";
   CTX.forEach(function(k){
     var d=el("button","porta "+cl(k));d.type="button";
-    var n=el("span","nome",k),f=el("span","freccia","\u2192");f.setAttribute("aria-hidden","true");n.appendChild(f);d.appendChild(n);
+    var n=el("span","nome",k),f=el("span","freccia");f.setAttribute("aria-hidden","true");f.innerHTML='<svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg>';n.appendChild(f);d.appendChild(n);
     var p=el("span","pics");PORTE[k].forEach(function(x){p.appendChild(segno(x))});d.appendChild(p);
     d.addEventListener("click",function(){apriContesto(k)});C.appendChild(d)});
   var V=$("#ventaglio").children;["vela","artigianato","fuochismo"].forEach(function(x,i){V[i].textContent="";V[i].appendChild(segno(x))})}
@@ -2554,13 +2616,14 @@ function renderHome(){
 function passaporto(box){
   box.textContent="";
   var te=el("div","testa-p");te.appendChild(el("h3",null,"I vostri corsi"));var n=el("div","conta",String(total()));n.appendChild(el("small",null,"/9"));n.setAttribute("aria-label",total()+" di 9");te.appendChild(n);box.appendChild(te);
+  var gruppi=el("div","gruppi");box.appendChild(gruppi);
   CTX.forEach(function(k){
-    box.appendChild(el("div","fila-n",k));var f=el("div","fila "+cl(k));
+    var g=el("div","gruppo");g.appendChild(el("div","fila-n",k));var f=el("div","fila "+cl(k));
     for(var i=0;i<3;i++){var id=state.bozza[k][i],t=el("button","timbro"+(id?" pieno":""));t.type="button";
       if(id){t.appendChild(esaCorso(by[id]));t.appendChild(el("span","nm",by[id].n));t.setAttribute("aria-label",(i+1)+"ª scelta: "+by[id].n);t.addEventListener("click",function(x){return function(){goTo(x)}}(id))}
       else{t.textContent=(i+1)+"ª";t.setAttribute("aria-label",k+", "+(i+1)+"ª scelta: vuota");t.addEventListener("click",function(){apriContesto(k)})}
       f.appendChild(t)}
-    box.appendChild(f)});
+    g.appendChild(f);gruppi.appendChild(g)});
   /* i vostri colori: quante carte scelte hanno una specialità di quell'area */
   var co=el("div","colori");co.appendChild(el("h4",null,"I vostri colori"));var q=el("div","quattro");
   ["CR","CO","CA","IC"].forEach(function(a){var tot=0;CTX.forEach(function(k){state.bozza[k].forEach(function(id){if(areeCorso(by[id]).indexOf(a)>=0)tot++})});
@@ -2571,7 +2634,7 @@ function buildHome(){
   $("#go-cat").addEventListener("click",function(){show("catalogo")});
   $("#go-perc").addEventListener("click",function(){show("percorsi")});
   $("#go-mis2").addEventListener("click",function(){show("missione")})}
-function renderAll(){renderGrid();renderBozza();passaporto($("#passa-home"));passaporto($("#passa-bozza"))}
+function renderAll(){renderGrid();renderBozza();passaporto($("#passa-bozza"))}
 buildFilters();buildPathFilter();renderPaths();renderMis();renderInfo();renderAll();
 /* kit da stampare: si rilegge l'app dei Maestri e si costruisce il PDF al momento. Link diretto: #kit */
 var kitInCorso=false;

@@ -85,9 +85,9 @@ Foglio.prototype={
 function carta(g,D,c,x0){
   var W=74.25,x=x0+4.5,y=5,w=W-9,h=200,ix=x+4.3,iw=w-8.6,fondo=y+h-3.9,piede=17,limite=fondo-piede-5;
   g.scatola(c.ctx,x,y,w,h,1.1,10.1,11);
-  /* piede: impegno fisico e codice */
+  /* piede: fatica e codice */
   var py=fondo-piede,li={Basso:1,Medio:2,Alto:3}[c.fisico]||0,i;
-  g.testo([["Impegno fisico",500],[c.fisico||"",700]],ix,py+1,34,8);
+  g.testo([["Fatica:",500],[{Basso:"poca",Medio:"media",Alto:"tanta"}[c.fisico]||"",700]],ix,py+1,34,8);
   for(i=0;i<3;i++){g.forma(rett(ix+i*5.4,py+5.4,4.6,2,.5),INK);if(i>=li)g.forma(rett(ix+i*5.4+.3,py+5.7,4,1.4,.3),"#ffffff")}
   g.testo("Scheda completa",ix,py+8.6,34,8,{f:700});
   if(!c.fonteA)g.testo("Testo di esempio",ix,py+12.6,35,6.2,{col:GRI,i:1.2});
@@ -112,10 +112,10 @@ function carta(g,D,c,x0){
       g.scrivi(t,ex+2,yy+eh/2+7.6*.35*PT,700,7.6);ex+=l+1.2});
     if(et.length)yy+=eh+1.8;
     yy=g.testo(corto(c.cosa||"",q),ix,yy,iw,P,{i:1.27});
-    if(c.output)blocco("Cosa vi portate a casa:",corto(c.output,q));
+    if(c.output)blocco("Che cosa vi portate a casa:",corto(c.output,q));
     var req=c.req||[]; /* i «Niente» li ha già tolti il catalogo: qui non si toglie nessun requisito */
     if(req.length)blocco("Per partecipare dovete:",req.map(function(r){return minuscola(senzaPunto(r)).replace("muoversi","muovervi")}).join("; "));
-    if(c.porta&&c.porta.length)blocco("Cosa mettere nello zaino:",c.porta.map(senzaPunto).join("; "));
+    if(c.porta&&c.porta.length)blocco("Nello zaino mettete:",c.porta.map(senzaPunto).join("; "));
     if(c.q&&c.q.length){filetto();yy=g.testo("Scoprite il vostro livello",ix,yy,iw,P,{f:700,i:1.27});
       c.q.forEach(function(d,n){yy+=.7*k;g.testo((n+1)+".",ix,yy,4,8.8*k,{f:800,i:1.25});yy=g.testo(d,ix+4,yy,iw-4,8.8*k,{i:1.25})})}
     filetto();yy=g.testo("La prova di PO che vi vale",ix,yy,iw,P,{f:700,i:1.27})+1.2*k;
@@ -157,14 +157,14 @@ function passaporto(g,y0){
   y=g.testo([["Ci servirebbe, solo per i corsi Erranti:",700],["pensate al vostro ultimo campo. Che cosa non ha funzionato? Per esempio: «accendere il fuoco quando piove». Se non vi viene in mente niente, lasciate in bianco.",500]],x,y,w,8);
   /* due domande sull'insieme dei corsi: una volta sola, non per ogni contesto */
   y+=1.6;var hh=y0+143.5-y,mw=(w-3)/2;
-  ["Il nostro filo: perché questi corsi, insieme?","Cosa porteremo nel nostro Reparto grazie a questi corsi?"].forEach(function(t,i){
+  ["Perché proprio questi corsi?","Che cosa porteremo al nostro Reparto?"].forEach(function(t,i){
     var bx=x+i*(mw+3);g.forma(rett(bx,y,mw,hh,2),INK);g.forma(rett(bx+.5,y+.5,mw-1,hh-1,1.5),"#ffffff");
     g.testo(t,bx+3,y+1.8,mw-6,8.3,{f:700,i:1.25})})}
 
 var PASSI=[
   ["20′","Ognuno sceglie da solo.","Ogni ragazzo legge tutte le carte in silenzio. Su ognuno dei 3 post-it verdi scrive un corso che gli piacerebbe fare. Sul post-it rosso scrive il corso che non vorrebbe fare e spiega il motivo in una riga.","Quando si comincia a parlare, fate iniziare i più giovani e lasciate per ultimi i più grandi."],
   ["20′","La ptg/eqp confronta le scelte.","Ogni ptg/eqp mette i propri post-it su un tavolo e li legge insieme. Cerca i corsi che piacciono a molti e quelli su cui non c’è accordo, poi ne discute.","La ptg/eqp non decide contando i voti. Chi ha scritto un corso sul post-it rosso racconta che cosa lo preoccupa."],
-  ["30′","La ptg/eqp compila il passaporto.","Per ogni contesto la ptg/eqp sceglie tre corsi e li mette in ordine di preferenza. Per ogni corso risponde alle tre domande scritte sulla carta e segna il proprio livello. Per i corsi Erranti può scrivere anche che cosa le servirebbe davvero: chiedetele che cosa non ha funzionato all’ultimo campo. Poi cerca che cosa unisce i corsi scelti, come spiegato nella pagina seguente. Lo scrive nel riquadro «Il nostro filo».","Se la ptg/eqp non sa spiegare perché ha scelto quei corsi, aiutatela con le domande qui sotto."],
+  ["30′","La ptg/eqp compila il passaporto.","Per ogni contesto la ptg/eqp sceglie tre corsi e li mette in ordine di preferenza. Per ogni corso risponde alle tre domande scritte sulla carta e segna il proprio livello. Per i corsi Erranti può scrivere anche che cosa le servirebbe davvero: chiedetele che cosa non ha funzionato all’ultimo campo. Poi cerca che cosa unisce i corsi scelti, come spiegato nella pagina seguente. Lo scrive nel riquadro «Perché proprio questi corsi?».","Se la ptg/eqp non sa spiegare perché ha scelto quei corsi, aiutatela con le domande qui sotto."],
   ["20′","Le ptg/eqp si raccontano le scelte.","Ogni ptg/eqp ha 2 minuti per presentare al Reparto i corsi scelti e spiegare che cosa li unisce.","Segnatevi i corsi scelti da più ptg/eqp: per quei corsi le seconde e le terze preferenze saranno importanti."]];
 var X0=14,WCR=182,TCR=10,ICR=1.33;
 function titCR(g,t,xx,yy,ww){return g.testo(t,xx,yy,ww,12.5,{f:800,i:1.3})+1.2}
@@ -172,10 +172,13 @@ function puntiCR(g,l,xx,yy,ww){l.forEach(function(p){g.scrivi("•",xx+.6,yy+TCR
 function foglioCR(g){
   var x=X0,w=WCR,y=12,T=TCR,I=ICR;
   y=g.testo("Per il Capo Reparto: l’attività",x,y,w,21,{f:800,i:1.1});
-  y=g.testo("Questa attività dura 90 minuti e aiuta le ptg/eqp a scegliere i corsi da sole, senza che decida un adulto. Alla fine ogni pattuglia/equipaggio (in breve ptg/eqp) ha scelto nove corsi (tre per ogni contesto) e sa spiegare perché li ha scelti.",x,y+2,w,T,{i:I});
+  y=g.testo("L’attività dura 90 minuti. Ogni pattuglia/equipaggio (in breve ptg/eqp) sceglie i suoi corsi da sola, senza che decida un adulto, e alla fine sa spiegare perché.",x,y+2,w,T,{i:I});
+  y=titCR(g,"Prima di cominciare: il lancio",x,y+5,w);
+  y=g.testo("Prima di tirare fuori le carte, fate un lancio di 10 minuti: chi non sa di che cosa si parla sceglie a caso. Raccontate che al Campo Nazionale 2027 ci sono le Avventure Tecniche, tre giornate in cui si impara una tecnica facendola. Una è al Crocevia, fuori dal campo. Una è all’Avamposto, un’area attrezzata del campo. Una è con gli Erranti, i Capi Corso che vengono nel vostro sottocampo. Ogni ptg/eqp sceglie nove corsi, tre per contesto.",x,y,w,T,{i:I});
+  y=g.testo("Chiudete con una domanda: «Che cosa vorreste saper fare, tornati dal campo?»",x,y+1,w,T,{f:700,i:I});
   y=titCR(g,"Che cosa preparare",x,y+5,w);
-  y=puntiCR(g,["Un solo mazzo di 24 carte per tutto il Reparto. Ritagliate le carte e stendetele su tre tavoli, uno per ogni contesto. Le carte restano sui tavoli e le ptg/eqp si spostano per leggerle.",
-    "Un passaporto per ogni ptg/eqp. Ogni foglio contiene due passaporti: se avete più di due ptg/eqp, stampate altre copie dell’ultima pagina.",
+  y=puntiCR(g,["Un solo mazzo di 24 carte: ritagliatele e stendetele su tre tavoli, uno per contesto.",
+    "Un passaporto per ogni ptg/eqp. Ogni foglio ne ha due: se serve, ristampate l’ultima pagina.",
     "Tre post-it verdi e uno rosso per ogni ragazzo, le penne e un orologio."],x,y,w);
   y=titCR(g,"Come si svolge",x,y+4,w)+.6;
   PASSI.forEach(function(p){g.linea(x,y,x+w,y,.3,LIN);y+=2.4;g.scrivi(p[0],x,y+4.9,800,15);
@@ -184,8 +187,8 @@ function foglioCR(g){
   y=puntiCR(g,["Che cosa vi ha fatto scegliere questo corso?","Chi, nella ptg/eqp, non ha ancora detto la sua?","Se questo corso fosse già pieno, quale scegliereste al suo posto?"],x,y,w);
   y=titCR(g,"Che cosa evitare",x,y+4,w);
   y=puntiCR(g,["Non dite quali corsi preferite voi prima che la ptg/eqp abbia deciso. Non correggete le sue scelte.",
-    "Non chiudete la discussione dicendo che un corso conviene per la prova di Progressione Orizzontale.",
-    "Se una scelta vi preoccupa, per la sicurezza o per i rapporti fra i ragazzi, parlatene in privato con il capo Ptg/Eqp. La decisione resta della ptg/eqp."],x,y,w);
+    "Non chiudete la discussione dicendo che un corso conviene per la Progressione Orizzontale.",
+    "Se una scelta vi preoccupa, parlatene in privato con il Capo Ptg/Eqp. Decide la ptg/eqp."],x,y,w);
   return y}
 function foglioLegami(g){
   var x=X0,w=WCR,y=12,T=TCR,I=ICR;
@@ -198,10 +201,10 @@ function foglioLegami(g){
   ].forEach(function(p){g.linea(x,y,x+w,y,.3,LIN);y+=2.8;g.scrivi(p[0],x+1,y+6.2,800,20);
     var yy=g.testo(p[1],x+13,y,w-13,11.5,{f:800,i:1.3});yy=g.testo(p[2],x+13,yy+.4,w-13,T,{i:I});y=g.testo(p[3],x+13,yy+.8,w-13,T,{f:700,i:I})+3});
   g.linea(x,y,x+w,y,.3,LIN);
-  y=g.testo("Trovare un collegamento non basta: la ptg/eqp deve saperlo spiegare. Nel riquadro «Il nostro filo» del passaporto scrive una frase completa, per esempio: «Abbiamo scelto questi corsi perché vogliamo tornare in Reparto capaci di raccontare quello che viviamo». Il filo deve tenere anche con le seconde e le terze scelte, perché la ptg/eqp non sa ancora quali tre corsi farà. Se la ptg/eqp preferisce un corso che non si collega agli altri, può sceglierlo lo stesso.",x,y+3,w,T,{i:I});
+  y=g.testo("Trovare un collegamento non basta: la ptg/eqp deve saperlo spiegare. Nel riquadro «Perché proprio questi corsi?» del passaporto scrive una frase completa, per esempio: «Vogliamo imparare a raccontare quello che viviamo». La frase deve andare bene anche con le seconde e le terze scelte, perché la ptg/eqp non sa ancora quali tre corsi farà. Se la ptg/eqp preferisce un corso che non si collega agli altri, può sceglierlo lo stesso.",x,y+3,w,T,{i:I});
   y=titCR(g,"Che cosa deve controllare il Capo Reparto prima di confermare",x,y+6,w);
   y=puntiCR(g,[[["«Per partecipare dovete».",700],["Questa parte della carta dice che cosa deve saper fare ogni ragazzo, per esempio nuotare per 50 metri. Controllate che valga per tutti i ragazzi della ptg/eqp. Se anche uno solo non può, la ptg/eqp sceglie un altro corso. Con la conferma dell’iscrizione lo garantite voi.",500]],
-    [["«Cosa mettere nello zaino».",700],["Questa parte della carta dice quali oggetti la ptg/eqp deve portare da casa. Senza quegli oggetti la ptg/eqp non può partecipare al corso. Se la ptg/eqp non li ha, potete aiutarla a trovarli o a farseli prestare.",500]],
+    [["«Nello zaino mettete».",700],["Questa parte della carta dice quali oggetti la ptg/eqp deve portare da casa. Senza quegli oggetti la ptg/eqp non può partecipare al corso. Se la ptg/eqp non li ha, potete aiutarla a trovarli o a farseli prestare.",500]],
     "Se una di queste due parti non compare sulla carta, per quel corso non dovete controllarla."],x,y,w);
   y=titCR(g,"Se avete meno di 90 minuti",x,y+4,w);
   y=g.testo("Qualche giorno prima, mandate ai ragazzi il link at27.it e chiedete a ognuno di scegliere a casa i tre corsi che gli piacciono e quello che non vorrebbe fare. In Reparto cominciate dal secondo momento dell’attività.",x,y,w,T,{i:I});

@@ -95,58 +95,72 @@ Foglio.prototype={
     this.scrivi(ctx.toUpperCase(),x+10.8,y+ty/2+corpo*.35*PT,800,corpo,"#ffffff")}
 };
 
-function carta(g,D,c,x0){
-  var W=74.25,x=x0+4.5,y=5,w=W-9,h=200,ix=x+4.3,iw=w-8.6,fondo=y+h-3.9,piede=17,limite=fondo-piede-5;
-  g.scatola(c.ctx,x,y,w,h,1.1,31,11);
-  /* piede: fatica e codice */
-  var py=fondo-piede,li={Basso:1,Medio:2,Alto:3}[c.fisico]||0,i;
-  g.testo([["Fatica:",500],[{Basso:"poca",Medio:"media",Alto:"tanta"}[c.fisico]||"",700]],ix,py+1,34,8);
-  for(i=0;i<3;i++){g.forma(rett(ix+i*5.4,py+5.4,4.6,2,.5),COL[c.ctx]);if(i>=li)g.forma(rett(ix+i*5.4+.3,py+5.7,4,1.4,.3),"#ffffff")}
-  g.testo("Scheda completa",ix,py+8.6,34,8,{f:700});
-  if(!c.fonteA)g.testo("Testo di esempio",ix,py+12.6,35,6.2,{col:GRI,i:1.2});
-  g.qr("https://at27.it/#corso-"+c.id,ix+iw-piede,py,piede);
+/* una carta e un A6 dritto: quattro per foglio, due sopra e due sotto. Tutti i fogli del kit sono verticali */
+function carta(g,D,c,x0,y0){
+  var x=x0+5,y=y0+5,w=95,h=138.5,ix=x+4.8,iw=w-9.6,fondo=y+h-4.2,lato=20,colonna=c.fonteA?30.9:33.4,testa=25;
+  g.forma(rett(x,y,w,h,3.5),COL[c.ctx]);g.forma(rett(x+1.1,y+testa,w-2.2,h-testa-1.1,[0,0,2.4,2.4]),"#ffffff");
+  /* in basso a destra, sempre nello stesso posto: fatica e codice */
+  var rx=ix+iw-lato,py=fondo-colonna,li={Basso:1,Medio:2,Alto:3}[c.fisico]||0,i;
+  g.testo([["Fatica:",500],[{Basso:"poca",Medio:"media",Alto:"tanta"}[c.fisico]||"",700]],rx,py,lato+2,8,{i:1.2});
+  for(i=0;i<3;i++){g.forma(rett(rx+i*7,py+4.2,6,2,.5),COL[c.ctx]);if(i>=li)g.forma(rett(rx+i*7+.3,py+4.5,5.4,1.4,.3),"#ffffff")}
+  g.qr("https://at27.it/#corso-"+c.id,rx,py+7.6,lato);
+  var cs=8;while(g.larg("Scheda completa",700,cs)>lato)cs-=.05;
+  g.testo("Scheda completa",rx,py+28,lato+2,cs,{f:700,i:1.2});
+  if(!c.fonteA)g.testo("Testo di esempio",rx,py+30.9,lato+2,6.2,{col:GRI,i:1.2});
   /* corpo: si riduce solo se i testi non ci stanno */
   function corpo(k){
-    var yy=y+9.2,P=9.1*k,t=20.5;
-    g.esagono((D.spec[c.s[0]]||[])[1],D.__segni.corsi[c.id],ix-.6,yy-.4,17.4);
-    var tw=iw-t+1.6,cn=14.5,righe=function(){g.muto2=g.muto;g.muto=true;var a=g.testo(c.n,0,0,tw,cn,{f:800,i:1.02});g.muto=g.muto2;return a};
-    while(cn>8.5&&(c.n.split(/\s+/).some(function(p){return g.larg(p,800,cn)>tw})||righe()>14.5))cn-=.5;
+    var yy=y+8.6,P=9.1*k,t=22.4;
+    g.esagono((D.spec[c.s[0]]||[])[1],D.__segni.corsi[c.id],ix-1.2,y+2.2,17.9);
+    g.segno("c_"+c.ctx,ix+t-1.7,y+2.7,4.8,"#ffffff",24);g.scrivi(c.ctx.toUpperCase(),ix+t+4.6,y+5.1+10*.35*PT,800,10,"#ffffff");
+    var tw=iw-t+1.6,cn=17,righe=function(){g.muto2=g.muto;g.muto=true;var a=g.testo(c.n,0,0,tw,cn,{f:800,i:1.02});g.muto=g.muto2;return a};
+    while(cn>8.5&&(c.n.split(/\s+/).some(function(p){return g.larg(p,800,cn)>tw})||righe()>11.4))cn-=.5;
     /* con un titolo del Maestro, accanto alla sigla resta il nome del corso nell'elenco ufficiale */
     var uff=c.id+(c.n0&&c.n0.toLowerCase()!==c.n.toLowerCase()?" · "+c.n0:""),cu=8;while(cu>6&&g.larg(uff,700,cu)>tw)cu-=.25;
-    var ht=righe()+cu*1.2*PT,ty=yy+Math.max(0,(19.3-ht)/2);
+    var ht=righe()+cu*1.2*PT,ty=yy+Math.max(0,(15-ht)/2);
     ty=g.testo(c.n,ix+t-1.6,ty,tw,cn,{f:800,i:1.02,col:"#ffffff"});g.testo(uff,ix+t-1.6,ty+.5,tw,cu,{f:700,i:1.02,col:"#ffffff"});
-    yy=y+31+2.6;
+    yy=y+testa+2.8;
     function blocco(tit,txt){yy=g.testo(tit,ix,yy+1.6*k,iw,P,{f:800,i:1.27,col:SCU[c.ctx]});yy=g.testo(txt,ix,yy,iw,P,{i:1.27})}
     function filetto(){yy+=2.4*k;g.linea(ix,yy,ix+iw,yy,.4,COL[c.ctx]);yy+=1.9*k}
     /* etichette: servono a collegare i corsi fra loro, quindi stanno in alto e tutte alla stessa altezza */
-    var et=Object.keys(D.tag[c.id]||{}).map(function(t){return D.missione.perche[t]}).filter(Boolean),ex=ix,eh=4.9;
-    et.forEach(function(t){var l=g.larg(t,700,7.6)+4;if(ex>ix&&ex+l>ix+iw+.01){ex=ix;yy+=eh+1}
+    var et=Object.keys(D.tag[c.id]||{}).map(function(t){return D.missione.perche[t]}).filter(Boolean),ex=ix,eh=4.9,ct=7.6,cm=2;
+    function fila(){return et.reduce(function(n,t){return n+g.larg(t,700,ct)+2*cm+1.2},-1.2)}
+    while(ct>6.5&&fila()>iw){ct-=.1;cm=1.6}if(fila()>iw){ct=7.6;cm=2} /* se possibile su una riga sola */
+    et.forEach(function(t){var l=g.larg(t,700,ct)+2*cm;if(ex>ix&&ex+l>ix+iw+.01){ex=ix;yy+=eh+1}
       g.forma(rett(ex,yy,l,eh,eh/2),COL[c.ctx]);
-      g.scrivi(t,ex+2,yy+eh/2+7.6*.35*PT,700,7.6,"#ffffff");ex+=l+1.2});
+      g.scrivi(t,ex+cm,yy+eh/2+ct*.35*PT,700,ct,"#ffffff");ex+=l+1.2});
     if(et.length)yy+=eh+1.8;
     yy=g.testo(corto(c.cosa||"",q),ix,yy,iw,P,{i:1.27});
     if(c.output)blocco("Che cosa vi portate a casa:",corto(c.output,q));
     var req=c.req||[]; /* i «Niente» li ha già tolti il catalogo: qui non si toglie nessun requisito */
-    if(req.length)blocco("Per partecipare dovete:",req.map(function(r){return minuscola(senzaPunto(r)).replace("muoversi","muovervi")}).join("; "));
-    if(c.porta&&c.porta.length)blocco("Nello zaino mettete:",c.porta.map(senzaPunto).join("; "));
+    var due=[];
+    if(req.length)due.push(["Per partecipare dovete:",req.map(function(r){return minuscola(senzaPunto(r)).replace("muoversi","muovervi")}).join("; ")]);
+    if(c.porta&&c.porta.length)due.push(["Nello zaino mettete:",c.porta.map(senzaPunto).join("; ")]);
+    if(due.length===2){ /* affiancati: la colonna piu lunga decide dove si riprende */
+      var cw=(iw-5)/2,ya=yy+1.6*k;yy=Math.max.apply(null,due.map(function(z,n){var u=ix+n*(cw+5),v=g.testo(z[0],u,ya,cw,P,{f:800,i:1.27,col:SCU[c.ctx]});return g.testo(z[1],u,v,cw,P,{i:1.27})}))}
+    else due.forEach(function(z){blocco(z[0],z[1])});
     if(c.q&&c.q.length){filetto();yy=g.testo("Scoprite il vostro livello",ix,yy,iw,P,{f:800,i:1.27,col:SCU[c.ctx]});
       c.q.forEach(function(d,n){yy+=.7*k;g.testo((n+1)+".",ix,yy,4,8.8*k,{f:800,i:1.25});yy=g.testo(d,ix+4,yy,iw-4,8.8*k,{i:1.25})})}
-    filetto();yy=g.testo("La prova di PO che vi vale",ix,yy,iw,P,{f:800,i:1.27,col:SCU[c.ctx]})+1.2*k;
+    /* la prova di PO sta accanto al codice, appoggiata in fondo alla carta */
+    var fine=yy+4.3*k,pw=iw-lato-4;
+    function po(y1){yy=g.testo("La prova di PO che vi vale",ix,y1,pw,P,{f:800,i:1.27,col:SCU[c.ctx]})+1.2*k;
     function spec(s,etich,sx,sw,lato,cc,f){
       var n=D.__segni.spec[s],off=n?lato+1.8:0;while(cc>5.5&&etich.split(/\s+/).some(function(p){return g.larg(p,f,cc)>sw-off}))cc-=.25;g.muto2=g.muto;g.muto=true;var a=g.testo(etich,0,0,sw-off,cc,{f:f,i:1.15});g.muto=g.muto2;
       var alt=Math.max(n?lato:0,a);if(n)g.segno(n,sx,yy+(alt-lato)/2,lato);g.testo(etich,sx+off,yy+(alt-a)/2,sw-off,cc,{f:f,i:1.15});return alt}
-    yy+=spec(c.s[0],c.s[0]+(c.pn?", prova "+c.pn:""),ix,iw,7,8.5*k,700)+1*k;
-    yy=g.testo(c.prova||"La prova la sceglie il Maestro: la trovate nella scheda completa.",ix,yy,iw,7.8*k,{i:1.27});
+    yy+=spec(c.s[0],c.s[0]+(c.pn?", prova "+c.pn:""),ix,pw,7,8.5*k,700)+1*k;
+    yy=g.testo(c.prova||"La prova la sceglie il Maestro: la trovate nella scheda completa.",ix,yy,pw,7.8*k,{i:1.27});
     var coll=c.s.slice(1,3);
-    if(coll.length){yy=g.testo("Specialità collegate",ix,yy+1.5*k,iw,7.5*k,{f:700,col:GRI})+1.2*k;
-      var mezzo=(iw-2)/2,m=0;coll.forEach(function(s,n){m=Math.max(m,spec(s,s,ix+n*(mezzo+2),mezzo,6,7.5*k,500))});yy+=m}
-    return yy}
+    if(coll.length){yy=g.testo("Specialità collegate",ix,yy+1.5*k,pw,7.5*k,{f:700,col:GRI})+1.2*k;
+      var mezzo=(pw-2)/2,m=0;coll.forEach(function(s,n){m=Math.max(m,spec(s,s,ix+n*(mezzo+2),mezzo,6,7.5*k,500))});yy+=m}
+      return yy-y1}
+    var gm=g.muto;g.muto=true;var alto=Math.max(colonna,po(0));g.muto=gm;
+    if(!g.muto){g.linea(ix,fondo-alto-1.9*k,ix+iw,fondo-alto-1.9*k,.4,COL[c.ctx]);po(fondo-alto)}
+    return fine+alto}
   /* prima si rimpicciolisce. Se non basta si accorciano la descrizione e il risultato, mai i requisiti:
      finiscono con «…» e il resto si legge sul sito. Solo alla fine si scende ancora di corpo. */
   var k=1,q=1;g.muto=true;
-  while(corpo(k)>limite&&k>.7)k-=.01;
-  while(corpo(k)>limite&&q>.05)q-=.05;
-  while(corpo(k)>limite&&k>.45)k-=.01;
+  while(corpo(k)>fondo&&k>.7)k-=.01;
+  while(corpo(k)>fondo&&q>.05)q-=.05;
+  while(corpo(k)>fondo&&k>.45)k-=.01;
   g.muto=false;corpo(k);return k}
 
 function passaporto(g,y0){
@@ -237,8 +251,8 @@ window.creaKit=function(D){
         /* sui testi interi, prima di dividerli in parole */
         D=Object.assign({},D,{__segni:R.S,corsi:D.corsi.map(function(c){return JSON.parse(JSON.stringify(c),function(k,v){return typeof v==="string"&&k!=="id"?segniAParole(v):v})})});
         info.cr=foglioCR(new Foglio(doc,F,R.S,210,297));info.legami=foglioLegami(new Foglio(doc,F,R.S,210,297));
-        for(var i=0;i<D.corsi.length;i+=4){var g=new Foglio(doc,F,R.S,297,210);
-          D.corsi.slice(i,i+4).forEach(function(c,j){if(j)g.linea(j*74.25,0,j*74.25,210,.2,LIN,true);info.scala[c.id]=Math.round(carta(g,D,c,j*74.25)*100)/100})}
+        for(var i=0;i<D.corsi.length;i+=4){var g=new Foglio(doc,F,R.S,210,297);g.linea(105,0,105,297,.2,LIN,true);g.linea(0,148.5,210,148.5,.2,LIN,true);
+          D.corsi.slice(i,i+4).forEach(function(c,j){info.scala[c.id]=Math.round(carta(g,D,c,j%2*105,j>1?148.5:0)*100)/100})}
         var p=new Foglio(doc,F,R.S,210,297);passaporto(p,0);p.linea(0,148.5,210,148.5,.2,LIN,true);passaporto(p,148.5);
         return doc.save().then(function(b){window.__kitInfo=info;return new Blob([b],{type:"application/pdf"})})})})})};
 })();

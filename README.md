@@ -1,6 +1,6 @@
 # Catalogo delle Avventure Tecniche · CN27
 
-Catalogo consultabile dei 24 corsi delle Avventure Tecniche del Campo Nazionale CNGEI 2027 (Crocevia, Avamposto, Erranti). Si consulta, non iscrive: la scelta della pattuglia la indica il Capo Reparto.
+Catalogo consultabile dei 24 corsi delle Avventure Tecniche del Campo Nazionale CNGEI 2027 (Crocevia, Avamposto, Erranti). Si consulta, non iscrive: l'iscrizione si fa su app.cngei.it, la fa un rappresentante della pattuglia/equipaggio e la conferma il Capo Reparto.
 
 È una pagina unica, senza build e senza dipendenze oltre al font Montserrat da Google Fonts.
 

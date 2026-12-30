@@ -306,6 +306,15 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 .due label{display:block;font-weight:800}.due p{margin:4px 0 8px}
 .due textarea{min-height:92px;margin-bottom:16px}.due textarea:last-child{margin-bottom:0}
 
+/* portatelo con voi */
+.portalo{color:var(--ink);background:linear-gradient(165deg,#fff 0%,#fff8e9 55%,#f3e9d3 100%);border-radius:20px;box-shadow:inset 0 1px 0 #fff,0 4px 0 #cdbfa2,4px 12px 18px rgba(0,0,0,.32);padding:16px 18px;margin:20px 0 4px}
+.portalo h3{font-size:19px;text-transform:uppercase;margin-bottom:6px}
+.portalo p{font-size:14px}
+.portalo .msg{margin-top:8px}.portalo .msg:empty{display:none}
+.txt-link{width:100%;margin-top:8px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:13px}
+#qr-box{margin-top:12px;text-align:center}
+#qr-box svg{display:block;width:100%;max-width:320px;height:auto;margin:0 auto 8px;border-radius:12px}
+
 /* come funziona */
 .info{display:grid;gap:20px}
 .info>div{padding:18px}
@@ -386,9 +395,17 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 
 <section id="v-bozza" hidden>
 <h2 class="tv">Passaporto</h2>
-<p class="intro">Qui il Consiglio di Ptg/Eqp mette in ordine le sue idee. Il passaporto resta solo su questo telefono o computer. Quando avete deciso, parlatene con il Capo Reparto. Le scelte sono preferenze: non garantiscono il posto in un corso.</p>
+<p class="intro">Qui il Consiglio di Ptg/Eqp mette in ordine le sue idee. Il passaporto resta su questo telefono o computer, finché non lo mandate voi. Quando avete deciso, parlatene con il Capo Reparto. Le scelte sono preferenze: non garantiscono il posto in un corso.</p>
 <ol class="bsteps"><li>Scegliete tre corsi per contesto, in ordine: il primo è il preferito.</li><li>Completate la scheda di ogni corso: livello ed eventuali capacità.</li><li>Scrivete che cosa unisce i vostri corsi e che cosa porterete in Reparto.</li><li>Copiate il riepilogo: vi serve quando fate l'iscrizione su app.cngei.it.</li></ol>
 <div class="passa" id="passa-bozza"></div>
+<div class="portalo">
+  <h3>Portatelo con voi</h3>
+  <p>Il link riapre il passaporto su un altro telefono. Dentro ci sono le vostre carte e le vostre frasi: mandatelo solo alla vostra pattuglia/equipaggio e al Capo Reparto. Nelle frasi non scrivete nomi di persone.</p>
+  <div class="actions"><button class="btn pri" id="manda" type="button">Mandate il passaporto</button><button class="btn" id="qr-b" type="button" aria-expanded="false">Mostrate il QR</button></div>
+  <p class="msg" id="manda-msg" role="status"></p>
+  <input class="txt-link" id="manda-link" readonly hidden aria-label="Link del passaporto">
+  <div id="qr-box" hidden></div>
+</div>
 <h2 class="bh"><span>1</span>Le vostre scelte</h2>
 <div class="slots" id="slots"></div>
 <div id="livsec" hidden></div>
@@ -2192,7 +2209,7 @@ function livOf(id){if(!liv[id])liv[id]={l:0,x:""};return liv[id]}
 var chips={};
 function done(c){var st=livOf(c.id);return (!(c.req&&c.req.length)||!!st.c)&&(!c.livello||st.l>0)}
 function updChips(){Object.keys(chips).forEach(function(id){var k=chips[id],ok=done(by[id]);k.textContent=ok?"Completo":"Da completare";k.className="chip"+(ok?" ok":"")})}
-function refresh(){var r=$("#riepilogo");if(r)r.value=riepilogo();updChips()}
+function refresh(){var r=$("#riepilogo");if(r)r.value=riepilogo();updChips();chiudiLink()}
 function livelloGuide(c,edit){
   var L=D.livello,box=el("div","liv");
   box.appendChild(el("h4",null,"Il livello della vostra pattuglia/equipaggio"));
@@ -2572,7 +2589,61 @@ function kit(){
   }).catch(function(){m.textContent="Non sono riuscito a creare il PDF. Controllate la connessione e riprovate."})
   .then(function(){kitInCorso=false;b.disabled=false})}
 $("#kit-btn").addEventListener("click",kit);
+/* IL PASSAPORTO IN UN LINK. Le scelte stanno dopo il #: il telefono non le manda al server che ospita il sito.
+   Chi apre il link ritrova carte, livelli e frasi; se ne ha già di suoi, la pagina chiede prima di cambiarli. */
+function pacco(conFrasi){
+  var o={b:CTX.map(function(k){return state.bozza[k]}),l:{}};
+  CTX.forEach(function(k){state.bozza[k].forEach(function(id){var v=liv[id];if(v&&(v.l||v.c||conFrasi&&v.x))o.l[id]=[v.l||0,v.c?1:0,conFrasi?v.x||"":""]})});
+  if(conFrasi){o.f=FILO.filo;o.m=FILO.mese}
+  return o}
+function linkPassaporto(conFrasi){
+  var by8=new TextEncoder().encode(JSON.stringify(pacco(conFrasi))),t="";by8.forEach(function(n){t+=String.fromCharCode(n)});
+  return location.origin+location.pathname+"#p="+btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function apriPacco(t){
+  if(!t||t.length>8000)throw 0;
+  var bin=atob(t.replace(/-/g,"+").replace(/_/g,"/")),n=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)n[i]=bin.charCodeAt(i);
+  var o=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(n));
+  if(!o||!Array.isArray(o.b)||o.b.length!==3)throw 0;
+  var b={},l={};
+  CTX.forEach(function(k,x){b[k]=(Array.isArray(o.b[x])?o.b[x]:[]).filter(function(id,n2,a){return typeof id==="string"&&Object.prototype.hasOwnProperty.call(by,id)&&by[id].ctx===k&&a.indexOf(id)===n2}).slice(0,3)});
+  CTX.forEach(function(k){b[k].forEach(function(id){var v=o.l&&o.l[id];if(Array.isArray(v))l[id]={l:[1,2,3].indexOf(v[0])>=0?v[0]:0,c:!!v[1],x:typeof v[2]==="string"?v[2].slice(0,120):""}})});
+  return {b:b,l:l,f:typeof o.f==="string"?o.f.slice(0,300):"",m:typeof o.m==="string"?o.m.slice(0,300):""}}
+function dici(m){$("#manda-msg").textContent=m}
+function pieno(){return total()>0||!!(FILO.filo.trim()||FILO.mese.trim())}
+function arriva(t){
+  var p;try{p=apriPacco(t)}catch(e){show("bozza");dici("Il link è rotto o incompleto. Fatevelo mandare di nuovo.");return}
+  var nuovo=JSON.stringify([p.b,p.f,p.m,p.l]);
+  var mio={};CTX.forEach(function(k){state.bozza[k].forEach(function(id){var v=liv[id];if(v&&(v.l||v.c||v.x))mio[id]={l:v.l||0,c:!!v.c,x:v.x||""}})});
+  var uguale=nuovo===JSON.stringify([state.bozza,FILO.filo,FILO.mese,mio]);
+  show("bozza");
+  if(!uguale&&pieno()&&!window.confirm("Su questo telefono c'è già un passaporto. Lo cambiate con quello del link?")){dici("Ho tenuto il passaporto che c'era.");return}
+  CTX.forEach(function(k){state.bozza[k]=p.b[k]});
+  Object.keys(p.l).forEach(function(id){liv[id]=p.l[id]});
+  FILO.filo=p.f;FILO.mese=p.m;["filo","mese"].forEach(function(k){$("#b-"+k).value=FILO[k]});
+  save();saveLiv();saveFilo();renderAll();dici("Passaporto ritrovato.")}
+function chiudiLink(){var q=$("#qr-box");if(!q)return;q.hidden=true;q.textContent="";$("#qr-b").setAttribute("aria-expanded","false");$("#manda-link").hidden=true;dici("")}
+function copiaLink(u){
+  function aMano(){var i=$("#manda-link");i.hidden=false;i.value=u;i.focus();i.select();dici("Copiate il link qui sotto e incollatelo nella chat.")}
+  try{navigator.clipboard.writeText(u).then(function(){dici("Link copiato. Incollatelo nella chat.")},aMano)}catch(e){aMano()}}
+$("#manda").addEventListener("click",function(){
+  if(!pieno()){dici("Prima scegliete almeno una carta.");return}
+  var u=linkPassaporto(true);
+  if(navigator.share)navigator.share({title:"Il nostro passaporto",text:"Il passaporto della nostra pattuglia/equipaggio",url:u}).then(function(){dici("")},function(e){if(!e||e.name!=="AbortError")copiaLink(u)});
+  else copiaLink(u)});
+$("#qr-b").addEventListener("click",function(){
+  var box=$("#qr-box"),b=this;
+  if(!box.hidden){chiudiLink();return}
+  if(!pieno()){dici("Prima scegliete almeno una carta.");return}
+  (window.qrcode?Promise.resolve():new Promise(function(si,no){var sc=document.createElement("script");sc.src="kit/qrcode.js";sc.onload=si;sc.onerror=no;document.head.appendChild(sc)})).then(function(){
+    /* un QR troppo fitto non si legge da uno schermo: in quel caso porta carte e livelli, le frasi viaggiano col link */
+    var u=linkPassaporto(true),corto=u.length>600;if(corto)u=linkPassaporto(false);
+    var q=window.qrcode(0,"M");q.addData(u);q.make();var n=q.getModuleCount(),d="";
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(q.isDark(r,c))d+="M"+(c+4)+" "+(r+4)+"h1v1h-1z";
+    box.innerHTML='<svg viewBox="0 0 '+(n+8)+' '+(n+8)+'" role="img" aria-label="QR del passaporto" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path fill="#000" d="'+d+'"/></svg>';
+    box.appendChild(el("p",null,"Inquadratelo con la fotocamera dell'altro telefono."+(corto?" Il QR porta le carte e i livelli. Per le frasi usate il link.":"")));
+    box.hidden=false;b.setAttribute("aria-expanded","true");box.scrollIntoView({block:"center"})},function(){dici("Non riesco a preparare il QR. Usate il link.")})});
 function route(h){
+  if(h.indexOf("p=")===0){arriva(h.slice(2));return true}
   if(h==="impresa")h="missione"; /* il gioco si chiama Impresa; i vecchi link #missione funzionano ancora */
   if(h==="kit"){show("home");try{history.replaceState(null,"","#home")}catch(e){} /* cosi il tasto Indietro non lo scarica di nuovo */
     $("#kit-box").hidden=false;$("#kit-btn").scrollIntoView({block:"center"});kit();return true}

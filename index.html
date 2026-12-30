@@ -345,7 +345,6 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 <main>
 <div class="notice" id="senza-maestri" role="status" hidden><p><strong>Attenzione.</strong> <span id="senza-maestri-t"></span> <button class="btn" id="senza-maestri-b" type="button">Riprovate</button></p></div>
 <div id="basso" role="alert" hidden style="position:fixed;left:12px;right:12px;bottom:14px;z-index:50;max-width:560px;margin:0 auto;padding:14px 16px;border-radius:12px;background:#1d2b26;color:#fff;font-weight:600;line-height:1.4;box-shadow:0 6px 24px rgba(0,0,0,.3)"></div>
-<div class="notice" id="demo-note"><details><summary><strong>Alcuni corsi hanno ancora un testo di esempio.</strong> Quello vero lo sta scrivendo il Maestro. <u>Dettagli</u></summary><p style="margin-top:8px">I nomi dei corsi, le specialità e le prove sono già quelli giusti. Il racconto della giornata, quello che si porta a casa e l'impegno fisico possono ancora cambiare: dove il testo è di esempio, lo trovate scritto sulla scheda.</p></details></div>
 
 <section id="v-home">
 <div class="hero"><div class="hero-in">
@@ -358,18 +357,18 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 </div>
 <div class="porte" id="ctxcards"></div>
 <div class="basso-home">
-<button class="gioco" id="go-mis2" type="button">Non sapete? Giocate →</button>
+<button class="gioco" id="go-mis2" type="button">Non sapete scegliere? Giocate!</button>
 <div class="passa" id="passa-home"></div>
-<p class="sotto"><button class="more2" id="go-cat" type="button">Tutti i 24 corsi</button><button class="more2" id="go-perc" type="button">I 14 percorsi</button></p>
-<p class="cr">Poi parlatene con il vostro Capo Reparto.</p>
+<p class="sotto"><button class="more2" id="go-cat" type="button">Guardate tutte le 24 carte</button><button class="more2" id="go-perc" type="button">Guardate i 14 percorsi</button></p>
+<p class="cr">Quando avete scelto, raccontatelo al vostro Capo Reparto.</p>
 <div class="kit" id="kit-box" hidden><div><h3>Per i Capi Reparto: il kit da stampare</h3><p>Due fogli per voi, con l'attività di 90 minuti e i modi per collegare i corsi, le 24 carte dei corsi e i passaporti di pattuglia/equipaggio. Nove pagine A4, solo fronte. Di passaporti ce ne sono due per foglio: con quattro pattuglie/equipaggi stampate l'ultima pagina due volte.</p><p class="hint">Il PDF si crea adesso, con i testi del catalogo di oggi. Scaricatelo poco prima di stampare.</p><p id="kit-msg" role="status" aria-live="polite"></p></div><button class="btn pri" id="kit-btn" type="button">Scarica il kit (PDF)</button></div>
-<p class="sitefoot">Campo Nazionale CNGEI 2027, Branca Esploratori. Questa pagina serve a conoscere i corsi: qui non ci si iscrive. L'iscrizione si fa su <a href="https://app.cngei.it">app.cngei.it</a> e il Capo Reparto la conferma.</p>
+<p class="sitefoot">Campo Nazionale CNGEI 2027. Qui guardate i corsi e ne parlate tra voi e con il Capo Reparto. Quando avete scelto, uno di voi va su <a href="https://app.cngei.it">app.cngei.it</a> e vi iscrive. Il Capo Reparto controlla e approva. Quali corsi farete lo saprete più avanti.</p>
 </div>
 </section>
 
 <section id="v-catalogo" hidden>
 <h2 class="tv">Le carte</h2>
-<input class="search" id="q" type="search" placeholder="Cerca un corso o una specialità" aria-label="Cerca un corso o una specialità">
+<input class="search" id="q" type="search" placeholder="Cercate un corso o una specialità" aria-label="Cercate un corso o una specialità">
 <details class="filtri" id="filtri"><summary id="filtri-t">Filtri</summary><div class="filters">
   <div class="frow" id="f-ctx"><span class="flabel">Contesto</span></div>
   <div class="frow" id="f-area"><span class="flabel">Colore</span></div>
@@ -381,7 +380,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 
 <section id="v-percorsi" hidden>
 <h2 class="tv">Percorsi</h2>
-<p class="intro">Farete tre corsi in tre giorni, uno per contesto. Un percorso è un gruppo di tre corsi che stanno bene insieme, perché hanno qualcosa in comune. Sono idee, non obblighi: potete seguirle, cambiarle o fare di testa vostra. Se un corso che vi piace è molto richiesto, qui trovate con che cosa sostituirlo.</p>
+<p class="intro">Al campo farete tre corsi in tre giorni, uno per contesto. Un percorso è un gruppo di tre carte che stanno bene insieme. Sono idee, non ordini: potete seguirle, cambiarle o fare di testa vostra. Se un corso piace a troppi, qui trovate che cosa scegliere al suo posto.</p>
 <div class="notice" style="margin-bottom:14px"><p><strong>Non sapete da dove partire?</strong> Giocate l'Impresa di Ptg/Eqp: sei domande, un minuto l'una. Alla fine trovate i corsi più adatti a voi. <button class="btn pri" id="go-mis" type="button" style="margin-left:6px">Giocate l'Impresa</button></p></div>
 <div class="frow" id="p-filter" style="margin-bottom:12px"></div>
 <p class="count" id="p-count"></p>
@@ -395,8 +394,8 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 
 <section id="v-bozza" hidden>
 <h2 class="tv">Passaporto</h2>
-<p class="intro">Qui il Consiglio di Ptg/Eqp mette in ordine le sue idee. Il passaporto resta su questo telefono o computer, finché non lo mandate voi. Quando avete deciso, parlatene con il Capo Reparto. Le scelte sono preferenze: non garantiscono il posto in un corso.</p>
-<ol class="bsteps"><li>Scegliete tre corsi per contesto, in ordine: il primo è il preferito.</li><li>Completate la scheda di ogni corso: livello ed eventuali capacità.</li><li>Scrivete che cosa unisce i vostri corsi e che cosa porterete in Reparto.</li><li>Copiate il riepilogo: vi serve quando fate l'iscrizione su app.cngei.it.</li></ol>
+<p class="intro">Qui il Consiglio di Ptg/Eqp mette in ordine le sue idee. Quello che scrivete resta su questo telefono o computer, finché non lo condividete voi.</p>
+<ol class="bsteps"><li>Scegliete tre carte per contesto. La prima è quella che volete di più.</li><li>Completate ogni carta.</li><li>Scrivete che cosa le unisce.</li><li>Mettete al sicuro il passaporto: mandate il link nella chat della pattuglia/equipaggio.</li><li>Quando vi iscrivete, copiate il riepilogo.</li></ol>
 <div class="passa" id="passa-bozza"></div>
 <div class="portalo">
   <h3>Portatelo con voi</h3>
@@ -418,15 +417,15 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
   <ul class="pairs" id="bozza-leg"></ul>
 </details>
 <div class="summary due">
-  <label for="b-filo">Il nostro filo: perché questi corsi, insieme?</label>
-  <p class="hint" id="b-filo-h">Scrivete una frase intera. Per esempio: «Vogliamo tornare in Reparto capaci di raccontare quello che viviamo». Deve andare bene anche se farete le seconde o le terze scelte.</p>
+  <label for="b-filo">Perché proprio queste carte?</label>
+  <p class="hint" id="b-filo-h">Scrivete una frase intera, per esempio: «Vogliamo imparare a raccontare quello che viviamo». Deve andare bene anche se vi toccherà la seconda o la terza scelta.</p>
   <textarea id="b-filo" maxlength="300" aria-describedby="b-filo-h"></textarea>
-  <label for="b-mese">Cosa porteremo nel nostro Reparto grazie a questi corsi?</label>
+  <label for="b-mese">Che cosa porteremo al nostro Reparto?</label>
   <p class="hint" id="b-mese-h">Pensate a una cosa che gli altri potranno vedere, usare o imparare da voi.</p>
   <textarea id="b-mese" maxlength="300" aria-describedby="b-mese-h"></textarea>
 </div>
 <h2 class="bh"><span id="nstep3">4</span>Riepilogo per l'iscrizione</h2>
-<p class="bsub">Una sola persona della pattuglia/equipaggio, non per forza il Capo Ptg/Eqp, scrive queste scelte nell'iscrizione su <a href="https://app.cngei.it">app.cngei.it</a>. Poi il Capo Reparto la conferma. Se non riuscite a usare il sito, fatelo insieme a lui.</p>
+<p class="bsub">Uno di voi, non per forza il Capo Ptg/Eqp, scrive le scelte su <a href="https://app.cngei.it">app.cngei.it</a>. Poi il Capo Reparto dice di sì o di no. Se qualcosa non vi torna, chiedete aiuto al Capo Reparto o fatelo assieme.</p>
 <div class="summary">
   <div class="actions" style="margin:0 0 10px">
     <button class="btn pri" id="copia">Copia il riepilogo</button>
@@ -442,36 +441,40 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
 <h2 class="tv">Come funziona</h2>
 <div class="info">
   <div>
-    <h2>Le regole</h2>
-    <ul>
-      <li>La pattuglia/equipaggio fa tre Avventure Tecniche in tre giorni diversi, una per contesto.</li>
-      <li>Per ogni contesto scegliete tre corsi e li mettete in ordine: il primo è il preferito. In tutto sono nove.</li>
-      <li>In ogni corso i posti sono contati. Se un corso piace a molti, proveremo ad aprire più gruppi. Se non basta, guarderemo la vostra seconda scelta e poi la terza. Non serve correre: chi si iscrive per primo non passa avanti.</li>
-      <li>Decide il Consiglio di Ptg/Eqp. Ascoltate tutti, dai più piccoli ai più grandi. In Consiglio di Reparto ogni pattuglia/equipaggio racconta alle altre che cosa ha scelto.</li>
-      <li>Per alcuni corsi bisogna saper fare una cosa, per esempio nuotare. La trovate in «Per partecipare dovete». Deve valere per tutti voi. Se sulla scheda questa voce non c'è, il Maestro non l'ha ancora scritta oppure non serve niente di particolare.</li>
-      <li>Per qualche corso serve un oggetto, per esempio una macchina fotografica. Lo trovate in «Cosa mettere nello zaino». Senza quell'oggetto la pattuglia/equipaggio non può partecipare: se non l'avete, parlatene con il vostro Capo Reparto prima di scegliere. Il telefono si può portare solo se serve per l'attività. Borraccia e cappellino non sono scritti, perché si portano sempre.</li>
-      <li>Per ogni corso dite quanto siete già bravi, da 1 a 3. Vi aiutano tre domande. Per i corsi Erranti potete dire anche che cosa vi servirebbe davvero imparare, per esempio accendere il fuoco quando piove.</li>
-      <li>Alla fine scrivete il vostro filo, cioè che cosa unisce i corsi che avete scelto. Poi scrivete che cosa porterete nel vostro Reparto. Si fa nel passaporto.</li>
-      <li>Questa pagina serve a conoscere i corsi e a preparare la scelta: qui non ci si iscrive.</li>
-    </ul>
+    <h2>Quanti corsi farete?</h2>
+    <p>Tre, in tre giorni diversi: uno per contesto.</p>
   </div>
   <div>
-    <h2>Come ci si iscrive</h2>
-    <ul>
-      <li>Preparate le scelte e parlatene con il Capo Reparto.</li>
-      <li>Una sola persona della pattuglia/equipaggio, non per forza il Capo Ptg/Eqp, entra su <a href="https://app.cngei.it">app.cngei.it</a> e si iscrive all'evento delle Avventure Tecniche a nome di tutti.</li>
-      <li>Il Capo Reparto riceve un avviso, controlla le scelte e conferma oppure no.</li>
-      <li>Dopo il controllo dei Responsabili, al Capo Reparto arriva una mail di riepilogo.</li>
-      <li>Quando le iscrizioni sono chiuse vengono assegnati i corsi. Le scelte sono preferenze: non garantiscono il posto.</li>
-    </ul>
+    <h2>Quanti ne scegliete?</h2>
+    <p>Nove, tre per contesto, in ordine.</p>
+  </div>
+  <div>
+    <h2>Chi decide?</h2>
+    <p>Il Consiglio di Ptg/Eqp. Ascoltate tutti, dal più piccolo al più grande. Poi parlatene con il Capo Reparto.</p>
+  </div>
+  <div>
+    <h2>E se un corso piace a tutti?</h2>
+    <p>I posti sono contati. Proveremo ad aprire altri gruppi. Se non basta, guarderemo la vostra seconda scelta e poi la terza. Non correte: chi arriva primo non passa avanti. Le vostre scelte sono desideri, non posti sicuri.</p>
+  </div>
+  <div>
+    <h2>Bisogna saper fare qualcosa?</h2>
+    <p>Per certi corsi sì, per esempio nuotare. Lo trovate sulla carta e deve valere per tutti voi.</p>
+  </div>
+  <div>
+    <h2>E lo zaino?</h2>
+    <p>Per certi corsi serve un oggetto. Senza, non potete partecipare: se non l'avete, parlatene con il Capo Reparto prima di scegliere.</p>
+  </div>
+  <div>
+    <h2>Come ci si iscrive?</h2>
+    <p>Uno di voi entra su <a href="https://app.cngei.it">app.cngei.it</a> e iscrive tutta la pattuglia/equipaggio alle Avventure Tecniche. Il Capo Reparto controlla e dice di sì o di no. Poi i Responsabili controllano e gli mandano un riassunto per posta elettronica. I corsi si assegnano quando le iscrizioni sono chiuse.</p>
+  </div>
+  <div>
+    <h2>E la specialità?</h2>
+    <p>Ogni corso vale una prova di una specialità, non la specialità intera. Al ritorno raccontate bene al Capo Reparto che cosa avete fatto: la prova la conferma lui.</p>
   </div>
   <div>
     <h2>I tre contesti</h2>
     <div class="ctxgrid" id="ctxinfo"></div>
-  </div>
-  <div>
-    <h2>Specialità e Progressione Orizzontale</h2>
-    <p>Ogni corso vale per una prova di una specialità. Non vi dà la specialità intera, ma una prova sì. A confermarla è il vostro Capo Reparto, quando tornate: raccontategli bene che cosa avete fatto.</p>
   </div>
   <div>
     <h2>Come si leggono i colori</h2>
@@ -1524,144 +1527,144 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
  ],
  "percorsi": [
   {
-   "n": "Sopravvivere bene",
-   "filo": "Dalla vita all'aperto alla cura degli altri.",
+   "n": "Cavarsela nel bosco",
+   "filo": "Si vive all'aperto e si impara ad aiutare chi si fa male.",
    "c": [
     "ER7",
     "AV4",
     "CR1"
    ],
-   "q": "Se qualcuno si fa male o ci perdiamo, chi sa cosa fare e chi sa curare?"
+   "q": "Se uno si fa male o vi perdete, chi sa che cosa fare?"
   },
   {
    "n": "Costruire e navigare",
-   "filo": "Dal nodo alla barca: il progetto è sempre il centro.",
+   "filo": "Dal primo nodo fino alla barca.",
    "c": [
     "ER5",
     "AV7",
     "CR8"
    ],
-   "q": "Che cosa vorremmo aver costruito alla fine dei tre giorni e chi lo userà?"
+   "q": "Che cosa volete costruire? Chi lo userà?"
   },
   {
-   "n": "Il campo al servizio",
-   "filo": "Un campo che funziona e che lascia qualcosa dietro di sé.",
+   "n": "Lasciare il segno",
+   "filo": "Un campo più bello di come l'avete trovato.",
    "c": [
     "ER4",
     "AV6",
     "CR7"
    ],
-   "q": "Cosa lascia il nostro passaggio a chi arriva dopo di noi?"
+   "q": "Che cosa resterà a chi arriva dopo di voi?"
   },
   {
-   "n": "Voce e racconto",
-   "filo": "Raccontare quello che si fa, in scena, in video e sul territorio.",
+   "n": "Ho una storia!",
+   "filo": "In scena, in video e in giro a cercarla.",
    "c": [
     "ER1",
     "AV3",
     "CR2"
    ],
-   "q": "Quale storia vorremmo raccontare al Reparto e con quale mezzo?"
+   "q": "Quale storia volete raccontare al Reparto?"
   },
   {
-   "n": "Acqua e ambiente",
-   "filo": "Si parte da quello che sprechiamo noi, si passa ai grandi problemi del mondo e si finisce su un fiume.",
+   "n": "Goccia dopo goccia",
+   "filo": "Si parte dai nostri sprechi e si arriva fino a un fiume.",
    "c": [
     "ER8",
     "AV2",
     "CR4"
    ],
-   "q": "Quale gesto del nostro Reparto cambieremmo dopo aver visto un fiume da vicino?"
+   "q": "Che cosa potete smettere di sprecare in Reparto?"
   },
   {
-   "n": "Fuoco e movimento",
-   "filo": "Gioco, fuoco e fatica: un percorso più fisico.",
+   "n": "Scintille",
+   "filo": "Giochi, fuoco e fatica.",
    "c": [
     "ER3",
     "AV8",
     "CR5"
    ],
-   "q": "Quanta fatica è giusta per la pattuglia/equipaggio e chi si sente più in difficoltà?"
+   "q": "Quanta fatica volete fare? Chi ha paura di non farcela?"
   },
   {
    "n": "Dalla brace alla pentola",
-   "filo": "Cucinare con il fuoco che sapete accendere, anche lontano da casa.",
+   "filo": "Prima il fuoco, poi la pentola. Anche in mezzo al bosco.",
    "c": [
     "ER2",
     "AV5",
     "CR1"
    ],
-   "q": "Cosa cucineremmo al bivacco con quello che portiamo sulle spalle?"
+   "q": "Che cosa potete cucinare con quello che portate sulle spalle?"
   },
   {
-   "n": "Curarsi e curare",
-   "filo": "Cura di sé, degli altri e della comunità.",
+   "n": "Mi prendo cura",
+   "filo": "Di voi stessi, degli altri e di chi vi sta intorno.",
    "c": [
     "ER6",
     "AV4",
     "CR7"
    ],
-   "q": "Di chi si prende cura la nostra pattuglia/equipaggio e chi si prende cura di noi?"
+   "q": "Di chi vi prendete cura? Chi si prende cura di voi?"
   },
   {
-   "n": "Squadra!",
-   "filo": "Giocare, collaborare e remare tutti nella stessa direzione.",
+   "n": "Tutti insieme!",
+   "filo": "Giocare, aiutarsi e remare dalla stessa parte.",
    "c": [
     "ER1",
     "AV8",
     "CR6"
    ],
-   "q": "Chi guida quando serve guidare e chi sa seguire quando serve seguire?"
+   "q": "Chi guida quando serve? Chi sa seguire?"
   },
   {
-   "n": "Forze in gioco",
-   "filo": "Nodi, leve e vento: capire le forze per usarle.",
+   "n": "Tira, spingi, soffia",
+   "filo": "Nodi, leve e vento: capirli per usarli.",
    "c": [
     "ER5",
     "AV1",
     "CR3"
    ],
-   "q": "Cosa succede alla nostra struttura quando arriva il vento?"
+   "q": "Che cosa succede alla vostra costruzione quando arriva il vento?"
   },
   {
-   "n": "Il territorio che ci parla",
-   "filo": "Dall'ambiente ai grandi temi, passando da ciò che il luogo racconta.",
+   "n": "I luoghi parlano",
+   "filo": "Si ascolta un posto e si scoprono i problemi del mondo.",
    "c": [
     "ER8",
     "AV2",
     "CR2"
    ],
-   "q": "Cosa ha da dire questo luogo che non avevamo mai ascoltato?"
+   "q": "Che cosa vi dice questo luogo che non avevate mai sentito?"
   },
   {
-   "n": "Mani, voce e tradizioni",
-   "filo": "Creare un oggetto, una scena, un racconto che vengono da lontano.",
+   "n": "Mani e voci antiche",
+   "filo": "Un oggetto, una scena, un racconto che vengono da lontano.",
    "c": [
     "ER1",
     "AV7",
     "CR2"
    ],
-   "q": "Quale tradizione vorremmo far conoscere agli altri sottocampi?"
+   "q": "Quale tradizione volete far conoscere agli altri?"
   },
   {
-   "n": "Natura essenziale",
-   "filo": "Poche cose e molta natura: vivere con l'essenziale.",
+   "n": "Con poco",
+   "filo": "Poche cose e tanta natura.",
    "c": [
     "ER7",
     "AV5",
     "CR5"
    ],
-   "q": "Di cosa potremmo fare a meno e di cosa no?"
+   "q": "Di che cosa potete fare a meno? Di che cosa no?"
   },
   {
-   "n": "Un passo alla volta",
-   "filo": "Tre corsi con poca fatica, per una pattuglia/equipaggio alla prima esperienza.",
+   "n": "Primi passi",
+   "filo": "Tre corsi poco faticosi, per chi comincia adesso.",
    "c": [
     "ER2",
     "AV2",
     "CR2"
    ],
-   "q": "Cosa vorremmo imparare per sentirci più sicuri al prossimo campo?"
+   "q": "Che cosa volete imparare per sentirvi più sicuri?"
   }
  ],
  "tag": {
@@ -1790,13 +1793,13 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
   "nota": "MODIFICA QUI. Profili, domande e pesi dell'Impresa di Ptg/Eqp sono una proposta di lavoro nostra, da validare. Ogni risposta assegna punti alle etichette (w); con «tema» assegna due punti anche ai corsi elencati. Le etichette dei corsi sono nel blocco tag: sono di esempio finché non arrivano quelle scelte dal Maestro. fis = impegno fisico desiderato (1 basso, 2 medio, 3 alto).",
   "profili": {
    "COS": "costruttori",
-   "RAC": "voci del campo",
-   "CUR": "gente di cura",
-   "ESP": "cercatori",
-   "SFI": "cuori forti",
-   "POC": "gente che si arrangia",
-   "GUI": "guide di squadra",
-   "UTI": "cittadini del campo"
+   "RAC": "cantastorie",
+   "CUR": "angeli custodi",
+   "ESP": "esploratori",
+   "SFI": "cuori coraggiosi",
+   "POC": "maestri dell'arrangiarsi",
+   "GUI": "capisquadra",
+   "UTI": "custodi del campo"
   },
   "perche": {
    "COS": "Costruire",
@@ -1811,30 +1814,30 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
   "domande": [
    {
     "k": "Il bottino",
-    "t": "Cosa volete portare a casa dal campo?",
+    "t": "Che cosa volete portare a casa dal campo?",
     "r": [
      {
-      "t": "Una storia da raccontare a tutto il Reparto.",
+      "t": "Una storia da raccontare al Reparto",
       "w": {
        "RAC": 2,
        "ESP": 1
       }
      },
      {
-      "t": "Qualcosa costruito con le nostre mani.",
+      "t": "Una cosa costruita con le nostre mani",
       "w": {
        "COS": 2
       }
      },
      {
-      "t": "Una sfida fisica che nessuno credeva possibile.",
+      "t": "Una sfida che sembrava impossibile",
       "w": {
        "SFI": 2,
        "ESP": 1
       }
      },
      {
-      "t": "Qualcosa di utile lasciato a chi viene dopo.",
+      "t": "Una cosa utile per chi viene dopo",
       "w": {
        "UTI": 2,
        "CUR": 1
@@ -1844,17 +1847,17 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
    },
    {
     "k": "Il temporale",
-    "t": "Il cielo diventa nero. Cosa fa la pattuglia/equipaggio?",
+    "t": "Il cielo diventa nero. Che cosa fate?",
     "r": [
      {
-      "t": "Rinforza le tende e sistema il campo.",
+      "t": "Rinforziamo le tende",
       "w": {
        "COS": 2,
        "CUR": 1
       }
      },
      {
-      "t": "Accende il fuoco e cucina per tutti.",
+      "t": "Accendiamo il fuoco e cuciniamo per tutti",
       "w": {
        "POC": 2,
        "CUR": 1
@@ -1868,14 +1871,14 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
       ]
      },
      {
-      "t": "Inventa un gioco per tenere alto il morale.",
+      "t": "Inventiamo un gioco per tirarci su",
       "w": {
        "GUI": 2,
        "RAC": 1
       }
      },
      {
-      "t": "Si assicura che nessuno stia male.",
+      "t": "Controlliamo che stiano tutti bene",
       "w": {
        "CUR": 2,
        "UTI": 1
@@ -1884,11 +1887,11 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
     ]
    },
    {
-    "k": "Il terreno",
-    "t": "Dove vorreste passare la giornata?",
+    "k": "Il posto",
+    "t": "Dove volete passare la giornata?",
     "r": [
      {
-      "t": "Sull'acqua: fiume, lago o mare.",
+      "t": "Sull'acqua",
       "w": {
        "SFI": 1,
        "ESP": 1
@@ -1902,7 +1905,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
       ]
      },
      {
-      "t": "Nel bosco o in una grotta.",
+      "t": "Nel bosco o in una grotta",
       "w": {
        "ESP": 2,
        "POC": 1
@@ -1915,7 +1918,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
       ]
      },
      {
-      "t": "In un borgo, ad ascoltare cosa racconta.",
+      "t": "In un paese, ad ascoltare le sue storie",
       "w": {
        "RAC": 2,
        "ESP": 1
@@ -1926,7 +1929,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
       ]
      },
      {
-      "t": "Nel nostro campo, a costruire.",
+      "t": "Nel nostro campo, a costruire",
       "w": {
        "COS": 2,
        "UTI": 1
@@ -1936,29 +1939,29 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
    },
    {
     "k": "Il punto forte",
-    "t": "Cosa vi riesce meglio come pattuglia/equipaggio?",
+    "t": "Che cosa vi riesce meglio?",
     "r": [
      {
-      "t": "Fare squadra.",
+      "t": "Fare squadra",
       "w": {
        "GUI": 2
       }
      },
      {
-      "t": "Resistere alla fatica.",
+      "t": "Resistere alla fatica",
       "w": {
        "SFI": 2
       }
      },
      {
-      "t": "Inventare idee nuove.",
+      "t": "Avere idee nuove",
       "w": {
        "RAC": 1,
        "COS": 1
       }
      },
      {
-      "t": "Prendersi cura gli uni degli altri.",
+      "t": "Aiutarci tra noi",
       "w": {
        "CUR": 2
       }
@@ -1966,11 +1969,11 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
     ]
    },
    {
-    "k": "L'ingiustizia",
-    "t": "Cosa vi fa arrabbiare di più?",
+    "k": "Che rabbia!",
+    "t": "Che cosa vi fa arrabbiare di più?",
     "r": [
      {
-      "t": "Lo spreco e l'inquinamento.",
+      "t": "Lo spreco e lo sporco",
       "w": {
        "UTI": 2,
        "POC": 1
@@ -1982,20 +1985,20 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
       ]
      },
      {
-      "t": "Chi resta solo e indietro.",
+      "t": "Chi viene lasciato solo",
       "w": {
        "CUR": 2,
        "GUI": 1
       }
      },
      {
-      "t": "Le cose fatte male e in fretta.",
+      "t": "Le cose fatte male e di corsa",
       "w": {
        "COS": 2
       }
      },
      {
-      "t": "Chi dice «tanto non cambia niente».",
+      "t": "Chi dice «tanto non cambia niente»",
       "w": {
        "UTI": 2,
        "GUI": 1
@@ -2005,24 +2008,24 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
    },
    {
     "k": "La fatica",
-    "t": "Quanta fatica volete mettere?",
+    "t": "Quanta fatica volete fare?",
     "r": [
      {
-      "t": "Tanta: più è dura, meglio è.",
+      "t": "Tanta: più è dura, meglio è",
       "w": {
        "SFI": 1
       },
       "fis": 3
      },
      {
-      "t": "Un po', ma con qualcosa da imparare.",
+      "t": "Un po', se si impara qualcosa",
       "w": {
        "ESP": 1
       },
       "fis": 2
      },
      {
-      "t": "Poca: preferiamo pensare e creare.",
+      "t": "Poca: ci piace pensare e inventare",
       "w": {
        "RAC": 1,
        "COS": 1
@@ -2030,7 +2033,7 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
       "fis": 1
      },
      {
-      "t": "Dipende da chi c'è: decidiamo insieme.",
+      "t": "Dipende da chi c'è: decidiamo insieme",
       "w": {
        "GUI": 1
       },
@@ -2041,30 +2044,30 @@ textarea{width:100%;min-height:210px;padding:12px;border:2px solid var(--line);b
   ]
  },
  "livello": {
-  "intro": "Quanto siete già bravi, da 1 a 3? Non è un voto: serve ai Capi Corso per partire dal punto giusto.",
+  "intro": "Quanto siete bravi? Non è un voto. Serve ai Capi Corso per partire dal punto giusto.",
   "scala": [
    {
     "n": 1,
     "t": "È la prima volta",
-    "d": "Ne abbiamo solo sentito parlare: mai fatto davvero. Qui serve qualcuno che ci guidi passo passo."
+    "d": "Ne abbiamo solo sentito parlare."
    },
    {
     "n": 2,
     "t": "Ce la caviamo",
-    "d": "Lo sappiamo fare, di solito senza adulti, ma con qualche pasticcio e qualche dubbio."
+    "d": "Facciamo qualche pasticcio."
    },
    {
     "n": 3,
     "t": "Siamo già bravi",
-    "d": "Lo facciamo bene in autonomia e vogliamo spingerci oltre."
+    "d": "Vogliamo andare oltre."
    }
   ],
-  "regola": "Siate sinceri: un livello più basso non è peggio, il corso funziona meglio se parte da dove siete davvero. Decide il Consiglio di Ptg/Eqp. Se non siete d'accordo, scegliete il livello più basso: il corso parte da lì e nessuno resta indietro.",
-  "desiderataIntro": "Pensate al vostro ultimo campo: che cosa non ha funzionato? Scrivetelo con parole vostre, in una riga. I Capi Corso cercheranno di preparare la giornata partendo da lì. Se non vi viene in mente niente, lasciate in bianco.",
-  "reqIntro": "Deve valere per tutta la pattuglia/equipaggio. Se per qualcuno non è così, scegliete un altro corso. Il Capo Reparto lo controlla prima di confermare.",
+  "regola": "Siate sinceri: un livello basso non è una brutta cosa. Se non siete d'accordo, scegliete il più basso. Così nessuno resta indietro.",
+  "desiderataIntro": "Che cosa è andato storto al vostro ultimo campo? Scrivetelo in una riga, senza nomi di persone. I Capi Corso proveranno a partire da lì. Potete anche lasciare vuoto.",
+  "reqIntro": "Questo deve valere per ognuno di voi. Se anche uno solo non lo sa fare, scegliete un'altra carta.",
   "rimando": "Per questo corso la pattuglia/equipaggio indica il suo livello, da 1 a 3. Se vuole, dice anche che cosa le servirebbe davvero imparare. Si fa nel passaporto, dove trovate le domande per decidere.",
   "rimandoSolo": "Per questo corso la pattuglia/equipaggio indica il suo livello, da 1 a 3. Si fa nel passaporto, dove trovate anche le domande per decidere.",
-  "come": "Rispondete alle tre domande in ordine, dalla più facile alla più difficile. Per ognuna dite «sì» solo se è vero per quasi tutta la pattuglia/equipaggio, non solo per i più bravi. Al primo «no» fermatevi: i «sì» che vengono dopo non contano. Poi contate i «sì»: nessuno o uno vuol dire livello 1, due livello 2, tre livello 3. È solo un aiuto: la scelta è vostra."
+  "come": "Rispondete alle tre domande, dalla più facile alla più difficile. Dite «sì» solo se vale per quasi tutti, non solo per i più bravi. Al primo «no» fermatevi. Nessun «sì» o uno solo: livello 1. Due: livello 2. Tre: livello 3. Le domande vi aiutano, però decidete voi."
  }
 }
 </script>
@@ -2111,6 +2114,7 @@ function esa(area){var w=el("span","hex"+(area?" "+colClass(area):""));w.style.s
   w.innerHTML='<svg class="hx" viewBox="0 0 100 115.5" aria-hidden="true"><polygon class="hb" points="'+ESA+'"/><polygon points="'+ESA+'" fill="url(#sheen)"/></svg>';return w}
 function esaCorso(c){var w=esa(areaOf(c.s[0]));w.appendChild(segnoCorso(c.id,"hs"));return w}
 function cl(k){return "ctx-"+KCOL[k]}
+function fatica(f){return {Basso:"poca",Medio:"media",Alto:"tanta"}[f]||String(f).toLowerCase()}
 
 /* filtri */
 function chip(parent,label,key,val,dot){
@@ -2171,7 +2175,7 @@ function legame(a,b){
   if(ar.length)return {k:"area",t:"stesso colore: "+ar.map(function(x){return D.aree[x].col.toLowerCase()+" ("+D.aree[x].n+")"}).join(", ")};
   return null}
 function collegamenti(c){
-  var box=el("div","coll");box.appendChild(el("h4",null,"Collegamenti con gli altri contesti"));
+  var box=el("div","coll");box.appendChild(el("h4",null,"Carte che vanno d'accordo con questa"));
   var any=false;
   CTX.forEach(function(k){
     if(k===c.ctx)return;
@@ -2189,7 +2193,7 @@ function collegamenti(c){
       g.appendChild(b)});
     box.appendChild(g)});
   if(!any)box.appendChild(el("p","hint","Nessun legame diretto con gli altri contesti."));
-  box.appendChild(el("p","flag","Questi collegamenti sono un consiglio. Se ne trovate altri, va bene lo stesso."));
+  box.appendChild(el("p","flag","Sono solo consigli. Se trovate altri legami, vanno bene lo stesso."));
   return box}
 
 var KEYL="cn27_at_livello_v1";
@@ -2235,7 +2239,7 @@ function capacita(c,edit){
   return box}
 function portaText(c){return c.porta.map(function(t){return t.replace(/[.\s]+$/,"")}).join("; ")+"."}
 function portate(c){
-  var box=el("div","reqb");box.appendChild(el("h4",null,"Cosa mettere nello zaino:"));
+  var box=el("div","reqb");box.appendChild(el("h4",null,"Nello zaino mettete:"));
   var ul=el("ul");c.porta.forEach(function(t){ul.appendChild(el("li",null,t))});box.appendChild(ul);
   box.appendChild(el("p","hint","Senza, la pattuglia/equipaggio non può partecipare. Se non l'avete, parlatene con il vostro Capo Reparto."));
   return box}
@@ -2269,28 +2273,22 @@ function card(c){
   q("Che cosa farete?");b.appendChild(el("p","short",c.cosa));
   q("Siete pronti?");
   if(reqText(c).length)b.appendChild(el("p","reqline","Per partecipare dovete: "+reqText(c).map(function(t){t=t.replace(/[.\s]+$/,"");return t.charAt(0).toLowerCase()+t.slice(1)}).join("; ")+"."));
-  if(c.porta&&c.porta.length)b.appendChild(el("p","reqline","Cosa mettere nello zaino: "+portaText(c)));
-  b.appendChild(el("p",null,"Impegno fisico: "+c.fisico));
-  q("Che cosa portate a casa?");b.appendChild(el("p",null,c.output));
-  var mb=el("button","more","Prova di PO, specialità e collegamenti");mb.type="button";mb.setAttribute("aria-expanded",piu[c.id]?"true":"false");mb.dataset.more=c.id;d.appendChild(mb);
+  if(c.porta&&c.porta.length)b.appendChild(el("p","reqline","Nello zaino mettete: "+portaText(c)));
+  b.appendChild(el("p",null,"Fatica: "+fatica(c.fisico)));
+  q("Che cosa vi portate a casa?");b.appendChild(el("p",null,c.output));
+  var mb=el("button","more","Volete saperne di più?");mb.type="button";mb.setAttribute("aria-expanded",piu[c.id]?"true":"false");mb.dataset.more=c.id;d.appendChild(mb);
   var det=el("div","det");det.hidden=!piu[c.id];det.id="d-"+c.id;
   if(c.prova){var pp=el("p",null);pp.appendChild(el("strong",null,"Prova di PO: "));pp.appendChild(document.createTextNode((c.pn?c.s[0]+", prova "+c.pn+". ":"")+c.prova));det.appendChild(pp)}
-  else det.appendChild(el("p","flag","Prova di PO da definire con il Maestro della Tecnica."));
   var na=nomiAree(c);if(na.length){var ap=el("p",null);ap.appendChild(el("strong",null,na.length>1?"Colori delle specialità: ":"Colore della specialità: "));ap.appendChild(document.createTextNode(na.join(", ")));det.appendChild(ap)}
   if(c.req)det.appendChild(capacita(c,false));
   if(c.porta&&c.porta.length)det.appendChild(portate(c));
   if(c.livello)det.appendChild(rimando(c));
   det.appendChild(collegamenti(c));
-  if(c.prova&&!c.fonteP)det.appendChild(el("p","flag","Prova di PO scelta: proposta, da confermare con il Maestro."));
-  if(c.demo)det.appendChild(el("p","flag","Questo è un testo di esempio. Quello vero lo sta scrivendo il Maestro."));
-  if(c.req&&!c.fonteR)det.appendChild(el("p","flag","Per partecipare dovete: proposta, da confermare con il Maestro."));
-  if(c.porta&&c.porta.length&&!c.fontePo)det.appendChild(el("p","flag","Cosa mettere nello zaino: proposta, da confermare con il Maestro."));
-  if(D.contesti[c.ctx].specProposta&&!c.fonteS&&c.s.length>1)det.appendChild(el("p","flag","Specialità collegate: proposta, da confermare."));
   d.appendChild(det);
   var ft=el("div","card-f");
   var ch=el("button","btn","Chiudi");ch.type="button";ch.dataset.chiudi=c.id;
   var btn=el("button","btn");btn.type="button";btn.dataset.id=c.id;
-  var on=inBozza(c.id);btn.textContent=on?"Nel passaporto (togli)":"Metti nel passaporto";if(on)btn.classList.add("on");
+  var on=inBozza(c.id);btn.textContent=on?"Rimettete a posto la carta":"Prendete questa carta";if(on)btn.classList.add("on");
   btn.setAttribute("aria-pressed",on?"true":"false");
   ft.appendChild(btn);ft.appendChild(ch);d.appendChild(ft);return d}
 
@@ -2311,7 +2309,7 @@ function renderGrid(){
   var l=D.corsi.filter(match),attivi=[state.ctx,state.area,state.tipo].filter(Boolean).length;
   $("#filtri-t").textContent="Filtri"+(attivi?" ("+attivi+")":"");
   $("#count").textContent=l.length+(l.length===1?" corso":" corsi")+" su "+D.corsi.length;
-  if(!l.length){g.appendChild(el("div","empty","Nessun corso trovato. Togliete un filtro o cercate un'altra parola."));return}
+  if(!l.length){g.appendChild(el("div","empty","Qui non c'è nessuna carta. Togliete un filtro o cercate un'altra parola."));return}
   CTX.forEach(function(k){
     var suoi=l.filter(function(c){return c.ctx===k});if(!suoi.length)return;
     var h=el("div","sez "+cl(k));h.appendChild(el("h3",null,k));h.appendChild(el("p",null,MOTTI[k]));g.appendChild(h);
@@ -2362,9 +2360,9 @@ function renderPaths(){
     var ar=[];p.c.forEach(function(id){areeCorso(by[id]).forEach(function(a){if(ar.indexOf(a)<0)ar.push(a)})});
     var ad=el("div","areas");ar.forEach(function(a){var s=el("span","sp");s.style.borderColor="var(--"+colClass(a)+")";var dt=el("span","dot");dt.style.background="var(--"+colClass(a)+")";s.appendChild(dt);s.appendChild(document.createTextNode(nomeArea(a)));ad.appendChild(s)});
     d.appendChild(ad);
-    d.appendChild(el("p","hint",ar.length+(ar.length===1?" colore":" colori")+" di specialità · impegno fisico "+fisLabel(p)));
-    if(p.q){var q=el("p","pq");q.appendChild(el("b",null,"Per il CdP"));q.appendChild(document.createTextNode(p.q));d.appendChild(q)}
-    var b=el("button","btn");b.type="button";b.textContent="Parti da questo percorso";b.addEventListener("click",function(){if(!sicuri("Nel passaporto ci sono già dei corsi. Se partite da questo percorso, i suoi tre corsi prendono il loro posto. Continuate?"))return;
+    d.appendChild(el("p","hint",ar.length+(ar.length===1?" colore":" colori")+" di specialità · fatica "+fatica({basso:"Basso",medio:"Medio",alto:"Alto"}[fisLabel(p)])));
+    if(p.q){var q=el("p","pq");q.appendChild(el("b",null,"Chiedetevi"));q.appendChild(document.createTextNode(p.q));d.appendChild(q)}
+    var b=el("button","btn");b.type="button";b.textContent="Prendete queste tre carte";b.addEventListener("click",function(){if(!sicuri("Nel passaporto ci sono già dei corsi. Se partite da questo percorso, i suoi tre corsi prendono il loro posto. Continuate?"))return;
       CTX.forEach(function(k){state.bozza[k]=[]});p.c.forEach(function(id){state.bozza[by[id].ctx].push(id)});save();renderAll();show("bozza")});
     d.appendChild(b);P.appendChild(d)})}
 $("#go-mis").addEventListener("click",function(){show("missione")});
@@ -2393,22 +2391,21 @@ function misResult(){
   var Q=[];var f=CTX.map(function(k){return picks[k][0]});
   for(var i=0;i<f.length;i++)for(var j=i+1;j<f.length;j++){var cu=CUR[f[i].id+"|"+f[j].id];if(cu&&Q.indexOf(cu.q)<0)Q.push(cu.q)}
   if(best&&best.q&&Q.length<3)Q.push(best.q);
-  var gen=["Se potessimo fare un solo corso, quale sarebbe e perché?","Quale di questi corsi ci fa un po' paura? Abbiamo voglia di provarci lo stesso?","Chi di noi non ha detto la sua? Cosa sceglierebbe?"];
+  var gen=["Se potessimo fare un solo corso, quale? Perché?","Quale ci fa un po' paura? Ci proviamo lo stesso?","Chi non ha ancora parlato?"];
   gen.forEach(function(g){if(Q.length<3)Q.push(g)});
   return {p1:p1,p2:p2,picks:picks,best:best,Q:Q.slice(0,3),why:R.why}}
 function renderMis(){
   var B=$("#mis-box");B.textContent="";var M=D.missione,n=M.domande.length;
-  function pips(cur){var w=el("div","pips");w.setAttribute("role","img");w.setAttribute("aria-label","Prova "+(cur+1)+" di "+n);for(var i=0;i<n;i++)w.appendChild(el("span","pip"+(i<cur?" on":(i===cur?" cur":""))));return w}
+  function pips(cur){var w=el("div","pips");w.setAttribute("role","img");w.setAttribute("aria-label","Domanda "+(cur+1)+" di "+n);for(var i=0;i<n;i++)w.appendChild(el("span","pip"+(i<cur?" on":(i===cur?" cur":""))));return w}
   if(MIS.i<0){
     B.appendChild(el("p","mis-k","Impresa di Ptg/Eqp"));
-    B.appendChild(el("h2",null,"Sei prove per trovare i corsi che fanno per voi."));
-    B.appendChild(el("p",null,"Rispondete insieme, tutti con lo stesso telefono. Se la pattuglia/equipaggio è divisa, scegliete fino a due risposte. Alla fine trovate tre corsi per contesto, in ordine di preferenza, da portare in Consiglio di Ptg/Eqp."));
-    B.appendChild(el("p","flag","È un gioco per far partire la discussione: non decide al posto vostro. Domande e punteggi sono una proposta di lavoro."));
+    B.appendChild(el("h2",null,"Sei domande per trovare i vostri corsi."));
+    B.appendChild(el("p",null,"Rispondete insieme, con un solo telefono. Se non siete d'accordo, potete dare due risposte. È un gioco per cominciare a parlare: la scelta resta vostra."));
     var go=el("button","btn pri","Iniziamo");go.type="button";go.addEventListener("click",function(){MIS={i:0,ans:[]};renderMis()});B.appendChild(go);return}
   if(MIS.i<n){
     var q=M.domande[MIS.i],sel=MIS.ans[MIS.i]||[];
     B.appendChild(pips(MIS.i));
-    B.appendChild(el("p","mis-k","Prova "+(MIS.i+1)+" di "+n+" · "+q.k));
+    B.appendChild(el("p","mis-k","Domanda "+(MIS.i+1)+" di "+n+" · "+q.k));
     B.appendChild(el("h2",null,q.t));
     var A=el("div","ans");
     q.r.forEach(function(r,ri){
@@ -2424,11 +2421,11 @@ function renderMis(){
     var nx=el("button","btn pri",MIS.i===n-1?"Vedi il risultato":"Avanti");nx.type="button";nx.disabled=!(sel.length>0);
     nx.addEventListener("click",function(){MIS.i++;renderMis();window.scrollTo(0,0)});
     row.appendChild(back);row.appendChild(el("span","grow"));row.appendChild(nx);B.appendChild(row);
-    B.appendChild(el("p","hint","Una o due risposte per prova."));return}
+    B.appendChild(el("p","hint","Una o due risposte per domanda."));return}
   var R=misResult();
   B.appendChild(el("p","mis-k","Impresa compiuta"));
   B.appendChild(el("h2","res-title","Siete "+R.p1+" e "+R.p2+"."));
-  B.appendChild(el("p",null,"Ecco tre corsi per contesto, in ordine di preferenza. Aprite le schede e discutetene in Consiglio di Ptg/Eqp."));
+  B.appendChild(el("p",null,"Ecco tre carte per ogni contesto. La prima è la più adatta a voi."));
   CTX.forEach(function(k){
     var g=el("div","res-ctx");g.appendChild(el("h3",null,k));
     R.picks[k].forEach(function(c,i){
@@ -2439,7 +2436,7 @@ function renderMis(){
     B.appendChild(g)});
   if(R.best){var pb=el("p",null);pb.appendChild(el("strong",null,"Il percorso più vicino a voi: "));pb.appendChild(document.createTextNode(R.best.n.replace(/[!.?]$/,"")+". "+R.best.filo+" "));
     var lk=el("button","btn","Vedi i percorsi");lk.type="button";lk.addEventListener("click",function(){show("percorsi")});B.appendChild(pb);B.appendChild(lk)}
-  var qh=el("h3",null,"Tre domande per il Consiglio di Ptg/Eqp");qh.style.cssText="margin:6px 0 0;font-size:16px";B.appendChild(qh);
+  var qh=el("h3",null,"Prima di decidere, chiedetevi:");qh.style.cssText="margin:6px 0 0;font-size:16px";B.appendChild(qh);
   var ul=el("ul","qlist");R.Q.forEach(function(t){ul.appendChild(el("li",null,t))});B.appendChild(ul);
   var row2=el("div","mis-row");
   var tb=el("button","btn pri","Porta le preferenze nel passaporto");tb.type="button";
@@ -2471,7 +2468,7 @@ function renderBozza(){
   LS.hidden=!fl.length;$("#nstepf").textContent=fl.length?"3":"2";$("#nstep3").textContent=fl.length?"4":"3";
   if(fl.length){var h2=el("h2","bh");h2.innerHTML="<span>2</span>Completate i corsi";LS.appendChild(h2);
     LS.appendChild(el("p","bsub","Una scheda per ogni corso scelto. Aprite quella da completare."));
-    var hw=el("div","howto");hw.appendChild(el("b",null,"Come si sceglie il livello"));hw.appendChild(el("p",null,"Quanto siete già bravi, da 1 a 3? Non è un voto: serve ai Capi Corso per partire dal punto giusto."));hw.appendChild(el("p",null,D.livello.come));hw.appendChild(el("p","hint",D.livello.regola));LS.appendChild(hw);
+    var hw=el("div","howto");hw.appendChild(el("b",null,"Come si sceglie il livello"));hw.appendChild(el("p",null,D.livello.intro));hw.appendChild(el("p",null,D.livello.come));hw.appendChild(el("p","hint",D.livello.regola));LS.appendChild(hw);
     fl.forEach(function(c,ix){var d=el("details","cc");d.dataset.id=c.id;d.open=ap[c.id]?ap[c.id][0]:ix===0&&!Object.keys(ap).length;
       var sm=el("summary");var t=el("span");t.appendChild(document.createTextNode(c.n));t.appendChild(el("small",null,c.ctx+" · "+c.s.join(" · ")));sm.appendChild(t);
       var ch=el("span","chip");chips[c.id]=ch;sm.appendChild(ch);d.appendChild(sm);
@@ -2506,7 +2503,7 @@ function riepilogo(){
         L.push("    Livello della pattuglia/equipaggio: "+(st.l?st.l+" su 3 ("+D.livello.scala[st.l-1].t+")":"da indicare"));
         if(st.x&&st.x.trim())L.push("    Ci servirebbe: "+st.x.trim())}}
     L.push("")});
-  [["filo","Il nostro filo: perché questi corsi, insieme?"],["mese","Cosa porteremo nel nostro Reparto grazie a questi corsi?"]].forEach(function(q){
+  [["filo","Perché proprio queste carte?"],["mese","Che cosa porteremo al nostro Reparto?"]].forEach(function(q){
     L.push(q[1]);L.push("    "+(FILO[q[0]].replace(/\s+/g," ").trim()||"da scrivere"));L.push("")});
   L.push("Quanti siete: ____");
   L.push("Pattuglia/Equipaggio: ____________   Reparto: ____________   Data del CdP: ____________");
@@ -2516,7 +2513,7 @@ $("#copia").addEventListener("click",function(){
   var t=$("#riepilogo").value;
   function fallback(){var ta=$("#riepilogo");ta.focus();ta.select();toast("Selezionato: copialo con il tuo comando di copia.")}
   try{navigator.clipboard.writeText(t).then(function(){toast("Copiato.")},fallback)}catch(e){fallback()}});
-$("#svuota").addEventListener("click",function(){if(!sicuri("Svuotate il passaporto? I corsi scelti, i livelli e le vostre risposte si cancellano e non si possono recuperare.",true))return;CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();["filo","mese"].forEach(function(k){FILO[k]="";$("#b-"+k).value=""});saveFilo();save();renderAll();toast("Passaporto svuotato.")});
+$("#svuota").addEventListener("click",function(){if(!sicuri("Svuotate il passaporto? Le carte e le risposte spariscono per sempre.",true))return;CTX.forEach(function(k){state.bozza[k]=[]});liv={};saveLiv();["filo","mese"].forEach(function(k){FILO[k]="";$("#b-"+k).value=""});saveFilo();save();renderAll();toast("Passaporto svuotato.")});
 
 /* info */
 function renderInfo(){
@@ -2533,7 +2530,7 @@ function renderInfo(){
 function show(v){
   ["home","catalogo","percorsi","missione","bozza","info"].forEach(function(k){$("#v-"+k).hidden=k!==v;$("#t-"+k).setAttribute("aria-selected",k===v?"true":"false")});
   $("#top").classList.toggle("dentro",v!=="home");
-  $("#demo-note").hidden=(v==="home"||v==="bozza"||v==="info"||v==="missione");window.scrollTo(0,0);
+  window.scrollTo(0,0);
   if(!muto)segna(v==="missione"?"impresa":v)}
 /* ogni vista e un passo indietro possibile; quando e il browser a muoversi l'indirizzo e gia giusto */
 var muto=false,daStoria=false;
@@ -2542,7 +2539,7 @@ $("#tabs").addEventListener("click",function(ev){var b=ev.target.closest(".tab")
 window.addEventListener("hashchange",function(){vai(location.hash.slice(1)||"home")});
 function vai(h){daStoria=true;try{return route(h)}finally{daStoria=false}}
 
-var TINTE={Crocevia:"#006873",Avamposto:"#ad4508",Erranti:"#7b3f9c"},MOTTI={Crocevia:"Si esce dal campo",Avamposto:"Si costruisce e si prova",Erranti:"Vengono loro da voi"};
+var TINTE={Crocevia:"#006873",Avamposto:"#ad4508",Erranti:"#7b3f9c"},MOTTI={Crocevia:"Si esce dal campo",Avamposto:"Mani all'opera, dentro il campo",Erranti:"I Corsi vengono da voi"};
 function apriContesto(k){resetFilters();state.ctx=k;$("#f-ctx").querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.v===k?"true":"false")});renderGrid();show("catalogo")}
 var PORTE={Crocevia:["vela","canoa","rafting"],Avamposto:["pionierismo","videomaking","artigianato"],Erranti:["cucina","campismo","animazione"]};
 function renderHome(){
@@ -2568,7 +2565,7 @@ function passaporto(box){
   var co=el("div","colori");co.appendChild(el("h4",null,"I vostri colori"));var q=el("div","quattro");
   ["CR","CO","CA","IC"].forEach(function(a){var tot=0;CTX.forEach(function(k){state.bozza[k].forEach(function(id){if(areeCorso(by[id]).indexOf(a)>=0)tot++})});
     var w=el("div");var h=esa(a);h.appendChild(el("span","num",String(tot)));w.appendChild(h);w.appendChild(el("b",null,D.aree[a].col));q.appendChild(w)});
-  co.appendChild(q);co.appendChild(el("p",null,"Guardateli con il Capo Reparto. Che cosa vi piace fare? Che cosa non avete mai provato?"));box.appendChild(co)}
+  co.appendChild(q);co.appendChild(el("p",null,"Guardateli insieme al Capo Reparto. Che cosa vi piace fare? Che cosa non avete mai provato?"));box.appendChild(co)}
 function buildHome(){
   renderHome();
   $("#go-cat").addEventListener("click",function(){show("catalogo")});
@@ -2651,7 +2648,6 @@ function route(h){
   if(["home","catalogo","percorsi","missione","bozza","info"].indexOf(h)>=0){show(h);return true}
   return false}
 buildHome();
-if(!location.hash||location.hash==="#home")$("#demo-note").hidden=true;
 
 /* Collegamento con l'app dei Maestri (at27.cngei.it). Dal database arriva sempre la specialità principale (decisa dai Responsabili); dai corsi approvati
    dai Maestri arrivano anche secondarie, tre domande del livello, cosa, output, prova del PO, impegno fisico, requisiti ed etichette.
@@ -2728,7 +2724,7 @@ function leggiCopia(){try{var x=JSON.parse(localStorage.getItem(COPIA));return x
 function valida(rows){return Array.isArray(rows)&&rows.filter(function(r){return r&&typeof r==="object"&&ha(by,r.corso)}).length>=D.corsi.length/2}
 function avviso(giu){
   var a=$("#senza-maestri");a.hidden=!giu;if(!giu)return;
-  $("#senza-maestri-t").textContent=letti?"Non riusciamo a leggere gli ultimi testi dei Maestri. Quelli che vedete sono del "+new Date(letti).toLocaleDateString("it-IT",{day:"numeric",month:"long"})+".":"Non riusciamo a leggere i testi dei Maestri. Quelli che vedete adesso sono esempi: non scegliete i corsi finché questo avviso non sparisce."}
+  $("#senza-maestri-t").textContent=letti?"Non riusciamo a caricare i racconti nuovi dei corsi. Quelli che vedete sono del "+new Date(letti).toLocaleDateString("it-IT",{day:"numeric",month:"long"})+".":"Non riusciamo a caricare i racconti dei corsi. Riprovate fra poco."}
 function sincronizza(){
   if(!window.fetch)return Promise.resolve(false);
   var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort()},10000);

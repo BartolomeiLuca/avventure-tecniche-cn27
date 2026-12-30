@@ -199,7 +199,7 @@ function puntiCR(g,l,xx,yy,ww){l.forEach(function(p){g.scrivi("•",xx+.6,yy+TCR
 function foglioCR(g){
   var x=X0,w=WCR,y=12,T=TCR,I=ICR;
   y=g.fascia("Per il Capo Reparto: l’attività",x,y-2,w,12.5,16);
-  y=g.testo("L’attività dura 90 minuti. Ogni pattuglia/equipaggio (in breve ptg/eqp) sceglie i suoi corsi da sola, senza che decida un adulto, e alla fine sa spiegare perché.",x,y+2,w,T,{i:I});
+  y=g.testo("L’attività dura circa 90 minuti. Ogni pattuglia/equipaggio (in breve ptg/eqp) sceglie i suoi corsi da sola, senza che decida un adulto, e alla fine sa spiegare perché.",x,y+2,w,T,{i:I});
   y=titCR(g,"Prima di cominciare: il lancio",x,y+5,w);
   y=g.testo("Prima di tirare fuori le carte, fate un lancio di 10 minuti: chi non sa di che cosa si parla sceglie a caso. Raccontate che al Campo Nazionale 2027 ci sono le Avventure Tecniche, tre giornate in cui si impara una tecnica facendola. Una è al Crocevia, fuori dal campo. Una è all’Avamposto, un’area attrezzata del campo. Una è con gli Erranti, i Capi Corso che vengono nel vostro sottocampo. Ogni ptg/eqp sceglie nove corsi, tre per contesto.",x,y,w,T,{i:I});
   y=g.testo("Chiudete con una domanda: «Che cosa vorreste saper fare, tornati dal campo?»",x,y+1,w,T,{f:700,i:I});
